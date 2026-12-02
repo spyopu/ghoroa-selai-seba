@@ -229,19 +229,7 @@
                 </form>
             </div>
 
-            <!-- Auto-Updating Live Order Status Card on Home -->
-            <div id="home-live-status-card" class="hidden border-2 border-[#1e3a5f] rounded-2xl p-4 sm:p-6 bg-[#f4f7fa] shadow-sm">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e3a5f]/20 pb-3 mb-3.5">
-                    <div>
-                        <span class="inline-block bg-[#1e3a5f] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">লাইভ অর্ডার স্ট্যাটাস</span>
-                        <h2 id="home-status-title" class="text-base sm:text-xl font-bold text-[#1e3a5f] mt-1">-</h2>
-                    </div>
-                    <button type="button" id="btn-open-home-voucher" class="hidden bg-[#1e3a5f] text-white text-xs font-bold px-3.5 py-2 rounded-lg cursor-pointer">
-                        Due Voucher দেখুন
-                    </button>
-                </div>
-                <div id="home-status-body"></div>
-            </div>
+            
 
             <!-- Service Area Card -->
             <div class="border-2 border-[#1e3a5f] rounded-2xl p-4 sm:p-6 bg-[#f4f7fa]">
@@ -288,6 +276,20 @@
                     </button>
                 </form>
                 <div id="track-result-container" class="hidden mt-5 space-y-4"></div>
+            </div>
+			
+			<!-- Auto-Updating Live Order Status Card on Home -->
+            <div id="home-live-status-card" class="hidden border-2 border-[#1e3a5f] rounded-2xl p-4 sm:p-6 bg-[#f4f7fa] shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e3a5f]/20 pb-3 mb-3.5">
+                    <div>
+                        <span class="inline-block bg-[#1e3a5f] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">লাইভ অর্ডার স্ট্যাটাস</span>
+                        <h2 id="home-status-title" class="text-base sm:text-xl font-bold text-[#1e3a5f] mt-1">-</h2>
+                    </div>
+                    <button type="button" id="btn-open-home-voucher" class="hidden bg-[#1e3a5f] text-white text-xs font-bold px-3.5 py-2 rounded-lg cursor-pointer">
+                        Due Voucher দেখুন
+                    </button>
+                </div>
+                <div id="home-status-body"></div>
             </div>
         </section>
 
