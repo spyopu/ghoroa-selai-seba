@@ -7,8 +7,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ঘরোয়া সেলাই সেবা" />
+  
   <title>ঘরোয়া সেলাই সেবা | হোম পিক-অ্যান্ড-ড্রপ টেইলরিং সার্ভিস</title>
-
+  
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1572,6 +1576,10 @@
         <button type="button" class="btn no-print" style="margin-top:10px;" onclick="window.print()">ভাউচার প্রিন্ট / PDF সেভ করুন</button>
       `;
       modal.scrollIntoView({ behavior: 'smooth' });
+    }
+<!-- ==================== service worker ==================== -->
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
     }
   </script>
 </body>
