@@ -1814,10 +1814,12 @@
         })();
     </script>
 	<!-----------------------SERVICE WORKER---------------------->
+	<!-- <body> বন্ধ হওয়ার ঠিক আগে -->
 	<script>
 	  if ('serviceWorker' in navigator) {
 	    window.addEventListener('load', () => {
-	      navigator.serviceWorker.register('./sw.js');
+	      navigator.serviceWorker.register('/ghoroa-selai-seba/sw.js')
+	        .catch((err) => console.error('SW registration failed:', err));
 	    });
 	  }
 	</script>
