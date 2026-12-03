@@ -1686,11 +1686,11 @@
                                 <div class="flex flex-wrap gap-1.5">${stageButtons}</div>
                             </div>
                             <div class="flex flex-wrap gap-2 pt-1 border-t border-[#1e3a5f]/15">
-                                <button type="button" onclick="window.__openVoucherById('${v.voucherId}')" class="bg-[#1e3a5f] text-white text-xs font-bold px-3.5 py-2 rounded-lg cursor-pointer">Due Voucher দেখুন / প্রিন্ট</button>
+                                <button type="button" onclick="window.__openVoucherById('${v.voucherId}')" class="bg-[#1e3a5f] text-white text-xs font-bold px-3.5 py-2 rounded-lg cursor-pointer">ভাউচার ডিটেইলস</button>
                                 <a href="sms:${digitsOnly(v.custPhone)}?body=${encodeURIComponent(smsText)}" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] text-xs font-bold px-3 py-2 rounded-lg">SMS পাঠান</a>
                                 <a href="https://wa.me/${toBDIntlPhone(v.custPhone)}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] text-xs font-bold px-3 py-2 rounded-lg">WhatsApp</a>
                                 <button type="button" onclick="window.__copyVoucherUrl('${v.voucherId}')" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">লিংক কপি</button>
-                                <button type="button" onclick="window.__deleteVoucher('${v.voucherId}')" class="border border-red-700 text-red-700 text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">🔒 ডিলিট (PIN)</button>
+                                <button type="button" onclick="window.__deleteVoucher('${v.voucherId}')" class="border border-red-700 text-red-700 text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">ডিলিট</button>
                             </div>
                         </div>
                     `;
