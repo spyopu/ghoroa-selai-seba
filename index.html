@@ -191,8 +191,8 @@
             <div id="pickup-form-drawer" class="hidden border-2 border-[#1e3a5f] rounded-2xl p-4 sm:p-6 bg-white shadow-sm">
                 <div class="flex items-center justify-between border-b border-[#1e3a5f]/20 pb-3 mb-4">
                     <div>
-                        <h2 class="text-base sm:text-xl font-bold text-[#1e3a5f]">বাসা থেকে কাপড় সংগ্রহের রিকোয়েস্ট ফরম</h2>
-                        <p class="text-xs text-slate-600">তথ্য দিন, নির্ধারিত সময়ে বাসা থেকে কাপড় সংগ্রহ করা হবে</p>
+                        <h2 class="text-base sm:text-xl font-bold text-[#1e3a5f]"> বাসা থেকে কাপড় সংগ্রহের জন্য নিচের ফরম পূরণ করুন </h2>
+                        <p class="text-xs text-slate-600"> আপনার তথ্য দিন, নির্ধারিত সময়ে  আপনার বাসা থেকে আমাদের প্রতিনিধি গিয়ে কাপড় সংগ্রহ করে নিয়ে আসবে </p>
                     </div>
                     <button type="button" id="btn-close-pickup" class="border border-[#1e3a5f] text-[#1e3a5f] px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">✕ বন্ধ</button>
                 </div>
@@ -255,7 +255,7 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs sm:text-sm font-bold mb-1.5">কী কী সেলাই করতে চান? *</label>
+                        <label class="block text-xs sm:text-sm font-bold mb-1.5">কী কী কাপড় সেলাই করাতে চান? *</label>
                         <div id="cust-garment-chips" class="flex flex-wrap gap-1.5 mb-2"></div>
                         <input id="cust-items" type="text" required placeholder="ট্যাপ করুন অথবা লিখুন (যেমন: কামিজ, সালোয়ার)" class="w-full border rounded-xl px-3.5 py-2.5 text-sm">
                     </div>
@@ -297,7 +297,7 @@
                     <div class="bg-white border border-[#1e3a5f]/25 rounded-lg px-3 py-2 flex items-center gap-1.5"><span>•</span><span>মোমেনবাগ</span></div>
                     <div class="bg-white border border-[#1e3a5f]/25 rounded-lg px-3 py-2 flex items-center gap-1.5"><span>•</span><span>চিশতিয়া রোড</span></div>
                     <div class="bg-white border border-[#1e3a5f]/25 rounded-lg px-3 py-2 flex items-center gap-1.5"><span>•</span><span>ফার্মের মোড়</span></div>
-                    <div class="bg-white border border-[#1e3a5f]/25 rounded-lg px-3 py-2 flex items-center gap-1.5 col-span-2"><span>•</span><span>শামসুল হক খান স্কুল ও আশপাশের এলাকা</span></div>
+                    <div class="bg-white border border-[#1e3a5f]/25 rounded-lg px-3 py-2 flex items-center gap-1.5 col-span-2"><span>•</span><span>শামসুল হক খান স্কুল</span></div>
                 </div>
             </div>
         </section>
@@ -307,9 +307,9 @@
         ================================================================== -->
         <section id="view-track" class="hidden space-y-5">
             <div class="border-2 border-[#1e3a5f] rounded-2xl p-4 sm:p-6 bg-white shadow-sm">
-                <h2 class="text-lg sm:text-xl font-bold text-[#1e3a5f]">অর্ডার ও Due Voucher খুঁজুন</h2>
+                <h2 class="text-lg sm:text-xl font-bold text-[#1e3a5f]">অর্ডার খুঁজুন</h2>
                 <p class="text-xs sm:text-sm text-slate-600 mt-0.5 mb-4">
-                    মোবাইল নম্বর, ভাউচার নং (DV-...) অথবা রিকোয়েস্ট আইডি (REQ-...) দিয়ে লাইভ অবস্থা দেখুন:
+                    মোবাইল নম্বর, ভাউচার নং অথবা রিকোয়েস্ট আইডি দিয়ে লাইভ অবস্থা দেখুন:
                 </p>
                 <form id="track-order-form" class="flex flex-col sm:flex-row gap-2.5">
                     <input id="track-query-input" type="text" required placeholder="01XXXXXXXXX বা DV-... বা REQ-..." class="flex-1 border rounded-xl px-3.5 py-2.5 text-sm sm:text-base font-medium">
@@ -502,8 +502,6 @@
                             <button type="button" data-val="পুরনো জামা (অল্টারেশন)" class="tap-chip border border-[#1e3a5f] text-[#1e3a5f] px-2 py-1 rounded text-xs font-bold cursor-pointer">পুরনো জামা (অল্টারেশন)</button>
                         </div>
                         <input id="vc-fabric-desc" type="text" value="নতুন সুতি কাপড় (থ্রি-পিস)" required class="w-full border rounded-lg px-3 py-1.5 text-sm">
-                        <label class="block text-xs font-bold pt-1">জমাকৃত কাপড়ের আনুমানিক মূল্য (৳):</label>
-                        <input id="vc-fabric-value" type="number" min="0" value="1500" required class="w-full border rounded-lg px-3 py-1.5 text-sm font-bold">
                     </div>
                     <div class="border border-[#1e3a5f]/40 rounded-xl p-3.5 space-y-2.5">
                         <div>
@@ -537,13 +535,13 @@
 
         <div id="tab-vouchers" class="admin-tab-panel hidden space-y-4 no-print">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <h2 class="text-base sm:text-lg font-bold text-[#1e3a5f]">সকল Due Voucher ও ৮ ধাপের লাইভ স্ট্যাটাস</h2>
+                <h2 class="text-base sm:text-lg font-bold text-[#1e3a5f]">সকল ভাউচার ও লাইভ স্ট্যাটাস</h2>
                 <div class="flex flex-col sm:flex-row gap-2">
-                    <input id="admin-voucher-search" type="text" placeholder="নাম, ফোন বা DV-..." class="border rounded-lg px-3 py-1.5 text-sm">
+                    <input id="admin-voucher-search" type="text" placeholder="নাম, ফোন বা ভাউচার নাম্বার" class="border rounded-lg px-3 py-1.5 text-sm">
                     <select id="admin-voucher-filter" class="border rounded-lg px-3 py-1.5 text-sm font-bold">
                         <option value="ALL">সব ভাউচার</option>
-                        <option value="UNPAID">বকেয়া (চলমান)</option>
-                        <option value="PAID">পরিশোধিত (Delivered)</option>
+                        <option value="UNPAID">বকেয়া </option>
+                        <option value="PAID">পরিশোধিত </option>
                     </select>
                 </div>
             </div>
@@ -570,7 +568,7 @@
                     <input id="set-phone" type="text" required class="w-full border rounded-lg px-3 py-2 text-sm font-bold">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold mb-1">WhatsApp নম্বর (যেমন: 8801601499664)</label>
+                    <label class="block text-xs font-bold mb-1">WhatsApp নম্বর </label>
                     <input id="set-wa" type="text" required class="w-full border rounded-lg px-3 py-2 text-sm font-bold">
                 </div>
                 <div>
@@ -599,8 +597,8 @@
                 <button type="button" id="btn-close-voucher-modal" class="border border-[#1e3a5f] text-[#1e3a5f] px-3 py-1 rounded-md text-xs font-bold cursor-pointer">✕ বন্ধ করুন</button>
             </div>
             <div class="text-center border-b-2 border-[#1e3a5f] pb-3">
-                <h2 class="text-base sm:text-xl font-bold text-[#1e3a5f]">ঘরোয়া সেলাই সেবা — ডিজিটাল চুক্তিপত্র ও বকেয়া ভাউচার (DUE VOUCHER)</h2>
-                <p class="text-xs font-bold mt-0.5 text-slate-800">হোম পিক-অ্যান্ড-ড্রপ টেইলরিং সার্ভিস • ঢাকা</p>
+                <h2 class="text-base sm:text-xl font-bold text-[#1e3a5f]">ঘরোয়া সেলাই সেবা <br> ডিজিটাল চুক্তিপত্র ও বকেয়া ভাউচার </h2>
+                <p class="text-xs font-bold mt-0.5 text-slate-800">হোম পিক-অ্যান্ড-ড্রপ টেইলরিং সার্ভিস • কোনাপাড়া</p>
                 <p id="vm-shop-phone" class="text-xs font-bold mt-0.5 text-[#1e3a5f]">মোবাইল: 01601499664</p>
             </div>
             <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm border-b border-[#1e3a5f]/30 pb-3">
@@ -644,7 +642,7 @@
                 <p>• <strong>মাপের জামার তথ্য:</strong> <span id="vm-sample-dress">-</span></p>
                 <p id="vm-notes-row" class="hidden">• <strong>Required Notes:</strong> <span id="vm-notes" class="font-semibold text-[#1e3a5f]">-</span></p>
                 <p class="pt-1 leading-relaxed text-slate-700">
-                    <strong>অঙ্গীকারনামা:</strong> উক্ত কাপড় ও মাপের জামা যত্নসহকারে সেলাই শেষে নির্ধারিত সময়ে বুঝিয়ে দেওয়া হইবে। ডেলিভারির পূর্বে কোনো অগ্রিম প্রযোজ্য নহে।
+                    <strong>অঙ্গীকারনামা:</strong> উক্ত কাপড় ও মাপের জামা যত্নসহকারে সেলাই শেষে নির্ধারিত সময়ে বুঝিয়ে দেয়া হবে। ডেলিভারির পূর্বে কোনো অগ্রিম প্রযোজ্য নহে।
                 </p>
             </div>
             <div class="mt-3 border border-dashed border-[#1e3a5f] rounded-lg p-2.5 text-xs bg-[#f4f7fa]">
@@ -697,14 +695,14 @@
             }
 
             const ORDER_STAGES = [
-                { step: 1, key: 'REQUEST', label: 'Request — পিক-আপ রিকোয়েস্ট পাঠানো হয়েছে' },
-                { step: 2, key: 'ACCEPT', label: 'Accept — রিকোয়েস্ট গ্রহণ ও সময় ঠিক হয়েছে' },
-                { step: 3, key: 'PICKUP', label: 'Pickup — কাপড় সংগ্রহ করা হয়েছে' },
-                { step: 4, key: 'CUTTING', label: 'Cutting — কাপড় কাটিং চলছে' },
-                { step: 5, key: 'SEWING', label: 'Sewing — সেলাই চলছে' },
-                { step: 6, key: 'FINISHING', label: 'Finishing — ফিনিশিং চলছে' },
-                { step: 7, key: 'READY_TO_DELIVERY', label: 'Ready to Delivery — ডেলিভারির জন্য প্রস্তুত' },
-                { step: 8, key: 'DELIVERED', label: 'Delivered — ডেলিভারি সম্পন্ন' }
+                { step: 1, key: 'REQUEST', label: 'পিক-আপ রিকোয়েস্ট পাঠানো হয়েছে' },
+                { step: 2, key: 'ACCEPT', label: 'রিকোয়েস্ট গ্রহণ ও সময় ঠিক হয়েছে' },
+                { step: 3, key: 'PICKUP', label: 'কাপড় সংগ্রহ করা হয়েছে' },
+                { step: 4, key: 'CUTTING', label: 'কাপড় কাটিং চলছে' },
+                { step: 5, key: 'SEWING', label: 'সেলাই চলছে' },
+                { step: 6, key: 'FINISHING', label: 'ফিনিশিং চলছে' },
+                { step: 7, key: 'READY_TO_DELIVERY', label: 'ডেলিভারির জন্য প্রস্তুত' },
+                { step: 8, key: 'DELIVERED', label: 'ডেলিভারি সম্পন্ন' }
             ];
 
             const GARMENT_PRESETS = [
