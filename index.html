@@ -106,10 +106,8 @@
                 </div>
             </button>
 
-            <nav class="flex items-center gap-1 bg-[#f4f7fa] p-1 rounded-xl border border-[#1e3a5f]/15 text-xs sm:text-sm font-bold">
-                <button type="button" data-view="view-home" class="top-nav-btn px-3 py-1.5 rounded-lg bg-[#1e3a5f] text-white cursor-pointer transition">হোম</button>
-                <button type="button" data-view="view-track" class="top-nav-btn px-3 py-1.5 rounded-lg text-[#1e3a5f] hover:bg-white cursor-pointer transition">ট্র্যাক</button>
-                <button type="button" data-view="view-contact" class="top-nav-btn px-3 py-1.5 rounded-lg text-[#1e3a5f] hover:bg-white cursor-pointer transition">কন্টাক্ট</button>
+            <nav class="flex items-center">
+                <button type="button" id="btn-toggle-service-area" class="px-3.5 py-1.5 rounded-xl border border-[#1e3a5f] bg-[#f4f7fa] hover:bg-[#e6eef6] text-[#1e3a5f] text-xs sm:text-sm font-bold cursor-pointer transition">সার্ভিস এরিয়া</button>
             </nav>
         </div>
     </header>
@@ -233,7 +231,10 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs sm:text-sm font-bold mb-1" for="cust-address">বাসার ঠিকানা / রোড / বাড়ি নম্বর *</label>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <label class="block text-xs sm:text-sm font-bold" for="cust-address">বাসার ঠিকানা / রোড / বাড়ি নম্বর *</label>
+                                <button type="button" id="btn-current-location" class="border border-[#1e3a5f] bg-[#f4f7fa] hover:bg-[#e6eef6] text-[#1e3a5f] px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer shrink-0">📍 বর্তমান লোকেশন বসান</button>
+                            </div>
                             <input id="cust-address" type="text" required placeholder="যেমন: বাড়ি ১২, রোড ৩" class="w-full border rounded-xl px-3.5 py-2.5 text-sm">
                         </div>
                     </div>
@@ -274,14 +275,18 @@
 
             
 
-            <!-- Service Area Card -->
-            <div class="border-2 border-[#1e3a5f] rounded-2xl p-4 sm:p-6 bg-[#f4f7fa]">
-                <div class="flex items-center gap-2 mb-3">
-                    <svg class="w-5 h-5 text-[#1e3a5f] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
-                    </svg>
-                    <h2 class="text-base sm:text-lg font-bold text-[#1e3a5f]">আমাদের হোম পিক-অ্যান্ড-ড্রপ সার্ভিস এরিয়া</h2>
+
+            <!-- Service Area Popover / Modal (Hidden by default, opens only on header button click) -->
+            <div id="service-area-box" class="hidden border-2 border-[#1e3a5f] rounded-2xl p-4 sm:p-6 bg-[#f4f7fa] shadow-md">
+                <div class="flex items-center justify-between gap-2 border-b border-[#1e3a5f]/20 pb-3 mb-3">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-[#1e3a5f] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                        </svg>
+                        <h2 class="text-base sm:text-lg font-bold text-[#1e3a5f]">আমাদের হোম পিক-অ্যান্ড-ড্রপ সার্ভিস এরিয়া</h2>
+                    </div>
+                    <button type="button" id="btn-close-service-area" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">✕ বন্ধ</button>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 text-xs sm:text-sm font-semibold text-[#1e3a5f]">
                     <div class="bg-white border border-[#1e3a5f]/25 rounded-lg px-3 py-2 flex items-center gap-1.5"><span>•</span><span>কোনাপাড়া</span></div>
@@ -761,6 +766,72 @@
             let selectedCustomerGarments = new Set();
             let activeRequestIdForVoucher = null;
             let pendingDeleteCallback = null;
+            let currentCustomerGps = null;
+            let activeVoucherGps = null;
+
+            function buildGoogleMapsUrl(lat, lng) {
+                return `https://www.google.com/maps?q=${lat},${lng}`;
+            }
+
+            function copyMapLinkSafely(url) {
+                if (!url) {
+                    showToast('ম্যাপ লিংক পাওয়া যায়নি');
+                    return;
+                }
+                const el = document.createElement('textarea');
+                el.value = url;
+                el.setAttribute('readonly', '');
+                el.style.position = 'fixed';
+                el.style.left = '-9999px';
+                document.body.appendChild(el);
+                el.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('ম্যাপ লিংক কপি হয়েছে!');
+                } catch (e) {
+                    showToast('ম্যাপ লিংক কপি করা যায়নি।');
+                }
+                document.body.removeChild(el);
+            }
+
+            window.__copyMapLink = function (url) {
+                copyMapLinkSafely(url);
+            };
+
+            function matchAreaFromGeocodeText(text) {
+                const selectEl = document.getElementById('cust-area');
+                if (!selectEl || !text) return null;
+                const lower = text.toLowerCase();
+
+                const areaMap = [
+                    { option: 'কোনাপাড়া', keys: ['konapara', 'কোনাপাড়া'] },
+                    { option: 'পাড়াডাগর', keys: ['paradar', 'paradagar', 'পাড়াডাগর', 'পাড়াডগার'] },
+                    { option: 'রহমতপুর', keys: ['rahmatpur', 'রহমতপুর', 'হমতপুর'] },
+                    { option: 'গ্যাস রোড', keys: ['gas road', 'গ্যাস রোড'] },
+                    { option: 'শাহ জালাল রোড', keys: ['shah jalal', 'shahjalal', 'শাহ জালাল'] },
+                    { option: 'আদর্শ বাগ', keys: ['adarsha bagh', 'adarsha bag', 'আদর্শ বাগ'] },
+                    { option: 'শান্তিবাগ', keys: ['shantibagh', 'shanti bagh', 'শান্তিবাগ'] },
+                    { option: 'ডগাইর বাজার', keys: ['dogair', 'ডগাইর'] },
+                    { option: 'কদমতলী', keys: ['kadamtali', 'কদমতলী'] },
+                    { option: 'নিমতলী', keys: ['nimtali', 'নিমতলী'] },
+                    { option: 'আলামিন রোড', keys: ['alamin', 'আলামিন'] },
+                    { option: 'মোমেনবাগ', keys: ['momenbagh', 'momen bagh', 'মোমেনবাগ'] },
+                    { option: 'চিশতিয়া রোড', keys: ['chishtia', 'চিশতিয়া'] },
+                    { option: 'ফার্মের মোড়', keys: ['farmer mor', 'farm gate', 'ফার্মের মোড়'] },
+                    { option: 'শামসুল হক খান স্কুল', keys: ['shamsul hoque', 'শামসুল হক খান'] }
+                ];
+
+                for (const entry of areaMap) {
+                    if (entry.keys.some(k => lower.includes(k))) {
+                        const opt = Array.from(selectEl.options).find(o => o.value === entry.option);
+                        if (opt) {
+                            selectEl.value = opt.value;
+                            return opt.value;
+                        }
+                    }
+                }
+                return null;
+            }
 
             function showToast(msg) {
                 const box = document.getElementById('toast-box');
@@ -873,6 +944,36 @@
 
             document.querySelectorAll('.nav-tab-btn, .top-nav-btn').forEach(btn => {
                 btn.addEventListener('click', () => switchPublicView(btn.getAttribute('data-view')));
+            });
+
+            const serviceAreaBox = document.getElementById('service-area-box');
+            const serviceAreaBtn = document.getElementById('btn-toggle-service-area');
+            const serviceAreaCloseBtn = document.getElementById('btn-close-service-area');
+
+            function hideServiceAreaBox() {
+                if (serviceAreaBox) serviceAreaBox.classList.add('hidden');
+            }
+
+            if (serviceAreaBtn && serviceAreaBox) {
+                serviceAreaBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    serviceAreaBox.classList.toggle('hidden');
+                    if (!serviceAreaBox.classList.contains('hidden')) {
+                        serviceAreaBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                });
+            }
+
+            if (serviceAreaCloseBtn) {
+                serviceAreaCloseBtn.addEventListener('click', hideServiceAreaBox);
+            }
+
+            document.addEventListener('click', (e) => {
+                if (serviceAreaBox && !serviceAreaBox.classList.contains('hidden')) {
+                    if (!serviceAreaBox.contains(e.target) && (!serviceAreaBtn || !serviceAreaBtn.contains(e.target))) {
+                        hideServiceAreaBox();
+                    }
+                }
             });
 
             const pickupDrawer = document.getElementById('pickup-form-drawer');
@@ -1017,8 +1118,6 @@
                 db.ref(`${ROOT_PATH}/requests`).on('value', snap => {
                     requestsMap = snap.val() || {};
                     writeCache(CACHE.REQUESTS, requestsMap);
-                    const pendingCount = Object.values(requestsMap).filter(r => normalizeStageKey(r.stage || r.status) === 'REQUEST').length;
-                    document.getElementById('req-count-badge').textContent = pendingCount;
                     renderAdminRequests();
                     refreshHomeLiveStatus();
                 }, () => {});
@@ -1086,6 +1185,68 @@
                     }
                     document.getElementById('cust-items').value = Array.from(selectedCustomerGarments).join(', ');
                 });
+
+                const locBtn = document.getElementById('btn-current-location');
+                if (locBtn) {
+                    locBtn.addEventListener('click', () => {
+                        if (!navigator.geolocation) {
+                            showToast('আপনার ব্রাউজারে লোকেশন সুবিধা নেই।');
+                            return;
+                        }
+                        const origText = locBtn.textContent;
+                        locBtn.disabled = true;
+                        locBtn.textContent = 'লোকেশন নেওয়া হচ্ছে...';
+
+                        navigator.geolocation.getCurrentPosition(async pos => {
+                            const lat = Number(pos.coords.latitude.toFixed(6));
+                            const lng = Number(pos.coords.longitude.toFixed(6));
+                            const gpsUrl = buildGoogleMapsUrl(lat, lng);
+                            currentCustomerGps = { gpsLat: lat, gpsLng: lng, gpsUrl };
+
+                            let detectedAreaLabel = '';
+                            try {
+                                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&accept-language=bn,en`);
+                                if (res.ok) {
+                                    const data = await res.json();
+                                    const addr = data.address || {};
+                                    const combinedText = [
+                                        data.display_name || '',
+                                        addr.suburb || '',
+                                        addr.neighbourhood || '',
+                                        addr.quarter || '',
+                                        addr.city_district || '',
+                                        addr.road || ''
+                                    ].join(' ');
+                                    const matched = matchAreaFromGeocodeText(combinedText);
+                                    if (matched) {
+                                        detectedAreaLabel = matched;
+                                    } else {
+                                        detectedAreaLabel = addr.suburb || addr.neighbourhood || addr.quarter || addr.road || addr.city_district || '';
+                                    }
+                                }
+                            } catch (err) {}
+
+                            const addrInput = document.getElementById('cust-address');
+                            if (addrInput && detectedAreaLabel) {
+                                const curVal = addrInput.value.trim();
+                                if (!curVal) {
+                                    addrInput.value = detectedAreaLabel + ', ';
+                                } else if (!curVal.includes(detectedAreaLabel)) {
+                                    addrInput.value = `${detectedAreaLabel}, ${curVal}`;
+                                }
+                                addrInput.focus();
+                            }
+
+                            locBtn.disabled = false;
+                            locBtn.textContent = origText;
+                            showToast(detectedAreaLabel ? `লোকেশন ও এলাকা (${detectedAreaLabel}) বসে গেছে! বাসা/রোড নম্বর যোগ করুন।` : 'বর্তমান লোকেশন কো-অর্ডিনেট যুক্ত হয়েছে!');
+                        }, err => {
+                            locBtn.disabled = false;
+                            locBtn.textContent = origText;
+                            showToast('লোকেশন অনুমতি দিন অথবা ঠিকানা লিখে দিন।');
+                        }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
+                    });
+                }
             }
 
             document.getElementById('customer-pickup-form').addEventListener('submit', async e => {
@@ -1105,10 +1266,14 @@
                     pickupTime: document.getElementById('cust-pickup-time').value,
                     items: document.getElementById('cust-items').value.trim(),
                     notes: document.getElementById('cust-notes').value.trim(),
+                    gpsLat: currentCustomerGps ? currentCustomerGps.gpsLat : null,
+                    gpsLng: currentCustomerGps ? currentCustomerGps.gpsLng : null,
+                    gpsUrl: currentCustomerGps ? currentCustomerGps.gpsUrl : '',
                     stage: 'REQUEST',
                     status: 'PENDING',
                     createdAt: new Date().toISOString()
                 };
+                currentCustomerGps = null;
 
                 requestsMap[reqId] = payload;
                 writeCache(CACHE.REQUESTS, requestsMap);
@@ -1363,9 +1528,25 @@
 
             document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.addEventListener('click', () => switchAdminTab(btn.getAttribute('data-tab'))));
 
+            function getActivePickupRequestsList() {
+                return Object.values(requestsMap).filter(r => {
+                    if (!r || r.ignored === true || r.voucherCreated === true) return false;
+                    const stKey = normalizeStageKey(r.stage || r.status);
+                    return stKey === 'REQUEST' || stKey === 'ACCEPT' || stKey === 'PICKUP';
+                });
+            }
+
+            function updateActiveRequestCounterBadge() {
+                const badge = document.getElementById('req-count-badge');
+                if (badge) {
+                    badge.textContent = getActivePickupRequestsList().length;
+                }
+            }
+
             function renderAdminRequests() {
+                updateActiveRequestCounterBadge();
                 const container = document.getElementById('admin-requests-list');
-                const list = Object.values(requestsMap).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                const list = getActivePickupRequestsList().sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
                 if (!list.length) {
                     container.innerHTML = `<div class="border border-[#1e3a5f]/35 rounded-xl p-5 bg-[#f4f7fa] text-sm">এখনো কোনো পিক-আপ রিকোয়েস্ট আসেনি।</div>`;
                     return;
@@ -1376,6 +1557,20 @@
                         `<option value="${slot}" ${req.pickupTime === slot ? 'selected' : ''}>${slot}</option>`
                     ).join('');
                     const hasCustomTime = req.pickupTime && !PICKUP_TIME_SLOTS.includes(req.pickupTime);
+
+                    let smartStepControl = '';
+                    if (currentSt.key === 'REQUEST') {
+                        smartStepControl = `<button type="button" onclick="window.__setRequestStage('${req.id}', 'ACCEPT')" class="border-2 border-[#1e3a5f] bg-white text-[#1e3a5f] hover:bg-[#f4f7fa] font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">✓ ২. Accept করুন</button>`;
+                    } else if (currentSt.key === 'ACCEPT') {
+                        smartStepControl = `<button type="button" onclick="window.__setRequestStage('${req.id}', 'PICKUP')" class="border-2 border-[#1e3a5f] bg-[#f4f7fa] text-[#1e3a5f] hover:bg-[#e6eef6] font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">✓ ৩. Pickup সম্পন্ন করুন</button>`;
+                    } else {
+                        smartStepControl = `<span class="inline-flex items-center gap-1 border border-[#1e3a5f] bg-[#e6eef6] text-[#1e3a5f] font-bold text-xs px-3 py-2 rounded-lg">✓ Pickup সম্পন্ন</span>`;
+                    }
+
+                    const isPickedUp = currentSt.key === 'PICKUP';
+                    const voucherBtnClass = isPickedUp
+                        ? 'bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer ring-2 ring-[#1e3a5f] ring-offset-2 shadow-sm'
+                        : 'bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer';
 
                     return `
                         <div class="border-2 border-[#1e3a5f] rounded-xl p-4 bg-white space-y-3">
@@ -1400,10 +1595,11 @@
                                 <button type="button" onclick="window.__updateRequestSchedule('${req.id}')" class="bg-[#1e3a5f] text-white font-bold px-3 py-1 rounded-lg cursor-pointer">সেভ করুন</button>
                             </div>
 
-                            <div class="flex flex-wrap gap-2 pt-1">
-                                <button type="button" onclick="window.__setRequestStage('${req.id}', 'ACCEPT')" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] hover:bg-[#f4f7fa] font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">২. Accept করুন</button>
-                                <button type="button" onclick="window.__setRequestStage('${req.id}', 'PICKUP')" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] hover:bg-[#f4f7fa] font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">৩. Pickup হয়েছে</button>
-                                <button type="button" onclick="window.__acceptAndFillVoucher('${req.id}')" class="bg-[#1e3a5f] text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">ভাউচার তৈরি করুন</button>
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                ${smartStepControl}
+                                <button type="button" onclick="window.__acceptAndFillVoucher('${req.id}')" class="${voucherBtnClass}">ভাউচার তৈরি করুন</button>
+                                ${req.gpsUrl ? `<a href="${req.gpsUrl}" target="_blank" rel="noopener" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] hover:bg-[#f4f7fa] font-bold text-xs px-3 py-2 rounded-lg">Google Maps-এ দেখুন</a><button type="button" onclick="window.__copyMapLink('${req.gpsUrl}')" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] hover:bg-[#f4f7fa] font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">ম্যাপ লিংক কপি</button>` : ''}
+                                <button type="button" onclick="window.__ignorePickupRequest('${req.id}')" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] hover:bg-[#f4f7fa] font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">Ignore করুন</button>
                                 <button type="button" onclick="window.__deletePickupRequest('${req.id}')" class="border border-red-700 text-red-700 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">ডিলিট করুন</button>
                             </div>
                         </div>
@@ -1445,6 +1641,9 @@
                 const req = requestsMap[reqId];
                 if (!req) return;
                 activeRequestIdForVoucher = reqId;
+                activeVoucherGps = req.gpsUrl
+                    ? { gpsLat: req.gpsLat ?? null, gpsLng: req.gpsLng ?? null, gpsUrl: req.gpsUrl }
+                    : null;
                 generateNextVoucherId();
                 document.getElementById('vc-name').value = req.name;
                 document.getElementById('vc-phone').value = req.phone;
@@ -1455,6 +1654,20 @@
                 renderBuilderItems();
                 switchAdminTab('tab-create');
                 showToast('কাস্টমারের তথ্য ও Required Notes ভাউচার ফরমে বসানো হয়েছে!');
+            };
+
+            window.__ignorePickupRequest = async function (reqId) {
+                const req = requestsMap[reqId];
+                if (!req) return;
+                const updates = { ignored: true, stage: 'IGNORED', status: 'IGNORED' };
+                Object.assign(req, updates);
+                writeCache(CACHE.REQUESTS, requestsMap);
+                if (firebaseReady && db) {
+                    try { await db.ref(`${ROOT_PATH}/requests/${reqId}`).update(updates); } catch (err) {}
+                }
+                renderAdminRequests();
+                refreshHomeLiveStatus();
+                showToast(`রিকোয়েস্ট (${reqId}) Ignore করে পিক-আপ তালিকা থেকে বাদ দেওয়া হয়েছে`);
             };
 
             window.__deletePickupRequest = function (reqId) {
@@ -1589,33 +1802,39 @@
                     sampleDress: document.getElementById('vc-sample-dress').value.trim(),
                     deliveryDate: document.getElementById('vc-delivery-date').value,
                     notes: document.getElementById('vc-notes').value.trim(),
+                    gpsLat: activeVoucherGps ? activeVoucherGps.gpsLat : null,
+                    gpsLng: activeVoucherGps ? activeVoucherGps.gpsLng : null,
+                    gpsUrl: activeVoucherGps ? activeVoucherGps.gpsUrl : '',
                     stage: 'PICKUP',
                     paymentStatus: 'DUE',
                     createdAt: nowISO,
                     createdDisplay: formatBanglaDateTime(nowISO)
                 };
+                activeVoucherGps = null;
 
+                const sourceReqId = activeRequestIdForVoucher;
                 vouchersMap[voucherId] = voucherObj;
                 writeCache(CACHE.VOUCHERS, vouchersMap);
-                if (activeRequestIdForVoucher && requestsMap[activeRequestIdForVoucher]) {
-                    requestsMap[activeRequestIdForVoucher].status = 'ACCEPTED';
-                    requestsMap[activeRequestIdForVoucher].stage = 'PICKUP';
+                if (sourceReqId && requestsMap[sourceReqId]) {
+                    delete requestsMap[sourceReqId];
                     writeCache(CACHE.REQUESTS, requestsMap);
                 }
 
                 if (firebaseReady && db) {
                     try {
                         await db.ref(`${ROOT_PATH}/vouchers/${voucherId}`).set(voucherObj);
-                        if (activeRequestIdForVoucher && requestsMap[activeRequestIdForVoucher]) {
-                            await db.ref(`${ROOT_PATH}/requests/${activeRequestIdForVoucher}`).update({ status: 'ACCEPTED', stage: 'PICKUP' });
+                        if (sourceReqId) {
+                            await db.ref(`${ROOT_PATH}/requests/${sourceReqId}`).remove();
                         }
                     } catch (err) {}
                 }
 
                 activeRequestIdForVoucher = null;
                 document.getElementById('voucher-count-badge').textContent = Object.keys(vouchersMap).length;
+                renderAdminRequests();
                 renderAdminVouchers();
-                showToast(`Due Voucher (${voucherId}) তৈরি হয়েছে!`);
+                switchAdminTab('tab-vouchers');
+                showToast(`Due Voucher (${voucherId}) তৈরি হয়েছে এবং সকল ভাউচার ও স্ট্যাটাসে স্থানান্তরিত হয়েছে!`);
                 openVoucherModal(voucherObj);
 
                 e.target.reset();
@@ -1687,6 +1906,7 @@
                             </div>
                             <div class="flex flex-wrap gap-2 pt-1 border-t border-[#1e3a5f]/15">
                                 <button type="button" onclick="window.__openVoucherById('${v.voucherId}')" class="bg-[#1e3a5f] text-white text-xs font-bold px-3.5 py-2 rounded-lg cursor-pointer">ভাউচার ডিটেইলস</button>
+                                ${v.gpsUrl ? `<a href="${v.gpsUrl}" target="_blank" rel="noopener" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] text-xs font-bold px-3 py-2 rounded-lg">Google Maps-এ দেখুন</a><button type="button" onclick="window.__copyMapLink('${v.gpsUrl}')" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">ম্যাপ লিংক কপি</button>` : ''}
                                 <a href="sms:${digitsOnly(v.custPhone)}?body=${encodeURIComponent(smsText)}" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] text-xs font-bold px-3 py-2 rounded-lg">SMS পাঠান</a>
                                 <a href="https://wa.me/${toBDIntlPhone(v.custPhone)}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] text-xs font-bold px-3 py-2 rounded-lg">WhatsApp</a>
                                 <button type="button" onclick="window.__copyVoucherUrl('${v.voucherId}')" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">লিংক কপি</button>
