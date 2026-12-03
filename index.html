@@ -1910,6 +1910,9 @@
 		    modal.classList.add('hidden');
 		    modal.classList.remove('flex');
 		}
+		document.addEventListener('keydown', (e) => {
+		    if (e.key === 'Escape') closeServiceAreaModal();
+		});
 	</script>
 	
 	<!-----------------------SERVICE WORKER---------------------->
@@ -1921,9 +1924,6 @@
 	        .catch((err) => console.error('SW registration failed:', err));
 	    });
 	  }
-		document.addEventListener('keydown', (e) => {
-		    if (e.key === 'Escape') closeServiceAreaModal();
-		});
 	</script>
 </body>
 </html>
