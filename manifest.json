@@ -6,7 +6,7 @@
   "scope": "/ghoroa-selai-seba/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#111111",
+  "theme_color": "#1e3a5f",
   "icons": [
     {
       "src": "icon.svg",
