@@ -307,12 +307,12 @@
         ================================================================== -->
         <section id="view-track" class="hidden space-y-5">
             <div class="border-2 border-[#1e3a5f] rounded-2xl p-4 sm:p-6 bg-white shadow-sm">
-                <h2 class="text-lg sm:text-xl font-bold text-[#1e3a5f]">অর্ডার খুঁজুন</h2>
+                <h2 class="text-lg sm:text-xl font-bold text-[#1e3a5f]"> আপনার অর্ডার খুঁজুন</h2>
                 <p class="text-xs sm:text-sm text-slate-600 mt-0.5 mb-4">
-                    মোবাইল নম্বর, ভাউচার নং অথবা রিকোয়েস্ট আইডি দিয়ে লাইভ অবস্থা দেখুন:
+                    মোবাইল নম্বর, ভাউচার নং অথবা রিকোয়েস্ট আইডি দিয়ে আপনার অর্ডারের লাইভ অবস্থা দেখুন:
                 </p>
                 <form id="track-order-form" class="flex flex-col sm:flex-row gap-2.5">
-                    <input id="track-query-input" type="text" required placeholder="01XXXXXXXXX বা DV-... বা REQ-..." class="flex-1 border rounded-xl px-3.5 py-2.5 text-sm sm:text-base font-medium">
+                    <input id="track-query-input" type="text" required placeholder="মোবাইল নম্বর, ভাউচার নং অথবা রিকোয়েস্ট আইডি" class="flex-1 border rounded-xl px-3.5 py-2.5 text-sm sm:text-base font-medium">
                     <button type="submit" class="bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold px-6 py-2.5 rounded-xl text-sm sm:text-base cursor-pointer shrink-0">
                         খুঁজুন
                     </button>
@@ -328,7 +328,7 @@
                         <h2 id="home-status-title" class="text-base sm:text-xl font-bold text-[#1e3a5f] mt-1">-</h2>
                     </div>
                     <button type="button" id="btn-open-home-voucher" class="hidden bg-[#1e3a5f] text-white text-xs font-bold px-3.5 py-2 rounded-lg cursor-pointer">
-                        Due Voucher দেখুন
+                        ভাউচার ডিটেইলস
                     </button>
                 </div>
                 <div id="home-status-body"></div>
@@ -362,7 +362,7 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <a id="cust-btn-call" href="tel:01601499664" class="flex items-center justify-center gap-2 bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold text-sm py-3.5 px-4 rounded-xl">
-                        <span>সরাসরি কল করুন</span>
+                        <span>কল করুন</span>
                     </a>
                     <a id="cust-btn-wa" href="https://wa.me/8801601499664" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 border-2 border-[#1e3a5f] bg-white text-[#1e3a5f] hover:bg-[#f4f7fa] font-bold text-sm py-3.5 px-4 rounded-xl">
                         <span>WhatsApp</span>
@@ -435,10 +435,10 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#1e3a5f] pb-3.5 mb-5 no-print">
             <div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <h1 class="text-lg sm:text-2xl font-bold text-[#1e3a5f]">অ্যাডমিন প্যানেল — ঘরোয়া সেলাই সেবা</h1>
+                    <h1 class="text-lg sm:text-2xl font-bold text-[#1e3a5f]">অ্যাডমিন প্যানেল</h1>
                     <span id="db-status-badge" class="text-[11px] font-bold px-2 py-0.5 border border-[#1e3a5f] rounded bg-[#f4f7fa] text-[#1e3a5f]">সংযুক্ত হচ্ছে...</span>
                 </div>
-                <p class="text-xs text-slate-600 mt-0.5">স্ট্যাটাস, পিক-আপ সময়, ডেলিভারি তারিখ ও Required Notes এখান থেকেই ম্যানেজ করুন</p>
+                <p class="text-xs text-slate-600 mt-0.5">স্ট্যাটাস, পিক-আপ সময়, ডেলিভারি তারিখ ও দরকারি নোটস এখান থেকেই ম্যানেজ করুন</p>
             </div>
             <div class="flex items-center gap-2">
                 <button type="button" id="btn-view-customer" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] px-3 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer">কাস্টমার ভিউ</button>
@@ -1389,20 +1389,20 @@
                             ${req.notes ? `<div class="bg-[#f4f7fa] border border-[#1e3a5f]/25 rounded-lg p-2.5 text-xs sm:text-sm"><strong class="text-[#1e3a5f]">Required Notes:</strong> ${req.notes}</div>` : ''}
 
                             <div class="bg-[#f4f7fa] border border-[#1e3a5f]/20 rounded-xl p-2.5 flex flex-wrap items-center gap-2 text-xs">
-                                <span class="font-bold text-[#1e3a5f]">পিক-আপ সময় পরিবর্তন:</span>
+                                <span class="font-bold text-[#1e3a5f]">পিক-আপের সময় পরিবর্তন:</span>
                                 <input type="date" id="req-date-${req.id}" value="${req.pickupDate || getISODateOffset(0)}" class="border rounded-lg px-2 py-1 text-xs font-bold">
                                 <select id="req-time-${req.id}" class="border rounded-lg px-2 py-1 text-xs font-bold">
                                     ${hasCustomTime ? `<option value="${req.pickupTime}" selected>${req.pickupTime}</option>` : ''}
                                     ${timeOptions}
                                 </select>
-                                <button type="button" onclick="window.__updateRequestSchedule('${req.id}')" class="bg-[#1e3a5f] text-white font-bold px-3 py-1 rounded-lg cursor-pointer">সময় সেভ করুন</button>
+                                <button type="button" onclick="window.__updateRequestSchedule('${req.id}')" class="bg-[#1e3a5f] text-white font-bold px-3 py-1 rounded-lg cursor-pointer">সেভ করুন</button>
                             </div>
 
                             <div class="flex flex-wrap gap-2 pt-1">
                                 <button type="button" onclick="window.__setRequestStage('${req.id}', 'ACCEPT')" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] hover:bg-[#f4f7fa] font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">২. Accept করুন</button>
                                 <button type="button" onclick="window.__setRequestStage('${req.id}', 'PICKUP')" class="border border-[#1e3a5f] bg-white text-[#1e3a5f] hover:bg-[#f4f7fa] font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">৩. Pickup হয়েছে</button>
                                 <button type="button" onclick="window.__acceptAndFillVoucher('${req.id}')" class="bg-[#1e3a5f] text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">ভাউচার তৈরি করুন</button>
-                                <button type="button" onclick="window.__deletePickupRequest('${req.id}')" class="border border-red-700 text-red-700 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">🔒 মুছুন (PIN)</button>
+                                <button type="button" onclick="window.__deletePickupRequest('${req.id}')" class="border border-red-700 text-red-700 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">ডিলিট করুন</button>
                             </div>
                         </div>
                     `;
