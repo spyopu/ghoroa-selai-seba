@@ -7,7 +7,8 @@
 	
     <title>ঘরোয়া সেলাই সেবা</title>
 	
-    <script src="https://cdn.tailwindcss.com"></script><link rel="manifest" href="/ghoroa-selai-seba/manifest.json?v=2">
+    <script src="https://cdn.tailwindcss.com"></script>
+	<link rel="manifest" href="/ghoroa-selai-seba/manifest.json?v=2">
 	<link rel="icon" type="image/svg+xml" href="/ghoroa-selai-seba/icon.svg?v=2">
 	<link rel="apple-touch-icon" sizes="192x192" href="/ghoroa-selai-seba/icon-192.png?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+	
     <style>
         :root {
             --paper-white: #ffffff;
@@ -944,24 +946,120 @@
                 return null;
             }
 
+            let headerWatchId = null;
+            let lastGeocodeCoordKey = '';
+            let lastDetectedArea = '';
+
+            async function resolveAreaNameFromCoords(lat, lng) {
+                const coordKey = `${lat.toFixed(3)},${lng.toFixed(3)}`;
+                if (coordKey === lastGeocodeCoordKey && lastDetectedArea) {
+                    return lastDetectedArea;
+                }
+                try {
+                    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&accept-language=bn,en`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        const addr = data.address || {};
+                        const combinedText = [
+                            data.display_name || '',
+                            addr.suburb || '',
+                            addr.neighbourhood || '',
+                            addr.quarter || '',
+                            addr.city_district || '',
+                            addr.road || ''
+                        ].join(' ');
+                        const matched = matchAreaFromGeocodeText(combinedText);
+                        const areaName = matched || addr.suburb || addr.neighbourhood || addr.quarter || addr.road || addr.city_district || addr.city || '';
+                        if (areaName) {
+                            lastGeocodeCoordKey = coordKey;
+                            lastDetectedArea = areaName;
+                        }
+                        return areaName;
+                    }
+                } catch (err) {}
+                return lastDetectedArea || '';
+            }
+
+            function updateHeaderLocationBadge(displayArea) {
+                const badgeEl = document.getElementById('header-loc-area-badge');
+                if (!badgeEl || !displayArea) return;
+                badgeEl.textContent = displayArea;
+                badgeEl.title = displayArea;
+                badgeEl.classList.remove('hidden');
+            }
+
+            function startHeaderLiveWatchPosition(showNotification = false) {
+                if (!navigator.geolocation) return;
+                if (headerWatchId !== null) {
+                    navigator.geolocation.clearWatch(headerWatchId);
+                    headerWatchId = null;
+                }
+                const labelEl = document.getElementById('header-loc-label');
+                const origLabelText = labelEl ? labelEl.textContent : 'লোকেশন';
+                if (labelEl) labelEl.textContent = 'খুঁজছে...';
+
+                headerWatchId = navigator.geolocation.watchPosition(async pos => {
+                    const lat = Number(pos.coords.latitude.toFixed(6));
+                    const lng = Number(pos.coords.longitude.toFixed(6));
+                    const gpsUrl = buildGoogleMapsUrl(lat, lng);
+                    currentCustomerGps = { gpsLat: lat, gpsLng: lng, gpsUrl };
+
+                    const detectedAreaLabel = await resolveAreaNameFromCoords(lat, lng);
+                    const displayArea = detectedAreaLabel || `${lat.toFixed(2)}, ${lng.toFixed(2)}`;
+                    const prevBadgeText = document.getElementById('header-loc-area-badge')?.textContent || '';
+
+                    updateHeaderLocationBadge(displayArea);
+                    if (labelEl) labelEl.textContent = origLabelText || 'লোকেশন';
+
+                    const addrInput = document.getElementById('cust-address');
+                    if (addrInput && detectedAreaLabel) {
+                        const curVal = addrInput.value.trim();
+                        if (!curVal) {
+                            addrInput.value = detectedAreaLabel + ', ';
+                        } else if (!curVal.includes(detectedAreaLabel)) {
+                            addrInput.value = `${detectedAreaLabel}, ${curVal}`;
+                        }
+                    }
+
+                    if (showNotification || (prevBadgeText && prevBadgeText !== displayArea)) {
+                        showToast(detectedAreaLabel ? `বর্তমান এলাকা: ${detectedAreaLabel}` : 'বর্তমান লোকেশন আপডেট হয়েছে!');
+                    }
+                }, () => {
+                    if (labelEl) labelEl.textContent = origLabelText || 'লোকেশন';
+                }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 });
+            }
+
+            function initAutoHeaderLocationIfPermitted() {
+                if (!navigator.geolocation) return;
+                if (navigator.permissions && typeof navigator.permissions.query === 'function') {
+                    navigator.permissions.query({ name: 'geolocation' }).then(status => {
+                        if (status.state === 'granted') {
+                            startHeaderLiveWatchPosition(false);
+                        }
+                        status.onchange = () => {
+                            if (status.state === 'granted') {
+                                startHeaderLiveWatchPosition(false);
+                            }
+                        };
+                    }).catch(() => {});
+                }
+            }
+
             function detectAndFillCurrentLocation(triggerBtnEl, openPickupDrawerAfter = false) {
                 if (!navigator.geolocation) {
                     showToast('আপনার ব্রাউজারে লোকেশন সুবিধা নেই।');
                     return;
                 }
                 const isHeaderTrigger = triggerBtnEl && triggerBtnEl.id === 'btn-header-current-location';
-                const labelEl = isHeaderTrigger ? document.getElementById('header-loc-label') : null;
-                const badgeEl = isHeaderTrigger ? document.getElementById('header-loc-area-badge') : null;
-                const origBtnHtml = triggerBtnEl && !isHeaderTrigger ? triggerBtnEl.innerHTML : '';
-                const origLabelText = labelEl ? labelEl.textContent : '';
+                if (isHeaderTrigger) {
+                    startHeaderLiveWatchPosition(true);
+                    return;
+                }
 
+                const origBtnHtml = triggerBtnEl ? triggerBtnEl.innerHTML : '';
                 if (triggerBtnEl) {
                     triggerBtnEl.disabled = true;
-                    if (isHeaderTrigger && labelEl) {
-                        labelEl.textContent = 'খুঁজছে...';
-                    } else if (triggerBtnEl) {
-                        triggerBtnEl.textContent = 'লোকেশন নেওয়া হচ্ছে...';
-                    }
+                    triggerBtnEl.textContent = 'লোকেশন নেওয়া হচ্ছে...';
                 }
 
                 navigator.geolocation.getCurrentPosition(async pos => {
@@ -970,36 +1068,10 @@
                     const gpsUrl = buildGoogleMapsUrl(lat, lng);
                     currentCustomerGps = { gpsLat: lat, gpsLng: lng, gpsUrl };
 
-                    let detectedAreaLabel = '';
-                    try {
-                        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&accept-language=bn,en`);
-                        if (res.ok) {
-                            const data = await res.json();
-                            const addr = data.address || {};
-                            const combinedText = [
-                                data.display_name || '',
-                                addr.suburb || '',
-                                addr.neighbourhood || '',
-                                addr.quarter || '',
-                                addr.city_district || '',
-                                addr.road || ''
-                            ].join(' ');
-                            const matched = matchAreaFromGeocodeText(combinedText);
-                            if (matched) {
-                                detectedAreaLabel = matched;
-                            } else {
-                                detectedAreaLabel = addr.suburb || addr.neighbourhood || addr.quarter || addr.road || addr.city_district || addr.city || '';
-                            }
-                        }
-                    } catch (err) {}
-
+                    const detectedAreaLabel = await resolveAreaNameFromCoords(lat, lng);
                     const displayArea = detectedAreaLabel || `${lat.toFixed(2)}, ${lng.toFixed(2)}`;
-
-                    if (isHeaderTrigger && badgeEl) {
-                        badgeEl.textContent = displayArea;
-                        badgeEl.title = displayArea;
-                        badgeEl.classList.remove('hidden');
-                    }
+                    updateHeaderLocationBadge(displayArea);
+                    startHeaderLiveWatchPosition(false);
 
                     if (openPickupDrawerAfter) {
                         switchPublicView('view-home');
@@ -1020,21 +1092,13 @@
 
                     if (triggerBtnEl) {
                         triggerBtnEl.disabled = false;
-                        if (isHeaderTrigger && labelEl) {
-                            labelEl.textContent = origLabelText || 'লোকেশন';
-                        } else if (origBtnHtml) {
-                            triggerBtnEl.innerHTML = origBtnHtml;
-                        }
+                        if (origBtnHtml) triggerBtnEl.innerHTML = origBtnHtml;
                     }
                     showToast(detectedAreaLabel ? `বর্তমান এলাকা: ${detectedAreaLabel}` : 'বর্তমান লোকেশন শনাক্ত হয়েছে!');
                 }, () => {
                     if (triggerBtnEl) {
                         triggerBtnEl.disabled = false;
-                        if (isHeaderTrigger && labelEl) {
-                            labelEl.textContent = origLabelText || 'লোকেশন';
-                        } else if (origBtnHtml) {
-                            triggerBtnEl.innerHTML = origBtnHtml;
-                        }
+                        if (origBtnHtml) triggerBtnEl.innerHTML = origBtnHtml;
                     }
                     showToast('লোকেশন অনুমতি দিন অথবা ঠিকানা লিখে দিন।');
                 }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
@@ -1350,11 +1414,19 @@
                 }
 
                 let matchedReq = null;
-                if (activeHomeTracker.reqId && requestsMap[activeHomeTracker.reqId]) {
-                    matchedReq = requestsMap[activeHomeTracker.reqId];
-                } else if (activeHomeTracker.phone) {
+                if (activeHomeTracker.reqId) {
+                    if (requestsMap[activeHomeTracker.reqId] && !requestsMap[activeHomeTracker.reqId].ignored) {
+                        matchedReq = requestsMap[activeHomeTracker.reqId];
+                    } else if (!matchedVoucher) {
+                        activeHomeTracker = null;
+                        writeCache(CACHE.MY_TRACK, null);
+                        card.classList.add('hidden');
+                        return;
+                    }
+                }
+                if (!matchedReq && activeHomeTracker && activeHomeTracker.phone) {
                     const qDigits = digitsOnly(activeHomeTracker.phone);
-                    const rList = Object.values(requestsMap).filter(r => qDigits.length >= 6 && digitsOnly(r.phone).endsWith(qDigits.slice(-10)));
+                    const rList = Object.values(requestsMap).filter(r => !r.ignored && qDigits.length >= 6 && digitsOnly(r.phone).endsWith(qDigits.slice(-10)));
                     if (rList.length) {
                         rList.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
                         matchedReq = rList[0];
@@ -1428,6 +1500,20 @@
                 db.ref(`${ROOT_PATH}/requests`).on('value', snap => {
                     requestsMap = snap.val() || {};
                     writeCache(CACHE.REQUESTS, requestsMap);
+                    renderAdminRequests();
+                    refreshHomeLiveStatus();
+                }, () => {});
+
+                db.ref(`${ROOT_PATH}/requests`).on('child_removed', snap => {
+                    const removedId = snap.key;
+                    if (removedId && requestsMap[removedId]) {
+                        delete requestsMap[removedId];
+                        writeCache(CACHE.REQUESTS, requestsMap);
+                    }
+                    if (activeHomeTracker && activeHomeTracker.reqId === removedId) {
+                        activeHomeTracker = null;
+                        writeCache(CACHE.MY_TRACK, null);
+                    }
                     renderAdminRequests();
                     refreshHomeLiveStatus();
                 }, () => {});
@@ -2389,6 +2475,7 @@
             initVoucherBuilderControls();
             checkUrlDeepLink();
             initFirebaseListeners();
+            initAutoHeaderLocationIfPermitted();
             refreshHomeLiveStatus();
         })();
     </script>
