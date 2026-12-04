@@ -1,7 +1,7 @@
 {
-  "name": "ঘরোয়া সেলাই সেবা",
-  "short_name": "ঘরোয়া সেলাই",
-  "description": "হোম পিক-অ্যান্ড-ড্রপ টেইলরিং সার্ভিস - কোনাপাড়া, ঢাকা",
+  "name": "ঘরোয়া সেলাই সেবা",
+  "short_name": "ঘরোয়া সেলাই",
+  "description": "হোম পিক-অ্যান্ড-ড্রপ টেইলরিং সার্ভিস - কোনাপাড়া, ঢাকা",
   "start_url": "/ghoroa-selai-seba/",
   "scope": "/ghoroa-selai-seba/",
   "display": "standalone",
@@ -9,10 +9,28 @@
   "theme_color": "#1e3a5f",
   "icons": [
     {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
