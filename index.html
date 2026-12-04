@@ -995,7 +995,7 @@
                     headerWatchId = null;
                 }
                 const labelEl = document.getElementById('header-loc-label');
-                const origLabelText = labelEl ? labelEl.textContent : 'লোকেশন';
+                const origLabelText = labelEl ? labelEl.textContent : ' ';
                 if (labelEl) labelEl.textContent = 'খুঁজছে...';
 
                 headerWatchId = navigator.geolocation.watchPosition(async pos => {
