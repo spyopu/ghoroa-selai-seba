@@ -120,7 +120,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
                     </svg>
                     <span id="header-loc-label">লোকেশন</span>
-                    <span id="header-loc-area-badge" class="hidden max-w-[110px] sm:max-w-[160px] truncate px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-bold leading-none"></span>
+                    <span id="header-loc-area-badge" class="hidden max-w-[125px] sm:max-w-[180px] truncate text-rose-700 text-xs font-bold leading-none"></span>
                 </button>
                 <button type="button" id="btn-toggle-service-area" class="px-3 sm:px-3.5 py-1.5 rounded-xl border border-sky-700 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-bold cursor-pointer transition inline-flex items-center gap-1.5">
                     <svg class="w-3.5 h-3.5 text-sky-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -567,9 +567,9 @@
         </div>
 
         <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-6 no-print">
-            <button type="button" data-tab="tab-requests" class="admin-tab-btn bg-[#1e3a5f] text-white border border-[#1e3a5f] py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer"> পিক-আপ রিকোয়েস্ট <span id="req-count-badge">0</span>)</button>
+            <button type="button" data-tab="tab-requests" class="admin-tab-btn bg-[#1e3a5f] text-white border border-[#1e3a5f] py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer"> পিক-আপ রিকোয়েস্ট (<span id="req-count-badge">0</span>)</button>
             <button type="button" data-tab="tab-create" class="admin-tab-btn bg-white text-[#1e3a5f] border border-[#1e3a5f] py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer"> নতুন ভাউচার </button>
-            <button type="button" data-tab="tab-vouchers" class="admin-tab-btn bg-white text-[#1e3a5f] border border-[#1e3a5f] py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer"> সকল ভাউচার ও স্ট্যাটাস <span id="voucher-count-badge">0</span>)</button>
+            <button type="button" data-tab="tab-vouchers" class="admin-tab-btn bg-white text-[#1e3a5f] border border-[#1e3a5f] py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer"> সকল ভাউচার ও স্ট্যাটাস (<span id="voucher-count-badge">0</span>)</button>
             <button type="button" data-tab="tab-settings" class="admin-tab-btn bg-white text-[#1e3a5f] border border-[#1e3a5f] py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer"> সেটিংস </button>
         </nav>
 
@@ -583,8 +583,8 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1e3a5f]/20 pb-3">
                     <h2 class="text-base sm:text-xl font-bold text-[#1e3a5f]">নতুন ভাউচার </h2>
                     <div class="flex items-center gap-2">
-                        <label class="text-xs font-bold">ভাউচার নং:</label>
-                        <input id="vc-id" type="text" required class="border rounded-lg px-2.5 py-1 text-sm font-bold w-36">
+                        <label for="vc-id" class="text-xs font-bold">ভাউচার নং:</label>
+                        <input id="vc-id" type="text" required title="চাইলে ভাউচার নং এডিট বা রিনেম করতে পারবেন" placeholder="DV-2026-1001" class="border rounded-lg px-2.5 py-1 text-sm font-bold w-40">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -981,8 +981,18 @@
             }
 
             function updateHeaderLocationBadge(displayArea) {
+                const headerBtn = document.getElementById('btn-header-current-location');
+                const labelEl = document.getElementById('header-loc-label');
                 const badgeEl = document.getElementById('header-loc-area-badge');
                 if (!badgeEl || !displayArea) return;
+                if (labelEl) {
+                    labelEl.textContent = '';
+                    labelEl.classList.add('hidden');
+                }
+                if (headerBtn) {
+                    headerBtn.classList.remove('border', 'border-rose-600', 'bg-rose-50', 'hover:bg-rose-100', 'px-2.5', 'sm:px-3', 'py-1.5', 'rounded-xl');
+                    headerBtn.classList.add('bg-transparent', 'border-0', 'px-1', 'py-1');
+                }
                 badgeEl.textContent = displayArea;
                 badgeEl.title = displayArea;
                 badgeEl.classList.remove('hidden');
@@ -995,8 +1005,9 @@
                     headerWatchId = null;
                 }
                 const labelEl = document.getElementById('header-loc-label');
-                const origLabelText = labelEl ? labelEl.textContent : ' ';
-                if (labelEl) labelEl.textContent = 'খুঁজছে...';
+                const badgeEl = document.getElementById('header-loc-area-badge');
+                const hasDetectedAlready = badgeEl && !badgeEl.classList.contains('hidden');
+                if (labelEl && !hasDetectedAlready) labelEl.textContent = 'খুঁজছে...';
 
                 headerWatchId = navigator.geolocation.watchPosition(async pos => {
                     const lat = Number(pos.coords.latitude.toFixed(6));
@@ -1009,7 +1020,6 @@
                     const prevBadgeText = document.getElementById('header-loc-area-badge')?.textContent || '';
 
                     updateHeaderLocationBadge(displayArea);
-                    if (labelEl) labelEl.textContent = origLabelText || 'লোকেশন';
 
                     const addrInput = document.getElementById('cust-address');
                     if (addrInput && detectedAreaLabel) {
@@ -1025,7 +1035,11 @@
                         showToast(detectedAreaLabel ? `বর্তমান এলাকা: ${detectedAreaLabel}` : 'বর্তমান লোকেশন আপডেট হয়েছে!');
                     }
                 }, () => {
-                    if (labelEl) labelEl.textContent = origLabelText || 'লোকেশন';
+                    const isBadgeHidden = !badgeEl || badgeEl.classList.contains('hidden');
+                    if (labelEl && isBadgeHidden) {
+                        labelEl.classList.remove('hidden');
+                        labelEl.textContent = 'লোকেশন';
+                    }
                 }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 });
             }
 
@@ -1404,7 +1418,11 @@
                 let matchedVoucher = null;
                 if (activeHomeTracker.voucherId && vouchersMap[activeHomeTracker.voucherId]) {
                     matchedVoucher = vouchersMap[activeHomeTracker.voucherId];
-                } else if (activeHomeTracker.phone) {
+                } else if (activeHomeTracker.reqId) {
+                    const linkedByReq = Object.values(vouchersMap).find(v => v && v.sourceReqId === activeHomeTracker.reqId);
+                    if (linkedByReq) matchedVoucher = linkedByReq;
+                }
+                if (!matchedVoucher && activeHomeTracker.phone) {
                     const qDigits = digitsOnly(activeHomeTracker.phone);
                     const vList = Object.values(vouchersMap).filter(v => qDigits.length >= 6 && digitsOnly(v.custPhone).endsWith(qDigits.slice(-10)));
                     if (vList.length) {
@@ -1413,35 +1431,13 @@
                     }
                 }
 
-                let matchedReq = null;
-                if (activeHomeTracker.reqId) {
-                    if (requestsMap[activeHomeTracker.reqId] && !requestsMap[activeHomeTracker.reqId].ignored) {
-                        matchedReq = requestsMap[activeHomeTracker.reqId];
-                    } else if (!matchedVoucher) {
-                        activeHomeTracker = null;
-                        writeCache(CACHE.MY_TRACK, null);
-                        card.classList.add('hidden');
-                        return;
-                    }
-                }
-                if (!matchedReq && activeHomeTracker && activeHomeTracker.phone) {
-                    const qDigits = digitsOnly(activeHomeTracker.phone);
-                    const rList = Object.values(requestsMap).filter(r => !r.ignored && qDigits.length >= 6 && digitsOnly(r.phone).endsWith(qDigits.slice(-10)));
-                    if (rList.length) {
-                        rList.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-                        matchedReq = rList[0];
-                    }
-                }
-
-                if (!matchedVoucher && !matchedReq) {
-                    card.classList.add('hidden');
-                    return;
-                }
-
-                card.classList.remove('hidden');
-
                 if (matchedVoucher) {
+                    if (activeHomeTracker.voucherId !== matchedVoucher.voucherId || activeHomeTracker.reqId) {
+                        activeHomeTracker = { voucherId: matchedVoucher.voucherId, phone: matchedVoucher.custPhone };
+                        writeCache(CACHE.MY_TRACK, activeHomeTracker);
+                    }
                     const st = getStageInfo(matchedVoucher.stage);
+                    card.classList.remove('hidden');
                     titleEl.textContent = `${matchedVoucher.custName} (${matchedVoucher.voucherId}) — ${st.label}`;
                     voucherBtn.classList.remove('hidden');
                     voucherBtn.onclick = () => openVoucherModal(matchedVoucher);
@@ -1454,20 +1450,48 @@
                         </div>
                         ${render8StepTimelineHTML(matchedVoucher.stage, matchedVoucher)}
                     `;
-                } else if (matchedReq) {
-                    const reqStage = matchedReq.stage || (matchedReq.status === 'ACCEPTED' ? 'ACCEPT' : 'REQUEST');
-                    const st = getStageInfo(reqStage);
-                    titleEl.textContent = `${matchedReq.name} (${matchedReq.id}) — ${st.label}`;
-                    voucherBtn.classList.add('hidden');
-                    bodyEl.innerHTML = `
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3 text-xs sm:text-sm bg-white border border-[#1e3a5f]/25 rounded-lg p-3">
-                            <div><strong>পিক-আপ সময়:</strong> <span class="text-sky-800 font-semibold">${matchedReq.pickupDate} (${matchedReq.pickupTime})</span></div>
-                            <div><strong>পোশাক:</strong> ${matchedReq.items}</div>
-                            ${matchedReq.notes ? `<div class="sm:col-span-2 pt-1 border-t border-slate-100"><strong>Required Notes:</strong> ${matchedReq.notes}</div>` : ''}
-                        </div>
-                        ${render8StepTimelineHTML(reqStage, matchedReq)}
-                    `;
+                    return;
                 }
+
+                let matchedReq = null;
+                if (activeHomeTracker.reqId) {
+                    const candidateReq = requestsMap[activeHomeTracker.reqId];
+                    if (candidateReq && !candidateReq.ignored && !candidateReq.voucherCreated) {
+                        matchedReq = candidateReq;
+                    } else {
+                        activeHomeTracker = null;
+                        writeCache(CACHE.MY_TRACK, null);
+                        card.classList.add('hidden');
+                        return;
+                    }
+                }
+                if (!matchedReq && activeHomeTracker && activeHomeTracker.phone) {
+                    const qDigits = digitsOnly(activeHomeTracker.phone);
+                    const rList = Object.values(requestsMap).filter(r => !r.ignored && !r.voucherCreated && qDigits.length >= 6 && digitsOnly(r.phone).endsWith(qDigits.slice(-10)));
+                    if (rList.length) {
+                        rList.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                        matchedReq = rList[0];
+                    }
+                }
+
+                if (!matchedReq) {
+                    card.classList.add('hidden');
+                    return;
+                }
+
+                card.classList.remove('hidden');
+                const reqStage = matchedReq.stage || (matchedReq.status === 'ACCEPTED' ? 'ACCEPT' : 'REQUEST');
+                const st = getStageInfo(reqStage);
+                titleEl.textContent = `${matchedReq.name} (${matchedReq.id}) — ${st.label}`;
+                voucherBtn.classList.add('hidden');
+                bodyEl.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3 text-xs sm:text-sm bg-white border border-[#1e3a5f]/25 rounded-lg p-3">
+                        <div><strong>পিক-আপ সময়:</strong> <span class="text-sky-800 font-semibold">${matchedReq.pickupDate} (${matchedReq.pickupTime})</span></div>
+                        <div><strong>পোশাক:</strong> ${matchedReq.items}</div>
+                        ${matchedReq.notes ? `<div class="sm:col-span-2 pt-1 border-t border-slate-100"><strong>Required Notes:</strong> ${matchedReq.notes}</div>` : ''}
+                    </div>
+                    ${render8StepTimelineHTML(reqStage, matchedReq)}
+                `;
             }
 
             function initFirebaseListeners() {
@@ -1493,6 +1517,11 @@
                     vouchersMap = snap.val() || {};
                     writeCache(CACHE.VOUCHERS, vouchersMap);
                     document.getElementById('voucher-count-badge').textContent = Object.keys(vouchersMap).length;
+                    const activeAdminTab = document.querySelector('.admin-tab-panel:not(.hidden)');
+                    if (activeAdminTab && activeAdminTab.id === 'tab-create' && !builderItems.length && !document.getElementById('vc-name').value.trim()) {
+                        generateNextVoucherId();
+                    }
+                    renderAdminRequests();
                     renderAdminVouchers();
                     refreshHomeLiveStatus();
                 }, () => {});
@@ -1511,8 +1540,14 @@
                         writeCache(CACHE.REQUESTS, requestsMap);
                     }
                     if (activeHomeTracker && activeHomeTracker.reqId === removedId) {
-                        activeHomeTracker = null;
-                        writeCache(CACHE.MY_TRACK, null);
+                        const linkedVoucher = Object.values(vouchersMap).find(v => v && v.sourceReqId === removedId);
+                        if (linkedVoucher) {
+                            activeHomeTracker = { voucherId: linkedVoucher.voucherId, phone: linkedVoucher.custPhone };
+                            writeCache(CACHE.MY_TRACK, activeHomeTracker);
+                        } else {
+                            activeHomeTracker = null;
+                            writeCache(CACHE.MY_TRACK, null);
+                        }
                     }
                     renderAdminRequests();
                     refreshHomeLiveStatus();
@@ -1652,6 +1687,12 @@
                     b.classList.remove('bg-indigo-700', 'text-white');
                     b.classList.add('bg-white', 'text-indigo-800');
                 });
+                document.querySelectorAll('.time-chip').forEach((b, idx) => {
+                    b.classList.toggle('bg-indigo-700', idx === 0);
+                    b.classList.toggle('text-white', idx === 0);
+                    b.classList.toggle('bg-white', idx !== 0);
+                    b.classList.toggle('text-indigo-700', idx !== 0);
+                });
                 document.getElementById('cust-pickup-date').value = getISODateOffset(0);
                 document.getElementById('cust-pickup-time').value = 'সকাল ১০টা - ১২টা';
                 pickupDrawer.classList.add('hidden');
@@ -1732,18 +1773,20 @@
                             db.ref(`${ROOT_PATH}/vouchers`).once('value'),
                             db.ref(`${ROOT_PATH}/requests`).once('value')
                         ]);
-                        if (vSnap.val()) vouchersMap = Object.assign({}, vouchersMap, vSnap.val());
-                        if (rSnap.val()) requestsMap = Object.assign({}, requestsMap, rSnap.val());
+                        if (vSnap.val()) vouchersMap = vSnap.val();
+                        if (rSnap.val()) requestsMap = rSnap.val();
                     } catch (err) {}
                 }
 
                 const vMatches = Object.values(vouchersMap).filter(v => {
                     const phoneMatch = qDigits.length >= 6 && digitsOnly(v.custPhone).endsWith(qDigits.slice(-10));
                     const idMatch = (v.voucherId || '').toLowerCase() === qLower;
-                    return phoneMatch || idMatch;
+                    const reqLinkMatch = (v.sourceReqId || '').toLowerCase() === qLower;
+                    return phoneMatch || idMatch || reqLinkMatch;
                 });
 
                 const rMatches = Object.values(requestsMap).filter(r => {
+                    if (!r || r.ignored || r.voucherCreated) return false;
                     const phoneMatch = qDigits.length >= 6 && digitsOnly(r.phone).endsWith(qDigits.slice(-10));
                     const idMatch = (r.id || '').toLowerCase() === qLower;
                     return phoneMatch || idMatch;
@@ -1878,15 +1921,33 @@
                     btn.classList.toggle('text-[#1e3a5f]', !active);
                 });
                 document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== tabId));
+                if (tabId === 'tab-create') {
+                    if (!activeRequestIdForVoucher) {
+                        activeVoucherGps = null;
+                        generateNextVoucherId();
+                    }
+                }
                 if (tabId === 'tab-vouchers') renderAdminVouchers();
                 if (tabId === 'tab-requests') renderAdminRequests();
             }
 
-            document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.addEventListener('click', () => switchAdminTab(btn.getAttribute('data-tab'))));
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.addEventListener('click', () => {
+                const targetTab = btn.getAttribute('data-tab');
+                if (targetTab === 'tab-create') {
+                    activeRequestIdForVoucher = null;
+                    activeVoucherGps = null;
+                }
+                switchAdminTab(targetTab);
+            }));
 
             function getActivePickupRequestsList() {
+                const linkedRequestIds = new Set(
+                    Object.values(vouchersMap)
+                        .map(v => v && v.sourceReqId)
+                        .filter(Boolean)
+                );
                 return Object.values(requestsMap).filter(r => {
-                    if (!r || r.ignored === true || r.voucherCreated === true) return false;
+                    if (!r || r.ignored === true || r.voucherCreated === true || linkedRequestIds.has(r.id)) return false;
                     const stKey = normalizeStageKey(r.stage || r.status);
                     return stKey === 'REQUEST' || stKey === 'ACCEPT' || stKey === 'PICKUP';
                 });
@@ -2068,8 +2129,25 @@
             };
 
             function generateNextVoucherId() {
-                const count = Object.keys(vouchersMap).length + 1001;
-                document.getElementById('vc-id').value = `DV-${new Date().getFullYear()}-${count}`;
+                const year = new Date().getFullYear();
+                let maxSerial = 1000;
+                Object.keys(vouchersMap || {}).forEach(key => {
+                    const vObj = vouchersMap[key];
+                    const idStr = String((vObj && vObj.voucherId) || key || '');
+                    const numMatches = idStr.match(/(\d+)(?!.*\d)/);
+                    if (numMatches) {
+                        const parsed = parseInt(numMatches[1], 10);
+                        if (!isNaN(parsed) && parsed > maxSerial) {
+                            maxSerial = parsed;
+                        }
+                    }
+                });
+                const byCount = 1000 + Object.keys(vouchersMap || {}).length;
+                const nextSerial = Math.max(maxSerial, byCount) + 1;
+                const vcInput = document.getElementById('vc-id');
+                if (vcInput) {
+                    vcInput.value = `DV-${year}-${nextSerial}`;
+                }
             }
 
             function initVoucherBuilderControls() {
@@ -2161,16 +2239,53 @@
             document.getElementById('voucher-creator-form').addEventListener('submit', async e => {
                 e.preventDefault();
                 if (!builderItems.length) { showToast('কমপক্ষে ১টি পোশাক যোগ করুন!'); return; }
+
+                const rawVoucherId = document.getElementById('vc-id').value.trim();
+                const voucherId = rawVoucherId.replace(/[.#$\[\]\/]/g, '-').toUpperCase();
+                if (!voucherId) { showToast('সঠিক ভাউচার নং দিন!'); return; }
+                if (vouchersMap[voucherId]) {
+                    showToast(`ভাউচার নং (${voucherId}) ইতিমধ্যে আছে! অন্য নাম বা সিরিয়াল দিন।`);
+                    document.getElementById('vc-id').focus();
+                    return;
+                }
+
                 const btn = document.getElementById('btn-save-voucher');
                 btn.disabled = true;
                 btn.textContent = 'সেভ হচ্ছে...';
 
-                const voucherId = document.getElementById('vc-id').value.trim().toUpperCase();
                 const totalDue = builderItems.reduce((sum, it) => sum + (it.qty * it.price), 0);
                 const nowISO = new Date().toISOString();
+                const sourceReqId = activeRequestIdForVoucher;
+                const sourceReqObj = sourceReqId ? requestsMap[sourceReqId] : null;
+                const prevReqLogs = sourceReqObj && Array.isArray(sourceReqObj.timelineLogs) ? sourceReqObj.timelineLogs.slice() : [];
+                const mergedLogs = prevReqLogs.length
+                    ? prevReqLogs.concat([{
+                        stageKey: 'PICKUP',
+                        step: 3,
+                        label: getStageInfo('PICKUP').label,
+                        note: 'কাপড় সংগ্রহ ও ডিজিটাল ভাউচার তৈরি সম্পন্ন হয়েছে।',
+                        at: formatBanglaDateTime(nowISO)
+                    }])
+                    : [
+                        {
+                            stageKey: 'REQUEST',
+                            step: 1,
+                            label: getStageInfo('REQUEST').label,
+                            note: 'অর্ডার/রিকোয়েস্ট গ্রহণ করা হয়েছে।',
+                            at: formatBanglaDateTime(nowISO)
+                        },
+                        {
+                            stageKey: 'PICKUP',
+                            step: 3,
+                            label: getStageInfo('PICKUP').label,
+                            note: 'কাপড় সংগ্রহ ও ডিজিটাল ভাউচার তৈরি সম্পন্ন হয়েছে।',
+                            at: formatBanglaDateTime(nowISO)
+                        }
+                    ];
 
                 const voucherObj = {
                     voucherId,
+                    sourceReqId: sourceReqId || null,
                     custName: document.getElementById('vc-name').value.trim(),
                     custPhone: document.getElementById('vc-phone').value.trim(),
                     custAddress: document.getElementById('vc-address').value.trim(),
@@ -2188,26 +2303,10 @@
                     createdAt: nowISO,
                     createdDisplay: formatBanglaDateTime(nowISO),
                     lastNote: 'কাপড় সংগ্রহ ও ডিজিটাল ভাউচার তৈরি সম্পন্ন হয়েছে।',
-                    timelineLogs: [
-                        {
-                            stageKey: 'REQUEST',
-                            step: 1,
-                            label: getStageInfo('REQUEST').label,
-                            note: 'অর্ডার/রিকোয়েস্ট গ্রহণ করা হয়েছে।',
-                            at: formatBanglaDateTime(nowISO)
-                        },
-                        {
-                            stageKey: 'PICKUP',
-                            step: 3,
-                            label: getStageInfo('PICKUP').label,
-                            note: 'কাপড় সংগ্রহ ও ডিজিটাল ভাউচার তৈরি সম্পন্ন হয়েছে।',
-                            at: formatBanglaDateTime(nowISO)
-                        }
-                    ]
+                    timelineLogs: mergedLogs
                 };
                 activeVoucherGps = null;
 
-                const sourceReqId = activeRequestIdForVoucher;
                 vouchersMap[voucherId] = voucherObj;
                 writeCache(CACHE.VOUCHERS, vouchersMap);
                 if (sourceReqId && requestsMap[sourceReqId]) {
@@ -2228,6 +2327,7 @@
                 document.getElementById('voucher-count-badge').textContent = Object.keys(vouchersMap).length;
                 renderAdminRequests();
                 renderAdminVouchers();
+                refreshHomeLiveStatus();
                 switchAdminTab('tab-vouchers');
                 showToast(`Due Voucher (${voucherId}) তৈরি হয়েছে এবং সকল ভাউচার ও স্ট্যাটাসে স্থানান্তরিত হয়েছে!`);
                 openVoucherModal(voucherObj);
@@ -2342,6 +2442,7 @@
                         if (firebaseReady && db) {
                             try { await db.ref(`${ROOT_PATH}/vouchers/${voucherId}`).remove(); } catch (err) {}
                         }
+                        generateNextVoucherId();
                         renderAdminVouchers();
                         refreshHomeLiveStatus();
                         showToast(`ভাউচার (${voucherId}) ডিলিট হয়েছে`);
@@ -2411,14 +2512,29 @@
 
             function buildShortSMS(v, trackUrl) {
                 const itemsLine = (v.items || []).map(i => `${i.name} ${i.qty}x${i.price}`).join(', ');
-                return `Ghoroa Selai Seba - Due Voucher: ${v.voucherId}\nName: ${v.custName}\nItems: ${itemsLine}\nTotal Due: ${v.totalDue} Tk (Delivery: ${v.deliveryDate})\nLive Status: ${trackUrl}`;
+                return `Ghoroa Selai Seba - Due Voucher: ${v.voucherId}
+Name: ${v.custName}
+Items: ${itemsLine}
+Total Due: ${v.totalDue} Tk (Delivery: ${v.deliveryDate})
+Live Status: ${trackUrl}`;
             }
 
             function buildFullWhatsAppMsg(v, trackUrl) {
                 const itemsLines = (v.items || []).map(i => `• ${i.name} (${i.qty}টি × ৳${i.price}) = ৳${i.qty * i.price}`).join('\n');
                 const isPaid = v.paymentStatus === 'PAID' || normalizeStageKey(v.stage) === 'DELIVERED';
                 const noteLine = v.notes ? `\n*Required Notes:* ${v.notes}` : '';
-                return `*ঘরোয়া সেলাই সেবা — ডিজিটাল চুক্তিপত্র ও বকেয়া ভাউচার (DUE VOUCHER)*\nভাউচার নং: *${v.voucherId}*\nকাস্টমার: ${v.custName} (${v.custPhone})\nঠিকানা: ${v.custAddress}\n\n*পোশাকের বিবরণ:*\n${itemsLines}\n*সর্বমোট বকেয়া মজুরি:* ৳${v.totalDue} (${isPaid ? 'পরিশোধিত' : 'ডেলিভারির সময় পরিশোধযোগ্য'})\n*সম্ভাব্য ডেলিভারি:* ${v.deliveryDate}${noteLine}\n\nলাইভ অর্ডার স্ট্যাটাস:\n${trackUrl}`;
+                return `*ঘরোয়া সেলাই সেবা — ডিজিটাল চুক্তিপত্র ও বকেয়া ভাউচার (DUE VOUCHER)*
+ভাউচার নং: *${v.voucherId}*
+কাস্টমার: ${v.custName} (${v.custPhone})
+ঠিকানা: ${v.custAddress}
+
+*পোশাকের বিবরণ:*
+${itemsLines}
+*সর্বমোট বকেয়া মজুরি:* ৳${v.totalDue} (${isPaid ? 'পরিশোধিত' : 'ডেলিভারির সময় পরিশোধযোগ্য'})
+*সম্ভাব্য ডেলিভারি:* ${v.deliveryDate}${noteLine}
+
+লাইভ অর্ডার স্ট্যাটাস:
+${trackUrl}`;
             }
 
             function openVoucherModal(v) {
