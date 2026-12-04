@@ -566,10 +566,11 @@
             </div>
         </div>
 
-        <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-6 no-print">
+        <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mb-6 no-print">
             <button type="button" data-tab="tab-requests" class="admin-tab-btn bg-[#1e3a5f] text-white border border-[#1e3a5f] py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer"> পিক-আপ রিকোয়েস্ট (<span id="req-count-badge">0</span>)</button>
             <button type="button" data-tab="tab-create" class="admin-tab-btn bg-white text-[#1e3a5f] border border-[#1e3a5f] py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer"> নতুন ভাউচার </button>
             <button type="button" data-tab="tab-vouchers" class="admin-tab-btn bg-white text-[#1e3a5f] border border-[#1e3a5f] py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer"> সকল ভাউচার ও স্ট্যাটাস (<span id="voucher-count-badge">0</span>)</button>
+            <button type="button" data-tab="tab-accounts" class="admin-tab-btn bg-white text-[#1e3a5f] border border-[#1e3a5f] py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer"> আয়-ব্যয় ও লাভ-লস </button>
             <button type="button" data-tab="tab-settings" class="admin-tab-btn bg-white text-[#1e3a5f] border border-[#1e3a5f] py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer"> সেটিংস </button>
         </nav>
 
@@ -666,6 +667,97 @@
                 </div>
             </div>
             <div id="admin-vouchers-list" class="space-y-3.5"><p class="text-sm text-slate-600">লোড হচ্ছে...</p></div>
+        </div>
+
+        <div id="tab-accounts" class="admin-tab-panel hidden space-y-4 no-print">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-[#1e3a5f]">সার্বিক আয়-ব্যয় ও লাভ-লস হিসাব</h2>
+                    <p class="text-xs text-slate-600">ভাউচারের আয়, পিকআপ-ডেলিভারি বাড়তি খরচ বা ক্যান্সেল লস এবং সাধারণ খরচের সমন্বিত হিসাব</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="acc-filter-month" class="border rounded-lg px-3 py-1.5 text-xs sm:text-sm font-bold">
+                        <option value="ALL">সব মাস</option>
+                        <option value="01">জানুয়ারি</option>
+                        <option value="02">ফেব্রুয়ারি</option>
+                        <option value="03">মার্চ</option>
+                        <option value="04">এপ্রিল</option>
+                        <option value="05">মে</option>
+                        <option value="06">জুন</option>
+                        <option value="07">জুলাই</option>
+                        <option value="08">আগস্ট</option>
+                        <option value="09">সেপ্টেম্বর</option>
+                        <option value="10">অক্টোবর</option>
+                        <option value="11">নভেম্বর</option>
+                        <option value="12">ডিসেম্বর</option>
+                    </select>
+                    <select id="acc-filter-year" class="border rounded-lg px-3 py-1.5 text-xs sm:text-sm font-bold">
+                        <option value="ALL">সব বছর</option>
+                        <option value="2026" selected>২০২৬</option>
+                        <option value="2025">২০২৫</option>
+                        <option value="2027">২০২৭</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="border-2 border-emerald-700 bg-emerald-50/60 rounded-2xl p-4">
+                    <p class="text-xs font-bold text-emerald-800">মোট আয় (Income)</p>
+                    <p id="acc-total-income" class="text-xl sm:text-2xl font-bold text-emerald-800 mt-1">৳0</p>
+                    <p id="acc-income-meta" class="text-[11px] text-emerald-900/80 mt-1">ডেলিভারি/পরিশোধিত ভাউচার থেকে</p>
+                </div>
+                <div class="border-2 border-rose-600 bg-rose-50/60 rounded-2xl p-4">
+                    <p class="text-xs font-bold text-rose-800">মোট খরচ ও লস (Expense + Loss)</p>
+                    <p id="acc-total-expense" class="text-xl sm:text-2xl font-bold text-rose-700 mt-1">৳0</p>
+                    <p id="acc-expense-meta" class="text-[11px] text-rose-900/80 mt-1">সাধারণ খরচ + ডেলিভারি/ক্যান্সেল লস</p>
+                </div>
+                <div id="acc-net-card" class="border-2 border-[#1e3a5f] bg-[#f4f7fa] rounded-2xl p-4">
+                    <p id="acc-net-label" class="text-xs font-bold text-[#1e3a5f]">নিট লাভ / লস (Net Profit/Loss)</p>
+                    <p id="acc-net-amount" class="text-xl sm:text-2xl font-bold text-[#1e3a5f] mt-1">৳0</p>
+                    <p id="acc-due-note" class="text-[11px] text-slate-600 mt-1">চলমান বকেয়া (Due): ৳0</p>
+                </div>
+            </div>
+
+            <form id="admin-expense-form" class="border-2 border-[#1e3a5f] rounded-2xl p-4 bg-white space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e3a5f]/15 pb-2">
+                    <h3 class="text-sm sm:text-base font-bold text-[#1e3a5f]">+ খরচ / বাড়তি ডেলিভারি / ক্যান্সেল লস এন্ট্রি</h3>
+                    <span class="text-[11px] text-slate-600">মাসিক ও বার্ষিক হিসাবে স্বয়ংক্রিয়ভাবে যুক্ত হবে</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" for="exp-type">ধরন *</label>
+                        <select id="exp-type" required class="w-full border rounded-lg px-2.5 py-2 text-xs sm:text-sm font-bold">
+                            <option value="EXPENSE">সাধারণ খরচ (সুতা/কাপড়/ভাড়া)</option>
+                            <option value="EXTRA_DELIVERY">বাড়তি পিকআপ/ডেলিভারি খরচ</option>
+                            <option value="CANCEL_LOSS">অর্ডার ক্যান্সেল / রিটার্ন লস</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" for="exp-amount">টাকার পরিমাণ (৳) *</label>
+                        <input id="exp-amount" type="number" min="1" required placeholder="যেমন: 120" class="w-full border rounded-lg px-3 py-2 text-xs sm:text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" for="exp-date">তারিখ *</label>
+                        <input id="exp-date" type="date" required class="w-full border rounded-lg px-3 py-2 text-xs sm:text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" for="exp-ref">ভাউচার/অর্ডার নং (ঐচ্ছিক)</label>
+                        <input id="exp-ref" type="text" placeholder="যেমন: DV-2026-1001" class="w-full border rounded-lg px-3 py-2 text-xs sm:text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" for="exp-note">বিবরণ / কারণ *</label>
+                        <input id="exp-note" type="text" required placeholder="যেমন: কাস্টমার ঠিকানা ভুল থাকায় ২য়বার যাওয়া" class="w-full border rounded-lg px-3 py-2 text-xs sm:text-sm">
+                    </div>
+                </div>
+                <div class="flex justify-end">
+                    <button type="submit" class="bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl cursor-pointer">হিসাবে যোগ করুন</button>
+                </div>
+            </form>
+
+            <div class="border-2 border-[#1e3a5f] rounded-2xl p-4 bg-white space-y-3">
+                <h3 class="text-sm sm:text-base font-bold text-[#1e3a5f]">আয়, খরচ ও লসের বিস্তারিত খাতা</h3>
+                <div id="admin-accounts-ledger" class="space-y-2"><p class="text-xs text-slate-600">লোড হচ্ছে...</p></div>
+            </div>
         </div>
 
         <div id="tab-settings" class="admin-tab-panel hidden max-w-xl no-print">
@@ -871,9 +963,11 @@
                 try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
             }
 
+            CACHE.EXPENSES = 'tk_expenses_v6';
             let appSettings = Object.assign({}, DEFAULT_SETTINGS, readCache(CACHE.SETTINGS, {}));
             let vouchersMap = readCache(CACHE.VOUCHERS, {});
             let requestsMap = readCache(CACHE.REQUESTS, {});
+            let expensesMap = readCache(CACHE.EXPENSES, {});
             let activeHomeTracker = readCache(CACHE.MY_TRACK, null);
             let builderItems = [];
             let selectedCustomerGarments = new Set();
@@ -1509,7 +1603,222 @@
                     if (snap.val()) {
                         appSettings = Object.assign({}, DEFAULT_SETTINGS, snap.val());
                         writeCache(CACHE.SETTINGS, appSettings);
-                        applySettingsToDOM();
+            
+            function getExpenseTypeLabel(typeKey) {
+                if (typeKey === 'EXTRA_DELIVERY') return 'বাড়তি ডেলিভারি/পিকআপ খরচ';
+                if (typeKey === 'CANCEL_LOSS') return 'ক্যান্সেল / রিটার্ন লস';
+                return 'সাধারণ খরচ';
+            }
+
+            async function recordAccountEntry({ type, amount, date, refId, note }) {
+                const numericAmt = Math.max(0, Number(amount) || 0);
+                if (numericAmt <= 0) return false;
+                const entryId = 'EXP-' + Date.now() + '-' + Math.floor(100 + Math.random() * 900);
+                const isoDate = date || getISODateOffset(0);
+                const entryObj = {
+                    id: entryId,
+                    type: type || 'EXPENSE',
+                    amount: numericAmt,
+                    date: isoDate,
+                    refId: (refId || '').trim(),
+                    note: (note || '').trim() || getExpenseTypeLabel(type),
+                    createdAt: new Date().toISOString()
+                };
+                expensesMap[entryId] = entryObj;
+                writeCache(CACHE.EXPENSES, expensesMap);
+                if (firebaseReady && db) {
+                    try { await db.ref(`${ROOT_PATH}/expenses/${entryId}`).set(entryObj); } catch (err) {}
+                }
+                renderAdminAccounts();
+                return true;
+            }
+
+            window.__addVoucherCostOrLoss = async function (voucherId) {
+                const v = vouchersMap[voucherId];
+                if (!v) return;
+                const typeVal = document.getElementById(`v-loss-type-${voucherId}`)?.value || 'EXTRA_DELIVERY';
+                const amtVal = Number(document.getElementById(`v-loss-amt-${voucherId}`)?.value || 0);
+                const noteVal = document.getElementById(`v-loss-note-${voucherId}`)?.value || '';
+                if (!amtVal || amtVal <= 0) {
+                    showToast('টাকার পরিমাণ লিখুন');
+                    return;
+                }
+                const ok = await recordAccountEntry({
+                    type: typeVal,
+                    amount: amtVal,
+                    date: getISODateOffset(0),
+                    refId: voucherId,
+                    note: noteVal || `${getExpenseTypeLabel(typeVal)} (${v.custName})`
+                });
+                if (ok) {
+                    const amtEl = document.getElementById(`v-loss-amt-${voucherId}`);
+                    const noteEl = document.getElementById(`v-loss-note-${voucherId}`);
+                    if (amtEl) amtEl.value = '';
+                    if (noteEl) noteEl.value = '';
+                    showToast(`${voucherId}-এর জন্য ৳${amtVal} হিসাবে যুক্ত হয়েছে!`);
+                }
+            };
+
+            window.__deleteAccountEntry = function (entryId) {
+                openPinModal({
+                    title: 'হিসাবের এন্ট্রি মুছে ফেলার PIN দিন',
+                    desc: 'এই খরচ/লসের এন্ট্রি মুছে ফেলতে অ্যাডমিন PIN দিন:',
+                    btnText: 'PIN যাচাই করে মুছুন',
+                    onVerified: async () => {
+                        delete expensesMap[entryId];
+                        writeCache(CACHE.EXPENSES, expensesMap);
+                        if (firebaseReady && db) {
+                            try { await db.ref(`${ROOT_PATH}/expenses/${entryId}`).remove(); } catch (err) {}
+                        }
+                        renderAdminAccounts();
+                        showToast('হিসাবের এন্ট্রি মুছে ফেলা হয়েছে');
+                    }
+                });
+            };
+
+            function matchesMonthYear(dateStr, filterMonth, filterYear) {
+                const raw = String(dateStr || '');
+                const parts = raw.split('-');
+                const yr = parts[0] || '';
+                const mo = parts[1] || '';
+                if (filterYear !== 'ALL' && yr && yr !== filterYear) return false;
+                if (filterMonth !== 'ALL' && mo && mo !== filterMonth) return false;
+                return true;
+            }
+
+            function renderAdminAccounts() {
+                const incEl = document.getElementById('acc-total-income');
+                const expEl = document.getElementById('acc-total-expense');
+                const netEl = document.getElementById('acc-net-amount');
+                const netLabelEl = document.getElementById('acc-net-label');
+                const netCardEl = document.getElementById('acc-net-card');
+                const dueNoteEl = document.getElementById('acc-due-note');
+                const ledgerEl = document.getElementById('admin-accounts-ledger');
+                if (!incEl || !expEl || !netEl || !ledgerEl) return;
+
+                const filterMonth = document.getElementById('acc-filter-month')?.value || 'ALL';
+                const filterYear = document.getElementById('acc-filter-year')?.value || 'ALL';
+
+                const allVouchers = Object.values(vouchersMap || {});
+                let totalIncome = 0;
+                let totalDue = 0;
+                const ledgerRows = [];
+
+                allVouchers.forEach(v => {
+                    if (!v) return;
+                    const vDate = v.paidAt || v.updatedAt || v.createdAt || '';
+                    const isoDate = vDate.slice(0, 10);
+                    const isPaid = v.paymentStatus === 'PAID' || normalizeStageKey(v.stage) === 'DELIVERED';
+                    const amt = Number(v.totalDue) || 0;
+                    if (isPaid) {
+                        if (matchesMonthYear(isoDate, filterMonth, filterYear)) {
+                            totalIncome += amt;
+                            ledgerRows.push({
+                                kind: 'INCOME',
+                                date: isoDate || '-',
+                                sortKey: vDate || '',
+                                title: `আয়: ${v.voucherId} (${v.custName})`,
+                                subtitle: (v.items || []).map(i => `${i.name} (${i.qty})`).join(', ') || 'ডেলিভারি সম্পন্ন',
+                                amount: amt,
+                                deletable: false
+                            });
+                        }
+                    } else if (amt > 0) {
+                        totalDue += amt;
+                    }
+                });
+
+                let totalExpenseAndLoss = 0;
+                Object.values(expensesMap || {}).forEach(exp => {
+                    if (!exp) return;
+                    const eDate = exp.date || (exp.createdAt ? exp.createdAt.slice(0, 10) : '');
+                    if (matchesMonthYear(eDate, filterMonth, filterYear)) {
+                        const amt = Number(exp.amount) || 0;
+                        totalExpenseAndLoss += amt;
+                        ledgerRows.push({
+                            kind: 'EXPENSE',
+                            id: exp.id,
+                            date: eDate || '-',
+                            sortKey: exp.createdAt || eDate || '',
+                            title: `${getExpenseTypeLabel(exp.type)}${exp.refId ? ` • ${exp.refId}` : ''}`,
+                            subtitle: exp.note || '',
+                            amount: amt,
+                            deletable: true
+                        });
+                    }
+                });
+
+                const netProfit = totalIncome - totalExpenseAndLoss;
+                incEl.textContent = `৳${totalIncome.toLocaleString('bn-BD')}`;
+                expEl.textContent = `৳${totalExpenseAndLoss.toLocaleString('bn-BD')}`;
+                if (dueNoteEl) {
+                    dueNoteEl.textContent = `চলমান বকেয়া (ডেলিভারি বাকি): ৳${totalDue.toLocaleString('bn-BD')}`;
+                }
+
+                if (netProfit >= 0) {
+                    netLabelEl.textContent = 'নিট লাভ (Net Profit)';
+                    netEl.textContent = `৳${netProfit.toLocaleString('bn-BD')}`;
+                    netEl.className = 'text-xl sm:text-2xl font-bold text-emerald-700 mt-1';
+                    if (netCardEl) netCardEl.className = 'border-2 border-emerald-700 bg-emerald-50/40 rounded-2xl p-4';
+                } else {
+                    netLabelEl.textContent = 'নিট লস (Net Loss)';
+                    netEl.textContent = `-৳${Math.abs(netProfit).toLocaleString('bn-BD')}`;
+                    netEl.className = 'text-xl sm:text-2xl font-bold text-rose-700 mt-1';
+                    if (netCardEl) netCardEl.className = 'border-2 border-rose-600 bg-rose-50/40 rounded-2xl p-4';
+                }
+
+                ledgerRows.sort((a, b) => (b.sortKey || '').localeCompare(a.sortKey || ''));
+                if (!ledgerRows.length) {
+                    ledgerEl.innerHTML = `<p class="text-xs text-slate-600 py-3 text-center">নির্বাচিত সময়ে কোনো আয় বা খরচের হিসাব পাওয়া যায়নি।</p>`;
+                    return;
+                }
+
+                ledgerEl.innerHTML = ledgerRows.map(row => {
+                    const isInc = row.kind === 'INCOME';
+                    return `
+                        <div class="flex flex-wrap items-center justify-between gap-2 border border-[#1e3a5f]/20 rounded-xl px-3.5 py-2.5 bg-[#f4f7fa] text-xs sm:text-sm">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded text-[11px] font-bold ${isInc ? 'bg-emerald-700 text-white' : 'bg-rose-700 text-white'}">${isInc ? 'আয়' : 'খরচ/লস'}</span>
+                                    <span class="font-bold text-[#1e3a5f]">${row.title}</span>
+                                    <span class="text-[11px] text-slate-500">${row.date}</span>
+                                </div>
+                                ${row.subtitle ? `<p class="text-xs text-slate-600 mt-0.5">${row.subtitle}</p>` : ''}
+                            </div>
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <span class="font-bold ${isInc ? 'text-emerald-700' : 'text-rose-700'}">${isInc ? '+' : '-'}৳${Number(row.amount || 0).toLocaleString('bn-BD')}</span>
+                                ${row.deletable ? `<button type="button" onclick="window.__deleteAccountEntry('${row.id}')" class="border border-rose-600 bg-white text-rose-700 hover:bg-rose-50 text-xs font-bold px-2.5 py-1 rounded-lg cursor-pointer">✕</button>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const expDateInput = document.getElementById('exp-date');
+            if (expDateInput) expDateInput.value = getISODateOffset(0);
+
+            document.getElementById('admin-expense-form')?.addEventListener('submit', async e => {
+                e.preventDefault();
+                const typeVal = document.getElementById('exp-type').value;
+                const amtVal = Number(document.getElementById('exp-amount').value || 0);
+                const dateVal = document.getElementById('exp-date').value || getISODateOffset(0);
+                const refVal = document.getElementById('exp-ref').value.trim();
+                const noteVal = document.getElementById('exp-note').value.trim();
+                if (!amtVal || amtVal <= 0) {
+                    showToast('সঠিক টাকার পরিমাণ লিখুন');
+                    return;
+                }
+                await recordAccountEntry({ type: typeVal, amount: amtVal, date: dateVal, refId: refVal, note: noteVal });
+                document.getElementById('exp-amount').value = '';
+                document.getElementById('exp-ref').value = '';
+                document.getElementById('exp-note').value = '';
+                showToast('হিসাবে এন্ট্রি যুক্ত হয়েছে!');
+            });
+
+            document.getElementById('acc-filter-month')?.addEventListener('change', renderAdminAccounts);
+            document.getElementById('acc-filter-year')?.addEventListener('change', renderAdminAccounts);
+
+            applySettingsToDOM();
                     }
                 }, () => {});
 
@@ -1531,6 +1840,12 @@
                     writeCache(CACHE.REQUESTS, requestsMap);
                     renderAdminRequests();
                     refreshHomeLiveStatus();
+                }, () => {});
+
+                db.ref(`${ROOT_PATH}/expenses`).on('value', snap => {
+                    expensesMap = snap.val() || {};
+                    writeCache(CACHE.EXPENSES, expensesMap);
+                    renderAdminAccounts();
                 }, () => {});
 
                 db.ref(`${ROOT_PATH}/requests`).on('child_removed', snap => {
@@ -1869,6 +2184,7 @@
                 generateNextVoucherId();
                 renderAdminRequests();
                 renderAdminVouchers();
+                renderAdminAccounts();
             }
 
             if (window.location.search.includes('admin') || window.location.hash.includes('admin')) {
@@ -1929,6 +2245,7 @@
                 }
                 if (tabId === 'tab-vouchers') renderAdminVouchers();
                 if (tabId === 'tab-requests') renderAdminRequests();
+                if (tabId === 'tab-accounts') renderAdminAccounts();
             }
 
             document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -2394,6 +2711,17 @@
                                 <p><strong>পোশাক:</strong> ${itemsText}</p>
                             </div>
                             ${v.notes ? `<div class="bg-amber-50/70 border border-amber-300 rounded-lg p-2.5 text-xs sm:text-sm"><strong class="text-amber-800">Required Notes:</strong> ${v.notes}</div>` : ''}
+                            <div class="bg-[#f4f7fa] border border-[#1e3a5f]/20 rounded-xl p-2.5 flex flex-wrap items-center gap-2 text-xs">
+                                <span class="font-bold text-rose-800">খরচ / ডেলিভারি লস যোগ:</span>
+                                <select id="v-loss-type-${v.voucherId}" class="border rounded-lg px-2 py-1 text-xs font-bold">
+                                    <option value="EXTRA_DELIVERY">বাড়তি ডেলিভারি খরচ</option>
+                                    <option value="CANCEL_LOSS">ক্যান্সেল / রিটার্ন লস</option>
+                                    <option value="EXPENSE">মেটেরিয়াল/অন্যান্য খরচ</option>
+                                </select>
+                                <input type="number" min="1" id="v-loss-amt-${v.voucherId}" placeholder="টাকা (৳)" class="w-24 border rounded-lg px-2 py-1 text-xs font-bold">
+                                <input type="text" id="v-loss-note-${v.voucherId}" placeholder="কারণ (যেমন: ক্যান্সেল বা বাড়তি ভাড়া)" class="flex-1 min-w-[140px] border rounded-lg px-2 py-1 text-xs">
+                                <button type="button" onclick="window.__addVoucherCostOrLoss('${v.voucherId}')" class="border border-rose-700 bg-rose-50 text-rose-800 hover:bg-rose-100 font-bold px-3 py-1 rounded-lg cursor-pointer">+ যুক্ত করুন</button>
+                            </div>
                             <div class="space-y-2">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <p class="text-xs font-bold text-indigo-900">১ ট্যাপে অর্ডার স্ট্যাটাস পরিবর্তন করুন:</p>
@@ -2475,6 +2803,7 @@
                     try { await db.ref(`${ROOT_PATH}/vouchers/${voucherId}`).update(updates); } catch (err) {}
                 }
                 renderAdminVouchers();
+                renderAdminAccounts();
                 refreshHomeLiveStatus();
                 showToast(`${voucherId} আপডেট: ${stInfo.label}`);
             };
