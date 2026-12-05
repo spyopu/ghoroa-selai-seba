@@ -375,10 +375,10 @@
                     <span>আপনার অর্ডার খুঁজুন</span>
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-600 mt-0.5 mb-4">
-                    মোবাইল নম্বর, ভাউচার নং অথবা রিকোয়েস্ট আইডি দিয়ে আপনার অর্ডারের লাইভ অবস্থা দেখুন:
+                    কাস্টমারের নাম, মোবাইল নম্বর, ভাউচার নং অথবা রিকোয়েস্ট আইডি দিয়ে আপনার অর্ডারের লাইভ অবস্থা দেখুন:
                 </p>
                 <form id="track-order-form" class="flex flex-col sm:flex-row gap-2.5">
-                    <input id="track-query-input" type="text" required placeholder="মোবাইল নম্বর, ভাউচার নং অথবা রিকোয়েস্ট আইডি" class="flex-1 border rounded-xl px-3.5 py-2.5 text-sm sm:text-base font-medium">
+                    <input id="track-query-input" type="text" required placeholder="কাস্টমারের নাম, মোবাইল নম্বর, ভাউচার নং বা রিকোয়েস্ট আইডি" class="flex-1 border rounded-xl px-3.5 py-2.5 text-sm sm:text-base font-medium">
                     <button type="submit" class="bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold px-6 py-2.5 rounded-xl text-sm sm:text-base cursor-pointer shrink-0 inline-flex items-center justify-center gap-1.5">
                         <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
@@ -549,6 +549,98 @@
     </div>
 
     <!-- =====================================================================
+         DELIVERY DUE RECHECK & CONFIRMATION MODAL
+    ====================================================================== -->
+    <div id="delivery-confirm-modal" class="fixed inset-0 bg-slate-950/60 z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white border-2 border-[#1e3a5f] rounded-2xl w-full max-w-md p-5 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-[#1e3a5f]/20 pb-3">
+                <h3 class="text-base sm:text-lg font-bold text-[#1e3a5f]">ডেলিভারি ও বকেয়া (Due) কনফার্মেশন</h3>
+                <button type="button" id="btn-close-deliv-confirm" class="text-xs font-bold px-2.5 py-1 border border-rose-600 text-rose-700 rounded-md cursor-pointer">✕</button>
+            </div>
+            <div id="deliv-confirm-info" class="bg-[#f4f7fa] border border-[#1e3a5f]/20 rounded-xl p-3 text-xs sm:text-sm space-y-1"></div>
+            <div class="space-y-2">
+                <label class="block text-xs sm:text-sm font-bold text-[#1e3a5f]" for="deliv-confirm-amount">চূড়ান্ত পরিশোধিত টাকা (কম বা বেশি হলে পরিবর্তন করুন) *</label>
+                <div class="flex items-center gap-2">
+                    <span class="text-base font-bold text-emerald-700">৳</span>
+                    <input id="deliv-confirm-amount" type="number" min="0" required class="flex-1 border rounded-xl px-3.5 py-2.5 text-base font-bold text-emerald-800">
+                </div>
+                <p id="deliv-confirm-diff-note" class="text-[11px] font-semibold text-slate-600">মূল বকেয়া অনুযায়ী আয়-ব্যয় খাতায় জমা হবে।</p>
+            </div>
+            <div>
+                <label class="block text-xs font-bold mb-1 text-slate-700" for="deliv-confirm-note">ডেলিভারি / পেমেন্ট নোট (ঐচ্ছিক)</label>
+                <input id="deliv-confirm-note" type="text" placeholder="যেমন: ডিসকাউন্ট দেওয়া হয়েছে / নগদ পরিশোধ" class="w-full border rounded-xl px-3 py-2 text-xs sm:text-sm">
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" id="btn-cancel-deliv-confirm" class="border border-slate-400 bg-white text-slate-700 font-bold py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">বাতিল</button>
+                <button type="button" id="btn-submit-deliv-confirm" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">✓ কনফার্ম ও আয় জমা দিন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         EDIT VOUCHER MODAL
+    ====================================================================== -->
+    <div id="edit-voucher-modal" class="fixed inset-0 bg-slate-950/60 z-50 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto no-print">
+        <div class="bg-white border-2 border-[#1e3a5f] rounded-2xl w-full max-w-xl p-4 sm:p-6 my-auto shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-[#1e3a5f]/20 pb-3">
+                <h3 class="text-base sm:text-lg font-bold text-[#1e3a5f]">ভাউচার এডিট করুন — <span id="ev-id-label" class="text-indigo-800"></span></h3>
+                <button type="button" id="btn-close-edit-voucher" class="text-xs font-bold px-2.5 py-1 border border-rose-600 text-rose-700 rounded-md cursor-pointer">✕ বন্ধ</button>
+            </div>
+            <form id="edit-voucher-form" class="space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">কাস্টমারের নাম *</label>
+                        <input id="ev-name" type="text" required class="w-full border rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">মোবাইল নম্বর *</label>
+                        <input id="ev-phone" type="tel" required class="w-full border rounded-lg px-3 py-2 text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">ঠিকানা *</label>
+                        <input id="ev-address" type="text" required class="w-full border rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">সম্ভাব্য ডেলিভারি তারিখ *</label>
+                        <input id="ev-delivery-date" type="date" required class="w-full border rounded-lg px-3 py-2 text-sm font-bold">
+                    </div>
+                </div>
+                <div class="border border-[#1e3a5f]/40 rounded-xl p-3 bg-[#f4f7fa] space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-[#1e3a5f]">পোশাকের তালিকা ও দর:</span>
+                        <button type="button" id="btn-ev-add-item" class="border border-indigo-700 bg-white text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-lg cursor-pointer">+ আইটেম যোগ</button>
+                    </div>
+                    <div id="ev-items-list" class="space-y-2"></div>
+                    <div class="border-t border-[#1e3a5f]/30 pt-2 flex items-center justify-between text-xs sm:text-sm font-bold">
+                        <span>সর্বমোট মজুরি (৳):</span>
+                        <span class="text-emerald-700 text-base">৳ <span id="ev-total-due">0</span></span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">জমাকৃত কাপড়ের বিবরণ</label>
+                        <input id="ev-fabric-desc" type="text" class="w-full border rounded-lg px-3 py-1.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">মাপের জামার তথ্য</label>
+                        <input id="ev-sample-dress" type="text" class="w-full border rounded-lg px-3 py-1.5 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1">Required Notes</label>
+                    <textarea id="ev-notes" rows="2" class="w-full border rounded-lg px-3 py-2 text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" id="btn-cancel-edit-voucher" class="border border-slate-400 bg-white text-slate-700 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">বাতিল</button>
+                    <button type="submit" class="bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold px-5 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">পরিবর্তন সেভ করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
          ADMIN PANEL
     ====================================================================== -->
     <section id="admin-view" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
@@ -566,9 +658,8 @@
             </div>
         </div>
 
-        <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mb-6 no-print">
+        <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-6 no-print">
             <button type="button" data-tab="tab-requests" class="admin-tab-btn bg-[#1e3a5f] text-white border border-[#1e3a5f] py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer"> পিক-আপ রিকোয়েস্ট (<span id="req-count-badge">0</span>)</button>
-            <button type="button" data-tab="tab-create" class="admin-tab-btn bg-white text-[#1e3a5f] border border-[#1e3a5f] py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer"> নতুন ভাউচার </button>
             <button type="button" data-tab="tab-vouchers" class="admin-tab-btn bg-white text-[#1e3a5f] border border-[#1e3a5f] py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer"> সকল ভাউচার ও স্ট্যাটাস (<span id="voucher-count-badge">0</span>)</button>
             <button type="button" data-tab="tab-accounts" class="admin-tab-btn bg-white text-[#1e3a5f] border border-[#1e3a5f] py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer"> আয়-ব্যয় ও লাভ-লস </button>
             <button type="button" data-tab="tab-settings" class="admin-tab-btn bg-white text-[#1e3a5f] border border-[#1e3a5f] py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer"> সেটিংস </button>
@@ -611,7 +702,7 @@
                     <div id="vc-selected-items" class="space-y-2 pt-1"><p class="text-xs text-slate-600 text-center py-2">উপরের যেকোনো পোশাকে ট্যাপ করলে এখানে যোগ হবে</p></div>
                     <div class="border-t-2 border-[#1e3a5f] pt-2.5 flex items-center justify-between">
                         <span class="text-xs sm:text-base font-bold">সর্বমোট বকেয়া মজুরি:</span>
-                        <span class="text-lg sm:text-xl font-bold text-emerald-700">৳ <span id="vc-total-due">0</span></span>
+                        <span class="text-lg sm:text-xl font-bold text-rose-700">৳ <span id="vc-total-due">0</span></span>
                     </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -657,15 +748,21 @@
         <div id="tab-vouchers" class="admin-tab-panel hidden space-y-4 no-print">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <h2 class="text-base sm:text-lg font-bold text-[#1e3a5f]">সকল ভাউচার ও লাইভ স্ট্যাটাস</h2>
-                <div class="flex flex-col sm:flex-row gap-2">
-                    <input id="admin-voucher-search" type="text" placeholder="নাম, ফোন বা ভাউচার নাম্বার" class="border rounded-lg px-3 py-1.5 text-sm">
-                    <select id="admin-voucher-filter" class="border rounded-lg px-3 py-1.5 text-sm font-bold">
-                        <option value="ALL">সব ভাউচার</option>
-                        <option value="UNPAID">বকেয়া </option>
-                        <option value="PAID">পরিশোধিত </option>
-                    </select>
+                <div class="flex flex-wrap items-center gap-2">
+                    <input id="admin-voucher-search" type="text" placeholder="নাম, ফোন বা ভাউচার নাম্বার" class="border rounded-lg px-3 py-1.5 text-xs sm:text-sm">
+                    <button type="button" id="btn-vouchers-new-voucher" class="bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold px-3.5 py-1.5 rounded-lg text-xs sm:text-sm cursor-pointer shrink-0">+ নতুন ভাউচার</button>
                 </div>
             </div>
+
+            <!-- Status Filter Tabs (All, New, Pending, Running, Completed) -->
+            <div class="flex flex-wrap items-center gap-1.5 border-b border-[#1e3a5f]/15 pb-3" id="voucher-status-filter-bar">
+                <button type="button" data-vfilter="ALL" class="v-filter-btn bg-[#1e3a5f] text-white border border-[#1e3a5f] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">All</button>
+                <button type="button" data-vfilter="NEW" class="v-filter-btn bg-white text-[#1e3a5f] border border-[#1e3a5f] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">New</button>
+                <button type="button" data-vfilter="PENDING" class="v-filter-btn bg-white text-[#1e3a5f] border border-[#1e3a5f] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Pending</button>
+                <button type="button" data-vfilter="RUNNING" class="v-filter-btn bg-white text-[#1e3a5f] border border-[#1e3a5f] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Running</button>
+                <button type="button" data-vfilter="COMPLETED" class="v-filter-btn bg-white text-[#1e3a5f] border border-[#1e3a5f] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Completed</button>
+            </div>
+
             <div id="admin-vouchers-list" class="space-y-3.5"><p class="text-sm text-slate-600">লোড হচ্ছে...</p></div>
         </div>
 
@@ -673,7 +770,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div>
                     <h2 class="text-base sm:text-lg font-bold text-[#1e3a5f]">সার্বিক আয়-ব্যয় ও লাভ-লস হিসাব</h2>
-                    <p class="text-xs text-slate-600">ভাউচারের আয়, পিকআপ-ডেলিভারি বাড়তি খরচ বা ক্যান্সেল লস এবং সাধারণ খরচের সমন্বিত হিসাব</p>
+                    <p class="text-xs text-slate-600">মাসিক ও বার্ষিক আয়, সাধারণ খরচ, ডেলিভারি/ক্যান্সেল লস এবং নিট লাভের সহজ খাতা</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <select id="acc-filter-month" class="border rounded-lg px-3 py-1.5 text-xs sm:text-sm font-bold">
@@ -697,31 +794,15 @@
                         <option value="2025">২০২৫</option>
                         <option value="2027">২০২৭</option>
                     </select>
+                    <button type="button" id="btn-toggle-expense-drawer" class="bg-rose-700 hover:bg-rose-800 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs sm:text-sm cursor-pointer">+ খরচ / লস এন্ট্রি</button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div class="border-2 border-emerald-700 bg-emerald-50/60 rounded-2xl p-4">
-                    <p class="text-xs font-bold text-emerald-800">মোট আয় (Income)</p>
-                    <p id="acc-total-income" class="text-xl sm:text-2xl font-bold text-emerald-800 mt-1">৳0</p>
-                    <p id="acc-income-meta" class="text-[11px] text-emerald-900/80 mt-1">ডেলিভারি/পরিশোধিত ভাউচার থেকে</p>
-                </div>
-                <div class="border-2 border-rose-600 bg-rose-50/60 rounded-2xl p-4">
-                    <p class="text-xs font-bold text-rose-800">মোট খরচ ও লস (Expense + Loss)</p>
-                    <p id="acc-total-expense" class="text-xl sm:text-2xl font-bold text-rose-700 mt-1">৳0</p>
-                    <p id="acc-expense-meta" class="text-[11px] text-rose-900/80 mt-1">সাধারণ খরচ + ডেলিভারি/ক্যান্সেল লস</p>
-                </div>
-                <div id="acc-net-card" class="border-2 border-[#1e3a5f] bg-[#f4f7fa] rounded-2xl p-4">
-                    <p id="acc-net-label" class="text-xs font-bold text-[#1e3a5f]">নিট লাভ / লস (Net Profit/Loss)</p>
-                    <p id="acc-net-amount" class="text-xl sm:text-2xl font-bold text-[#1e3a5f] mt-1">৳0</p>
-                    <p id="acc-due-note" class="text-[11px] text-slate-600 mt-1">চলমান বকেয়া (Due): ৳0</p>
-                </div>
-            </div>
-
-            <form id="admin-expense-form" class="border-2 border-[#1e3a5f] rounded-2xl p-4 bg-white space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e3a5f]/15 pb-2">
-                    <h3 class="text-sm sm:text-base font-bold text-[#1e3a5f]">+ খরচ / বাড়তি ডেলিভারি / ক্যান্সেল লস এন্ট্রি</h3>
-                    <span class="text-[11px] text-slate-600">মাসিক ও বার্ষিক হিসাবে স্বয়ংক্রিয়ভাবে যুক্ত হবে</span>
+            <!-- Collapsible Single-Button Expense/Loss Form -->
+            <form id="admin-expense-form" class="hidden border-2 border-rose-600 rounded-2xl p-4 bg-rose-50/30 space-y-3">
+                <div class="flex items-center justify-between border-b border-rose-600/20 pb-2">
+                    <h3 class="text-sm sm:text-base font-bold text-rose-800">নতুন খরচ / ডেলিভারি বা ক্যান্সেল লস লিখুন</h3>
+                    <button type="button" id="btn-close-expense-drawer" class="border border-rose-600 bg-white text-rose-700 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">✕ বন্ধ</button>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
                     <div>
@@ -741,21 +822,43 @@
                         <input id="exp-date" type="date" required class="w-full border rounded-lg px-3 py-2 text-xs sm:text-sm font-bold">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold mb-1" for="exp-ref">ভাউচার/অর্ডার নং (ঐচ্ছিক)</label>
-                        <input id="exp-ref" type="text" placeholder="যেমন: DV-2026-1001" class="w-full border rounded-lg px-3 py-2 text-xs sm:text-sm">
+                        <label class="block text-xs font-bold mb-1" for="exp-ref">ভাউচার নং (ঐচ্ছিক)</label>
+                        <input id="exp-ref" type="text" placeholder="DV-2026-1001" class="w-full border rounded-lg px-3 py-2 text-xs sm:text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold mb-1" for="exp-note">বিবরণ / কারণ *</label>
-                        <input id="exp-note" type="text" required placeholder="যেমন: কাস্টমার ঠিকানা ভুল থাকায় ২য়বার যাওয়া" class="w-full border rounded-lg px-3 py-2 text-xs sm:text-sm">
+                        <label class="block text-xs font-bold mb-1" for="exp-note">কারণ / বিবরণ *</label>
+                        <input id="exp-note" type="text" required placeholder="যেমন: ২য়বার ডেলিভারি ভাড়া" class="w-full border rounded-lg px-3 py-2 text-xs sm:text-sm">
                     </div>
                 </div>
                 <div class="flex justify-end">
-                    <button type="submit" class="bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl cursor-pointer">হিসাবে যোগ করুন</button>
+                    <button type="submit" class="bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold text-xs sm:text-sm px-5 py-2 rounded-xl cursor-pointer">হিসাবে সেভ করুন</button>
                 </div>
             </form>
 
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="border-2 border-emerald-700 bg-emerald-50/60 rounded-2xl p-4">
+                    <p class="text-xs font-bold text-emerald-800">মোট আয় (Income)</p>
+                    <p id="acc-total-income" class="text-xl sm:text-2xl font-bold text-emerald-800 mt-1">৳0</p>
+                    <p id="acc-income-meta" class="text-[11px] text-emerald-900/80 mt-1">০টি ডেলিভারি সম্পন্ন ভাউচার</p>
+                </div>
+                <div class="border-2 border-rose-600 bg-rose-50/60 rounded-2xl p-4">
+                    <p class="text-xs font-bold text-rose-800">মোট খরচ ও লস (Expense + Loss)</p>
+                    <p id="acc-total-expense" class="text-xl sm:text-2xl font-bold text-rose-700 mt-1">৳0</p>
+                    <p id="acc-expense-meta" class="text-[11px] text-rose-900/80 mt-1">সাধারণ খরচ ও ডেলিভারি/ক্যান্সেল লস</p>
+                </div>
+                <div id="acc-net-card" class="border-2 border-[#1e3a5f] bg-[#f4f7fa] rounded-2xl p-4">
+                    <p id="acc-net-label" class="text-xs font-bold text-[#1e3a5f]">নিট লাভ / লস (Net Profit/Loss)</p>
+                    <p id="acc-net-amount" class="text-xl sm:text-2xl font-bold text-[#1e3a5f] mt-1">৳0</p>
+                    <p id="acc-due-note" class="text-[11px] text-slate-600 mt-1">চলমান বকেয়া (Due): <span class="font-bold text-rose-700">৳0</span></p>
+                </div>
+            </div>
+
+            <!-- Easy At-A-Glance Ledger -->
             <div class="border-2 border-[#1e3a5f] rounded-2xl p-4 bg-white space-y-3">
-                <h3 class="text-sm sm:text-base font-bold text-[#1e3a5f]">আয়, খরচ ও লসের বিস্তারিত খাতা</h3>
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e3a5f]/15 pb-2.5">
+                    <h3 class="text-sm sm:text-base font-bold text-[#1e3a5f]">আয়, খরচ ও লসের সহজ খাতা</h3>
+                    <div id="acc-ledger-summary-pills" class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold"></div>
+                </div>
                 <div id="admin-accounts-ledger" class="space-y-2"><p class="text-xs text-slate-600">লোড হচ্ছে...</p></div>
             </div>
         </div>
@@ -838,15 +941,15 @@
                     <tbody id="vm-items-tbody"></tbody>
                     <tfoot>
                         <tr class="font-bold bg-[#f4f7fa]">
-                            <td colspan="3" class="border border-[#1e3a5f] px-2.5 py-2 text-right">সর্বমোট বকেয়া মজুরি (৳):</td>
-                            <td class="border border-[#1e3a5f] px-2.5 py-2 text-right text-sm sm:text-base text-emerald-700">৳<span id="vm-total">0</span></td>
+                            <td colspan="3" id="vm-total-label" class="border border-[#1e3a5f] px-2.5 py-2 text-right">সর্বমোট বকেয়া মজুরি (৳):</td>
+                            <td class="border border-[#1e3a5f] px-2.5 py-2 text-right text-sm sm:text-base font-bold text-rose-700" id="vm-total-cell">৳<span id="vm-total">0</span></td>
                         </tr>
                     </tfoot>
                 </table>
             </div>
             <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 border border-[#1e3a5f] px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#f4f7fa] text-[#1e3a5f]">
                 <span>পেমেন্ট অবস্থা:</span>
-                <span id="vm-payment-status" class="text-rose-700">বকেয়া — ডেলিভারির সময় পরিশোধযোগ্য</span>
+                <span id="vm-payment-status" class="font-bold text-rose-700">বকেয়া — ডেলিভারির সময় পরিশোধযোগ্য</span>
             </div>
             <div class="mt-3 border border-[#1e3a5f]/40 rounded-lg p-3 text-xs space-y-1 bg-white">
                 <p class="font-bold underline text-[#1e3a5f]">কাপড় আমানত ও অঙ্গীকারনামা:</p>
@@ -975,6 +1078,23 @@
             let pendingDeleteCallback = null;
             let currentCustomerGps = null;
             let activeVoucherGps = null;
+            let currentVoucherFilter = 'ALL';
+            let pendingDeliveryConfirm = null;
+            let editingVoucherId = null;
+            let editVoucherItems = [];
+
+            function isRecordPaid(record) {
+                if (!record) return false;
+                return record.paymentStatus === 'PAID' || normalizeStageKey(record.stage) === 'DELIVERED';
+            }
+
+            function renderAmountStatusHTML(amount, isPaid) {
+                const safeAmt = Number(amount || 0).toLocaleString('bn-BD');
+                if (isPaid) {
+                    return `পরিশোধিত: <span class="font-bold text-emerald-700">৳${safeAmt}</span>`;
+                }
+                return `বকেয়া: <span class="font-bold text-rose-700">৳${safeAmt}</span>`;
+            }
 
             function buildGoogleMapsUrl(lat, lng) {
                 return `https://www.google.com/maps?q=${lat},${lng}`;
@@ -1531,6 +1651,7 @@
                         writeCache(CACHE.MY_TRACK, activeHomeTracker);
                     }
                     const st = getStageInfo(matchedVoucher.stage);
+                    const isPaid = isRecordPaid(matchedVoucher);
                     card.classList.remove('hidden');
                     titleEl.textContent = `${matchedVoucher.custName} (${matchedVoucher.voucherId}) — ${st.label}`;
                     voucherBtn.classList.remove('hidden');
@@ -1538,7 +1659,7 @@
                     bodyEl.innerHTML = `
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3 text-xs sm:text-sm bg-white border border-[#1e3a5f]/25 rounded-lg p-3">
                             <div><strong>পোশাক:</strong> ${(matchedVoucher.items || []).map(i => `${i.name} (${i.qty})`).join(', ')}</div>
-                            <div><strong>মোট বকেয়া:</strong> <span class="text-emerald-700 font-bold">৳${matchedVoucher.totalDue}</span></div>
+                            <div><strong>মোট ${isPaid ? 'পরিশোধিত' : 'বকেয়া'}:</strong> <span class="${isPaid ? 'text-emerald-700' : 'text-rose-700'} font-bold">৳${Number(matchedVoucher.totalDue || 0).toLocaleString('bn-BD')}</span></div>
                             <div><strong>সম্ভাব্য ডেলিভারি:</strong> <span class="text-sky-800 font-bold">${matchedVoucher.deliveryDate}</span></div>
                             ${matchedVoucher.notes ? `<div class="sm:col-span-3 pt-1 border-t border-slate-100"><strong>Required Notes:</strong> ${matchedVoucher.notes}</div>` : ''}
                         </div>
@@ -1588,22 +1709,9 @@
                 `;
             }
 
-            function initFirebaseListeners() {
-                if (!firebaseReady || !db) {
-                    setDbBadge('লোকাল স্টোরেজ মোড', false);
-                    refreshHomeLiveStatus();
-                    return;
-                }
-
-                db.ref('.info/connected').on('value', snap => {
-                    setDbBadge(snap.val() === true ? 'লাইভ ডাটাবেস সংযুক্ত' : 'লোকাল ব্যাকআপ সক্রিয়', snap.val() === true);
-                }, () => setDbBadge('লোকাল ব্যাকআপ সক্রিয়', false));
-
-                db.ref(`${ROOT_PATH}/settings`).on('value', snap => {
-                    if (snap.val()) {
-                        appSettings = Object.assign({}, DEFAULT_SETTINGS, snap.val());
-                        writeCache(CACHE.SETTINGS, appSettings);
-            
+            // =================================================================
+            // ACCOUNTS & EXPENSE HELPERS
+            // =================================================================
             function getExpenseTypeLabel(typeKey) {
                 if (typeKey === 'EXTRA_DELIVERY') return 'বাড়তি ডেলিভারি/পিকআপ খরচ';
                 if (typeKey === 'CANCEL_LOSS') return 'ক্যান্সেল / রিটার্ন লস';
@@ -1688,11 +1796,14 @@
 
             function renderAdminAccounts() {
                 const incEl = document.getElementById('acc-total-income');
+                const incMetaEl = document.getElementById('acc-income-meta');
                 const expEl = document.getElementById('acc-total-expense');
+                const expMetaEl = document.getElementById('acc-expense-meta');
                 const netEl = document.getElementById('acc-net-amount');
                 const netLabelEl = document.getElementById('acc-net-label');
                 const netCardEl = document.getElementById('acc-net-card');
                 const dueNoteEl = document.getElementById('acc-due-note');
+                const pillsEl = document.getElementById('acc-ledger-summary-pills');
                 const ledgerEl = document.getElementById('admin-accounts-ledger');
                 if (!incEl || !expEl || !netEl || !ledgerEl) return;
 
@@ -1701,6 +1812,7 @@
 
                 const allVouchers = Object.values(vouchersMap || {});
                 let totalIncome = 0;
+                let paidVoucherCount = 0;
                 let totalDue = 0;
                 const ledgerRows = [];
 
@@ -1708,16 +1820,18 @@
                     if (!v) return;
                     const vDate = v.paidAt || v.updatedAt || v.createdAt || '';
                     const isoDate = vDate.slice(0, 10);
-                    const isPaid = v.paymentStatus === 'PAID' || normalizeStageKey(v.stage) === 'DELIVERED';
+                    const isPaid = isRecordPaid(v);
                     const amt = Number(v.totalDue) || 0;
                     if (isPaid) {
                         if (matchesMonthYear(isoDate, filterMonth, filterYear)) {
                             totalIncome += amt;
+                            paidVoucherCount++;
                             ledgerRows.push({
                                 kind: 'INCOME',
+                                badgeText: 'আয়',
                                 date: isoDate || '-',
                                 sortKey: vDate || '',
-                                title: `আয়: ${v.voucherId} (${v.custName})`,
+                                title: `${v.voucherId} • ${v.custName}`,
                                 subtitle: (v.items || []).map(i => `${i.name} (${i.qty})`).join(', ') || 'ডেলিভারি সম্পন্ন',
                                 amount: amt,
                                 deletable: false
@@ -1729,19 +1843,24 @@
                 });
 
                 let totalExpenseAndLoss = 0;
+                let generalExpSum = 0;
+                let lossSum = 0;
                 Object.values(expensesMap || {}).forEach(exp => {
                     if (!exp) return;
                     const eDate = exp.date || (exp.createdAt ? exp.createdAt.slice(0, 10) : '');
                     if (matchesMonthYear(eDate, filterMonth, filterYear)) {
                         const amt = Number(exp.amount) || 0;
                         totalExpenseAndLoss += amt;
+                        if (exp.type === 'EXPENSE') generalExpSum += amt;
+                        else lossSum += amt;
                         ledgerRows.push({
                             kind: 'EXPENSE',
+                            badgeText: exp.type === 'EXTRA_DELIVERY' ? 'ডেলিভারি খরচ' : exp.type === 'CANCEL_LOSS' ? 'ক্যান্সেল লস' : 'খরচ',
                             id: exp.id,
                             date: eDate || '-',
                             sortKey: exp.createdAt || eDate || '',
-                            title: `${getExpenseTypeLabel(exp.type)}${exp.refId ? ` • ${exp.refId}` : ''}`,
-                            subtitle: exp.note || '',
+                            title: `${exp.refId ? `${exp.refId} • ` : ''}${exp.note || getExpenseTypeLabel(exp.type)}`,
+                            subtitle: exp.refId ? getExpenseTypeLabel(exp.type) : '',
                             amount: amt,
                             deletable: true
                         });
@@ -1750,9 +1869,19 @@
 
                 const netProfit = totalIncome - totalExpenseAndLoss;
                 incEl.textContent = `৳${totalIncome.toLocaleString('bn-BD')}`;
+                if (incMetaEl) incMetaEl.textContent = `${paidVoucherCount.toLocaleString('bn-BD')}টি ডেলিভারি সম্পন্ন ভাউচার`;
                 expEl.textContent = `৳${totalExpenseAndLoss.toLocaleString('bn-BD')}`;
+                if (expMetaEl) expMetaEl.textContent = `খরচ: ৳${generalExpSum.toLocaleString('bn-BD')} • লস: ৳${lossSum.toLocaleString('bn-BD')}`;
                 if (dueNoteEl) {
-                    dueNoteEl.textContent = `চলমান বকেয়া (ডেলিভারি বাকি): ৳${totalDue.toLocaleString('bn-BD')}`;
+                    dueNoteEl.innerHTML = `চলমান বকেয়া (Due): <span class="font-bold text-rose-700">৳${totalDue.toLocaleString('bn-BD')}</span>`;
+                }
+
+                if (pillsEl) {
+                    pillsEl.innerHTML = `
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-600/40 text-emerald-800">মোট আয়: +৳${totalIncome.toLocaleString('bn-BD')}</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-600/40 text-rose-800">খরচ ও লস: -৳${totalExpenseAndLoss.toLocaleString('bn-BD')}</span>
+                        <span class="px-2.5 py-1 rounded-lg ${netProfit >= 0 ? 'bg-indigo-50 border-indigo-600/40 text-indigo-900' : 'bg-rose-100 border-rose-700 text-rose-900'} border">নিট: ${netProfit >= 0 ? '৳' + netProfit.toLocaleString('bn-BD') : '-৳' + Math.abs(netProfit).toLocaleString('bn-BD')}</span>
+                    `;
                 }
 
                 if (netProfit >= 0) {
@@ -1769,25 +1898,25 @@
 
                 ledgerRows.sort((a, b) => (b.sortKey || '').localeCompare(a.sortKey || ''));
                 if (!ledgerRows.length) {
-                    ledgerEl.innerHTML = `<p class="text-xs text-slate-600 py-3 text-center">নির্বাচিত সময়ে কোনো আয় বা খরচের হিসাব পাওয়া যায়নি।</p>`;
+                    ledgerEl.innerHTML = `<p class="text-xs text-slate-600 py-4 text-center">নির্বাচিত সময়ে কোনো আয় বা খরচের হিসাব পাওয়া যায়নি।</p>`;
                     return;
                 }
 
                 ledgerEl.innerHTML = ledgerRows.map(row => {
                     const isInc = row.kind === 'INCOME';
                     return `
-                        <div class="flex flex-wrap items-center justify-between gap-2 border border-[#1e3a5f]/20 rounded-xl px-3.5 py-2.5 bg-[#f4f7fa] text-xs sm:text-sm">
-                            <div class="min-w-0">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="px-2 py-0.5 rounded text-[11px] font-bold ${isInc ? 'bg-emerald-700 text-white' : 'bg-rose-700 text-white'}">${isInc ? 'আয়' : 'খরচ/লস'}</span>
-                                    <span class="font-bold text-[#1e3a5f]">${row.title}</span>
-                                    <span class="text-[11px] text-slate-500">${row.date}</span>
+                        <div class="flex items-center justify-between gap-2.5 border ${isInc ? 'border-emerald-700/25 bg-emerald-50/30' : 'border-rose-600/25 bg-rose-50/30'} rounded-xl px-3.5 py-2.5 text-xs sm:text-sm">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="px-2 py-0.5 rounded text-[11px] font-bold ${isInc ? 'bg-emerald-700 text-white' : 'bg-rose-700 text-white'}">${row.badgeText}</span>
+                                    <span class="font-bold text-[#1e3a5f] truncate">${row.title}</span>
+                                    <span class="text-[11px] text-slate-500">(${row.date})</span>
                                 </div>
-                                ${row.subtitle ? `<p class="text-xs text-slate-600 mt-0.5">${row.subtitle}</p>` : ''}
+                                ${row.subtitle ? `<p class="text-xs text-slate-600 mt-0.5 truncate">${row.subtitle}</p>` : ''}
                             </div>
-                            <div class="flex items-center gap-2.5 shrink-0">
-                                <span class="font-bold ${isInc ? 'text-emerald-700' : 'text-rose-700'}">${isInc ? '+' : '-'}৳${Number(row.amount || 0).toLocaleString('bn-BD')}</span>
-                                ${row.deletable ? `<button type="button" onclick="window.__deleteAccountEntry('${row.id}')" class="border border-rose-600 bg-white text-rose-700 hover:bg-rose-50 text-xs font-bold px-2.5 py-1 rounded-lg cursor-pointer">✕</button>` : ''}
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="font-bold text-sm sm:text-base ${isInc ? 'text-emerald-700' : 'text-rose-700'}">${isInc ? '+' : '-'}৳${Number(row.amount || 0).toLocaleString('bn-BD')}</span>
+                                ${row.deletable ? `<button type="button" onclick="window.__deleteAccountEntry('${row.id}')" title="মুছুন" class="border border-rose-600 bg-white text-rose-700 hover:bg-rose-50 text-xs font-bold px-2 py-1 rounded-lg cursor-pointer">✕</button>` : ''}
                             </div>
                         </div>
                     `;
@@ -1797,7 +1926,15 @@
             const expDateInput = document.getElementById('exp-date');
             if (expDateInput) expDateInput.value = getISODateOffset(0);
 
-            document.getElementById('admin-expense-form')?.addEventListener('submit', async e => {
+            const expenseFormEl = document.getElementById('admin-expense-form');
+            document.getElementById('btn-toggle-expense-drawer')?.addEventListener('click', () => {
+                if (expenseFormEl) expenseFormEl.classList.toggle('hidden');
+            });
+            document.getElementById('btn-close-expense-drawer')?.addEventListener('click', () => {
+                if (expenseFormEl) expenseFormEl.classList.add('hidden');
+            });
+
+            expenseFormEl?.addEventListener('submit', async e => {
                 e.preventDefault();
                 const typeVal = document.getElementById('exp-type').value;
                 const amtVal = Number(document.getElementById('exp-amount').value || 0);
@@ -1812,13 +1949,30 @@
                 document.getElementById('exp-amount').value = '';
                 document.getElementById('exp-ref').value = '';
                 document.getElementById('exp-note').value = '';
+                if (expenseFormEl) expenseFormEl.classList.add('hidden');
                 showToast('হিসাবে এন্ট্রি যুক্ত হয়েছে!');
             });
 
             document.getElementById('acc-filter-month')?.addEventListener('change', renderAdminAccounts);
             document.getElementById('acc-filter-year')?.addEventListener('change', renderAdminAccounts);
 
-            applySettingsToDOM();
+            function initFirebaseListeners() {
+                if (!firebaseReady || !db) {
+                    setDbBadge('লোকাল স্টোরেজ মোড', false);
+                    refreshHomeLiveStatus();
+                    renderAdminAccounts();
+                    return;
+                }
+
+                db.ref('.info/connected').on('value', snap => {
+                    setDbBadge(snap.val() === true ? 'লাইভ ডাটাবেস সংযুক্ত' : 'লোকাল ব্যাকআপ সক্রিয়', snap.val() === true);
+                }, () => setDbBadge('লোকাল ব্যাকআপ সক্রিয়', false));
+
+                db.ref(`${ROOT_PATH}/settings`).on('value', snap => {
+                    if (snap.val()) {
+                        appSettings = Object.assign({}, DEFAULT_SETTINGS, snap.val());
+                        writeCache(CACHE.SETTINGS, appSettings);
+                        applySettingsToDOM();
                     }
                 }, () => {});
 
@@ -1832,6 +1986,7 @@
                     }
                     renderAdminRequests();
                     renderAdminVouchers();
+                    renderAdminAccounts();
                     refreshHomeLiveStatus();
                 }, () => {});
 
@@ -2023,13 +2178,13 @@
             });
 
             function buildTrackVoucherCardHTML(v) {
-                const isPaid = v.paymentStatus === 'PAID' || normalizeStageKey(v.stage) === 'DELIVERED';
+                const isPaid = isRecordPaid(v);
                 const itemsRows = (v.items || []).map(it => `
                     <tr class="border-t border-[#1e3a5f]/20">
                         <td class="py-1.5 pr-2">${it.name}</td>
                         <td class="py-1.5 text-center">${it.qty}</td>
                         <td class="py-1.5 text-right">৳${it.price}</td>
-                        <td class="py-1.5 text-right font-bold text-emerald-700">৳${it.qty * it.price}</td>
+                        <td class="py-1.5 text-right font-bold ${isPaid ? 'text-emerald-700' : 'text-rose-700'}">৳${it.qty * it.price}</td>
                     </tr>
                 `).join('');
 
@@ -2063,8 +2218,8 @@
                                 <tbody>${itemsRows}</tbody>
                                 <tfoot>
                                     <tr class="border-t-2 border-[#1e3a5f] font-bold">
-                                        <td colspan="3" class="py-2 text-right">সর্বমোট বকেয়া মজুরি:</td>
-                                        <td class="py-2 text-right text-emerald-700">৳${v.totalDue}</td>
+                                        <td colspan="3" class="py-2 text-right">সর্বমোট ${isPaid ? 'পরিশোধিত' : 'বকেয়া'} মজুরি:</td>
+                                        <td class="py-2 text-right font-bold ${isPaid ? 'text-emerald-700' : 'text-rose-700'}">৳${Number(v.totalDue || 0).toLocaleString('bn-BD')}</td>
                                     </tr>
                                 </tfoot>
                             </table>
@@ -2094,17 +2249,20 @@
                 }
 
                 const vMatches = Object.values(vouchersMap).filter(v => {
+                    if (!v) return false;
                     const phoneMatch = qDigits.length >= 6 && digitsOnly(v.custPhone).endsWith(qDigits.slice(-10));
                     const idMatch = (v.voucherId || '').toLowerCase() === qLower;
                     const reqLinkMatch = (v.sourceReqId || '').toLowerCase() === qLower;
-                    return phoneMatch || idMatch || reqLinkMatch;
+                    const nameMatch = Boolean(qLower) && (v.custName || '').toLowerCase().includes(qLower);
+                    return phoneMatch || idMatch || reqLinkMatch || nameMatch;
                 });
 
                 const rMatches = Object.values(requestsMap).filter(r => {
                     if (!r || r.ignored || r.voucherCreated) return false;
                     const phoneMatch = qDigits.length >= 6 && digitsOnly(r.phone).endsWith(qDigits.slice(-10));
                     const idMatch = (r.id || '').toLowerCase() === qLower;
-                    return phoneMatch || idMatch;
+                    const nameMatch = Boolean(qLower) && (r.name || '').toLowerCase().includes(qLower);
+                    return phoneMatch || idMatch || nameMatch;
                 });
 
                 if (vMatches.length) {
@@ -2523,7 +2681,7 @@
                             <span class="text-xs font-bold">৳</span>
                             <input type="number" min="0" value="${it.price}" oninput="window.__editBuilderItem(${idx}, 'price', this.value)" class="w-20 border rounded px-2 py-1 text-xs sm:text-sm font-bold text-right">
                         </div>
-                        <span class="text-xs font-bold text-emerald-700 w-14 text-right">৳${it.qty * it.price}</span>
+                        <span class="text-xs font-bold text-rose-700 w-14 text-right">৳${it.qty * it.price}</span>
                         <button type="button" onclick="window.__removeBuilderItem(${idx})" class="border border-rose-600 text-rose-700 px-2 py-1 rounded text-xs font-bold cursor-pointer">✕</button>
                     </div>
                 `).join('');
@@ -2661,86 +2819,355 @@
                 btn.textContent = 'Due Voucher সেভ ও জেনারেট করুন';
             });
 
+            // =================================================================
+            // ALL VOUCHERS FILTERING, DROPDOWN STATUS, EDIT & COLLAPSIBLE EXTRA
+            // =================================================================
+            document.getElementById('btn-vouchers-new-voucher')?.addEventListener('click', () => {
+                activeRequestIdForVoucher = null;
+                activeVoucherGps = null;
+                switchAdminTab('tab-create');
+            });
+
+            document.getElementById('voucher-status-filter-bar')?.addEventListener('click', e => {
+                const btn = e.target.closest('.v-filter-btn');
+                if (!btn) return;
+                currentVoucherFilter = btn.getAttribute('data-vfilter') || 'ALL';
+                document.querySelectorAll('.v-filter-btn').forEach(b => {
+                    const active = b.getAttribute('data-vfilter') === currentVoucherFilter;
+                    b.classList.toggle('bg-[#1e3a5f]', active);
+                    b.classList.toggle('text-white', active);
+                    b.classList.toggle('bg-white', !active);
+                    b.classList.toggle('text-[#1e3a5f]', !active);
+                });
+                renderAdminVouchers();
+            });
+
+            function getVoucherCategory(v) {
+                const key = normalizeStageKey(v.stage);
+                const isPaid = isRecordPaid(v);
+                if (isPaid) return 'COMPLETED';
+                if (key === 'REQUEST' || key === 'ACCEPT' || key === 'PICKUP') return 'NEW';
+                if (key === 'CUTTING' || key === 'SEWING' || key === 'FINISHING') return 'RUNNING';
+                if (key === 'READY_TO_DELIVERY') return 'PENDING';
+                return 'PENDING';
+            }
+
+            window.__toggleVoucherExtras = function (voucherId) {
+                const box = document.getElementById(`v-extras-${voucherId}`);
+                if (box) box.classList.toggle('hidden');
+            };
+
+            window.__openVoucherExpenseBox = function (voucherId) {
+                const box = document.getElementById(`v-extras-${voucherId}`);
+                if (box && box.classList.contains('hidden')) {
+                    box.classList.remove('hidden');
+                }
+                const lossRow = document.getElementById(`v-loss-box-${voucherId}`);
+                if (lossRow) {
+                    lossRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+                const amtInput = document.getElementById(`v-loss-amt-${voucherId}`);
+                if (amtInput) amtInput.focus();
+            };
+
             function renderAdminVouchers() {
                 const container = document.getElementById('admin-vouchers-list');
                 const search = (document.getElementById('admin-voucher-search').value || '').toLowerCase().trim();
-                const filter = document.getElementById('admin-voucher-filter').value;
 
                 const list = Object.values(vouchersMap)
                     .filter(v => {
                         const matchSearch = !search || (v.voucherId || '').toLowerCase().includes(search) || (v.custName || '').toLowerCase().includes(search) || (v.custPhone || '').toLowerCase().includes(search);
-                        const isPaid = v.paymentStatus === 'PAID' || normalizeStageKey(v.stage) === 'DELIVERED';
-                        const matchFilter = filter === 'ALL' || (filter === 'PAID' && isPaid) || (filter === 'UNPAID' && !isPaid);
+                        const cat = getVoucherCategory(v);
+                        const matchFilter = currentVoucherFilter === 'ALL' || cat === currentVoucherFilter;
                         return matchSearch && matchFilter;
                     })
                     .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
 
                 if (!list.length) {
-                    container.innerHTML = `<div class="border border-[#1e3a5f]/35 rounded-xl p-5 bg-[#f4f7fa] text-sm">কোনো ভাউচার পাওয়া যায়নি।</div>`;
+                    container.innerHTML = `<div class="border border-[#1e3a5f]/35 rounded-xl p-5 bg-[#f4f7fa] text-sm">এই ক্যাটাগরিতে কোনো ভাউচার পাওয়া যায়নি।</div>`;
                     return;
                 }
 
                 container.innerHTML = list.map(v => {
                     const currentKey = normalizeStageKey(v.stage);
-                    const isPaid = v.paymentStatus === 'PAID' || currentKey === 'DELIVERED';
+                    const isPaid = isRecordPaid(v);
                     const trackUrl = getTrackingUrl(v.voucherId);
                     const smsText = buildShortSMS(v, trackUrl);
                     const waText = buildFullWhatsAppMsg(v, trackUrl);
                     const itemsText = (v.items || []).map(i => `${i.name} (${i.qty})`).join(', ');
 
-                    const stageButtons = ORDER_STAGES.map(st => {
-                        const active = currentKey === st.key;
-                        return `<button type="button" onclick="window.__updateVoucherStage('${v.voucherId}', '${st.key}')" class="border border-indigo-700 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${active ? 'bg-indigo-700 text-white' : 'bg-white text-indigo-800 hover:bg-indigo-50'}">${st.step}. ${st.label}</button>`;
-                    }).join('');
+                    const stageDropdownOptions = ORDER_STAGES.map(st =>
+                        `<option value="${st.key}" ${currentKey === st.key ? 'selected' : ''}>${st.step}. ${st.label}</option>`
+                    ).join('');
 
                     return `
                         <div class="border-2 border-[#1e3a5f] rounded-2xl p-4 space-y-3 ${isPaid ? 'bg-[#f4f7fa]' : 'bg-white'}">
                             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e3a5f]/20 pb-2">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span class="font-bold text-sm sm:text-base text-indigo-900">${v.voucherId}</span>
-                                    <span class="px-2.5 py-0.5 rounded text-xs font-bold border ${isPaid ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-rose-50 text-rose-700 border-rose-600'}">${isPaid ? 'পরিশোধিত (Delivered)' : `বকেয়া: ৳${v.totalDue}`}</span>
+                                    <span class="px-2.5 py-0.5 rounded text-xs font-bold border ${isPaid ? 'bg-emerald-50 text-emerald-800 border-emerald-700' : 'bg-rose-50 text-rose-700 border-rose-600'}">${renderAmountStatusHTML(v.totalDue, isPaid)}</span>
                                 </div>
                                 <div class="flex items-center gap-1.5 text-xs">
                                     <label class="font-bold text-sky-900">ডেলিভারি:</label>
                                     <input type="date" id="v-deliv-${v.voucherId}" value="${v.deliveryDate || ''}" class="border rounded-lg px-2 py-1 text-xs font-bold">
-                                    <button type="button" onclick="window.__updateVoucherDeliveryDate('${v.voucherId}')" class="border border-sky-700 bg-sky-50 text-sky-800 hover:bg-sky-100 font-bold px-2.5 py-1 rounded-lg cursor-pointer">তারিখ সেভ</button>
+                                    <button type="button" onclick="window.__updateVoucherDeliveryDate('${v.voucherId}')" class="border border-sky-700 bg-sky-50 text-sky-800 hover:bg-sky-100 font-bold px-2.5 py-1 rounded-lg cursor-pointer">সেভ</button>
                                 </div>
                             </div>
+
                             <div class="text-xs sm:text-sm space-y-0.5">
-                                <p><strong>কাস্টমার:</strong> ${v.custName} (${v.custPhone}) — ${v.custAddress}</p>
+                                <p><strong>কাস্টমার:</strong> ${v.custName} (<a href="tel:${digitsOnly(v.custPhone)}" class="text-emerald-700 font-bold underline">${v.custPhone}</a>) — ${v.custAddress}</p>
                                 <p><strong>পোশাক:</strong> ${itemsText}</p>
                             </div>
-                            ${v.notes ? `<div class="bg-amber-50/70 border border-amber-300 rounded-lg p-2.5 text-xs sm:text-sm"><strong class="text-amber-800">Required Notes:</strong> ${v.notes}</div>` : ''}
-                            <div class="bg-[#f4f7fa] border border-[#1e3a5f]/20 rounded-xl p-2.5 flex flex-wrap items-center gap-2 text-xs">
-                                <span class="font-bold text-rose-800">খরচ / ডেলিভারি লস যোগ:</span>
-                                <select id="v-loss-type-${v.voucherId}" class="border rounded-lg px-2 py-1 text-xs font-bold">
-                                    <option value="EXTRA_DELIVERY">বাড়তি ডেলিভারি খরচ</option>
-                                    <option value="CANCEL_LOSS">ক্যান্সেল / রিটার্ন লস</option>
-                                    <option value="EXPENSE">মেটেরিয়াল/অন্যান্য খরচ</option>
-                                </select>
-                                <input type="number" min="1" id="v-loss-amt-${v.voucherId}" placeholder="টাকা (৳)" class="w-24 border rounded-lg px-2 py-1 text-xs font-bold">
-                                <input type="text" id="v-loss-note-${v.voucherId}" placeholder="কারণ (যেমন: ক্যান্সেল বা বাড়তি ভাড়া)" class="flex-1 min-w-[140px] border rounded-lg px-2 py-1 text-xs">
-                                <button type="button" onclick="window.__addVoucherCostOrLoss('${v.voucherId}')" class="border border-rose-700 bg-rose-50 text-rose-800 hover:bg-rose-100 font-bold px-3 py-1 rounded-lg cursor-pointer">+ যুক্ত করুন</button>
-                            </div>
-                            <div class="space-y-2">
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <p class="text-xs font-bold text-indigo-900">১ ট্যাপে অর্ডার স্ট্যাটাস পরিবর্তন করুন:</p>
-                                    <input type="text" id="v-note-${v.voucherId}" placeholder="টাইমলাইন নোট (ঐচ্ছিক, যেমন: কাটিং শেষ হয়েছে)..." class="w-full sm:w-72 border rounded-lg px-2.5 py-1 text-xs">
+                            ${v.notes ? `<div class="bg-amber-50/70 border border-amber-300 rounded-lg p-2 text-xs"><strong class="text-amber-800">Notes:</strong> ${v.notes}</div>` : ''}
+
+                            <!-- Compact Order Status Dropdown + Primary Actions -->
+                            <div class="bg-[#f4f7fa] border border-[#1e3a5f]/20 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[230px]">
+                                    <label for="v-stage-select-${v.voucherId}" class="text-xs font-bold text-indigo-900 shrink-0">স্ট্যাটাস:</label>
+                                    <select id="v-stage-select-${v.voucherId}" onchange="window.__updateVoucherStage('${v.voucherId}', this.value)" class="border-2 border-indigo-700 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-bold text-indigo-900 flex-1 max-w-xs cursor-pointer">
+                                        ${stageDropdownOptions}
+                                    </select>
                                 </div>
-                                <div class="flex flex-wrap gap-1.5">${stageButtons}</div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" onclick="window.__openVoucherById('${v.voucherId}')" class="bg-[#1e3a5f] hover:bg-[#152943] text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">ভাউচার</button>
+                                    ${v.gpsUrl ? `<a href="${v.gpsUrl}" target="_blank" rel="noopener" class="border border-rose-600 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold px-3 py-1.5 rounded-lg">Google Maps</a>` : ''}
+                                    <button type="button" onclick="window.__openVoucherExpenseBox('${v.voucherId}')" class="border border-rose-700 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">খরচ</button>
+                                    <button type="button" onclick="window.__toggleVoucherExtras('${v.voucherId}')" class="border border-slate-500 bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">••• অন্যান্য</button>
+                                </div>
                             </div>
-                            <div class="flex flex-wrap gap-2 pt-1 border-t border-[#1e3a5f]/15">
-                                <button type="button" onclick="window.__openVoucherById('${v.voucherId}')" class="bg-[#1e3a5f] text-white text-xs font-bold px-3.5 py-2 rounded-lg cursor-pointer">ভাউচার ডিটেইলস</button>
-                                ${v.gpsUrl ? `<a href="${v.gpsUrl}" target="_blank" rel="noopener" class="border border-rose-600 bg-rose-50 text-rose-700 text-xs font-bold px-3 py-2 rounded-lg">Google Maps-এ দেখুন</a><button type="button" onclick="window.__copyMapLink('${v.gpsUrl}')" class="border border-sky-700 bg-sky-50 text-sky-800 text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">ম্যাপ লিংক কপি</button>` : ''}
-                                <a href="sms:${digitsOnly(v.custPhone)}?body=${encodeURIComponent(smsText)}" class="border border-sky-700 bg-sky-50 text-sky-800 text-xs font-bold px-3 py-2 rounded-lg">SMS পাঠান</a>
-                                <a href="https://wa.me/${toBDIntlPhone(v.custPhone)}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener" class="border border-emerald-700 bg-emerald-50 text-emerald-800 text-xs font-bold px-3 py-2 rounded-lg">WhatsApp</a>
-                                <button type="button" onclick="window.__copyVoucherUrl('${v.voucherId}')" class="border border-indigo-700 bg-indigo-50 text-indigo-800 text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">লিংক কপি</button>
-                                <button type="button" onclick="window.__deleteVoucher('${v.voucherId}')" class="border border-rose-700 bg-rose-50 text-rose-700 text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">ডিলিট</button>
+
+                            <!-- Collapsible Secondary Options (Edit, Note, Cost/Loss, Map Copy, SMS, WhatsApp, Copy, Delete) -->
+                            <div id="v-extras-${v.voucherId}" class="hidden border-t border-dashed border-[#1e3a5f]/25 pt-3 space-y-2.5">
+                                <div class="flex flex-wrap items-center gap-2 text-xs">
+                                    <span class="font-bold text-indigo-900">টাইমলাইন নোট:</span>
+                                    <input type="text" id="v-note-${v.voucherId}" placeholder="স্ট্যাটাস পরিবর্তনের আগে চাইলে নোট লিখুন..." class="flex-1 min-w-[180px] border rounded-lg px-2.5 py-1 text-xs">
+                                </div>
+                                <div id="v-loss-box-${v.voucherId}" class="bg-rose-50/40 border border-rose-600/25 rounded-xl p-2.5 flex flex-wrap items-center gap-2 text-xs">
+                                    <span class="font-bold text-rose-800">খরচ / লস যোগ:</span>
+                                    <select id="v-loss-type-${v.voucherId}" class="border rounded-lg px-2 py-1 text-xs font-bold">
+                                        <option value="EXTRA_DELIVERY">বাড়তি ডেলিভারি খরচ</option>
+                                        <option value="CANCEL_LOSS">ক্যান্সেল / রিটার্ন লস</option>
+                                        <option value="EXPENSE">মেটেরিয়াল/অন্যান্য খরচ</option>
+                                    </select>
+                                    <input type="number" min="1" id="v-loss-amt-${v.voucherId}" placeholder="টাকা (৳)" class="w-24 border rounded-lg px-2 py-1 text-xs font-bold">
+                                    <input type="text" id="v-loss-note-${v.voucherId}" placeholder="কারণ লিখুন..." class="flex-1 min-w-[130px] border rounded-lg px-2 py-1 text-xs">
+                                    <button type="button" onclick="window.__addVoucherCostOrLoss('${v.voucherId}')" class="border border-rose-700 bg-rose-50 text-rose-800 hover:bg-rose-100 font-bold px-3 py-1 rounded-lg cursor-pointer">+ যুক্ত করুন</button>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" onclick="window.__openEditVoucherModal('${v.voucherId}')" class="border border-amber-700 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">এডিট</button>
+                                    ${v.gpsUrl ? `<button type="button" onclick="window.__copyMapLink('${v.gpsUrl}')" class="border border-sky-700 bg-sky-50 text-sky-800 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">ম্যাপ লিংক কপি</button>` : ''}
+                                    <a href="sms:${digitsOnly(v.custPhone)}?body=${encodeURIComponent(smsText)}" class="border border-sky-700 bg-sky-50 text-sky-800 text-xs font-bold px-3 py-1.5 rounded-lg">SMS পাঠান</a>
+                                    <a href="https://wa.me/${toBDIntlPhone(v.custPhone)}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener" class="border border-emerald-700 bg-emerald-50 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-lg">WhatsApp</a>
+                                    <button type="button" onclick="window.__copyVoucherUrl('${v.voucherId}')" class="border border-indigo-700 bg-indigo-50 text-indigo-800 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">লিংক কপি</button>
+                                    <button type="button" onclick="window.__deleteVoucher('${v.voucherId}')" class="border border-rose-700 bg-rose-50 text-rose-700 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">ডিলিট</button>
+                                </div>
                             </div>
                         </div>
                     `;
                 }).join('');
             }
+
+            // =================================================================
+            // EDIT VOUCHER MODAL LOGIC
+            // =================================================================
+            const editVoucherModal = document.getElementById('edit-voucher-modal');
+
+            function renderEditVoucherItems() {
+                const listEl = document.getElementById('ev-items-list');
+                const totalEl = document.getElementById('ev-total-due');
+                if (!listEl || !totalEl) return;
+                if (!editVoucherItems.length) {
+                    listEl.innerHTML = `<p class="text-xs text-slate-600 text-center py-2">কমপক্ষে ১টি আইটেম যোগ করুন</p>`;
+                    totalEl.textContent = '0';
+                    return;
+                }
+                listEl.innerHTML = editVoucherItems.map((it, idx) => `
+                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-white border border-[#1e3a5f]/30 rounded-lg p-2">
+                        <input type="text" value="${it.name}" oninput="window.__editEvItem(${idx}, 'name', this.value)" class="flex-1 min-w-[110px] border rounded px-2 py-1 text-xs font-bold">
+                        <input type="number" min="1" value="${it.qty}" oninput="window.__editEvItem(${idx}, 'qty', this.value)" class="w-16 border rounded px-2 py-1 text-xs font-bold text-center">
+                        <input type="number" min="0" value="${it.price}" oninput="window.__editEvItem(${idx}, 'price', this.value)" class="w-20 border rounded px-2 py-1 text-xs font-bold text-right">
+                        <button type="button" onclick="window.__removeEvItem(${idx})" class="border border-rose-600 text-rose-700 px-2 py-1 rounded text-xs font-bold cursor-pointer">✕</button>
+                    </div>
+                `).join('');
+                totalEl.textContent = editVoucherItems.reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.price) || 0)), 0);
+            }
+
+            window.__editEvItem = function (idx, field, val) {
+                if (!editVoucherItems[idx]) return;
+                if (field === 'qty') editVoucherItems[idx].qty = Math.max(1, Number(val) || 1);
+                else if (field === 'price') editVoucherItems[idx].price = Math.max(0, Number(val) || 0);
+                else editVoucherItems[idx].name = val;
+                const totalEl = document.getElementById('ev-total-due');
+                if (totalEl) totalEl.textContent = editVoucherItems.reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.price) || 0)), 0);
+            };
+
+            window.__removeEvItem = function (idx) {
+                editVoucherItems.splice(idx, 1);
+                renderEditVoucherItems();
+            };
+
+            document.getElementById('btn-ev-add-item')?.addEventListener('click', () => {
+                editVoucherItems.push({ name: 'নতুন পোশাক', qty: 1, price: 150 });
+                renderEditVoucherItems();
+            });
+
+            window.__openEditVoucherModal = function (voucherId) {
+                const v = vouchersMap[voucherId];
+                if (!v) return;
+                editingVoucherId = voucherId;
+                document.getElementById('ev-id-label').textContent = voucherId;
+                document.getElementById('ev-name').value = v.custName || '';
+                document.getElementById('ev-phone').value = v.custPhone || '';
+                document.getElementById('ev-address').value = v.custAddress || '';
+                document.getElementById('ev-delivery-date').value = v.deliveryDate || getISODateOffset(3);
+                document.getElementById('ev-fabric-desc').value = v.fabricDesc || '';
+                document.getElementById('ev-sample-dress').value = v.sampleDress || '';
+                document.getElementById('ev-notes').value = v.notes || '';
+                editVoucherItems = JSON.parse(JSON.stringify(v.items || []));
+                renderEditVoucherItems();
+                editVoucherModal.classList.remove('hidden');
+                editVoucherModal.classList.add('flex');
+            };
+
+            function closeEditVoucherModal() {
+                editingVoucherId = null;
+                editVoucherModal.classList.add('hidden');
+                editVoucherModal.classList.remove('flex');
+            }
+
+            document.getElementById('btn-close-edit-voucher')?.addEventListener('click', closeEditVoucherModal);
+            document.getElementById('btn-cancel-edit-voucher')?.addEventListener('click', closeEditVoucherModal);
+
+            document.getElementById('edit-voucher-form')?.addEventListener('submit', async e => {
+                e.preventDefault();
+                if (!editingVoucherId || !vouchersMap[editingVoucherId]) return;
+                if (!editVoucherItems.length) {
+                    showToast('কমপক্ষে ১টি আইটেম রাখুন!');
+                    return;
+                }
+                const voucherId = editingVoucherId;
+                const v = vouchersMap[voucherId];
+                const newTotal = editVoucherItems.reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.price) || 0)), 0);
+                const nowISO = new Date().toISOString();
+                const updates = {
+                    custName: document.getElementById('ev-name').value.trim(),
+                    custPhone: document.getElementById('ev-phone').value.trim(),
+                    custAddress: document.getElementById('ev-address').value.trim(),
+                    deliveryDate: document.getElementById('ev-delivery-date').value,
+                    fabricDesc: document.getElementById('ev-fabric-desc').value.trim(),
+                    sampleDress: document.getElementById('ev-sample-dress').value.trim(),
+                    notes: document.getElementById('ev-notes').value.trim(),
+                    items: JSON.parse(JSON.stringify(editVoucherItems)),
+                    totalDue: newTotal,
+                    updatedAt: nowISO
+                };
+                Object.assign(v, updates);
+                writeCache(CACHE.VOUCHERS, vouchersMap);
+                if (firebaseReady && db) {
+                    try { await db.ref(`${ROOT_PATH}/vouchers/${voucherId}`).update(updates); } catch (err) {}
+                }
+                closeEditVoucherModal();
+                renderAdminVouchers();
+                renderAdminAccounts();
+                refreshHomeLiveStatus();
+                showToast(`ভাউচার (${voucherId}) আপডেট সেভ হয়েছে!`);
+            });
+
+            // =================================================================
+            // DELIVERY DUE RECHECK & CONFIRMATION MODAL LOGIC
+            // =================================================================
+            const delivConfirmModal = document.getElementById('delivery-confirm-modal');
+            const delivAmtInput = document.getElementById('deliv-confirm-amount');
+            const delivDiffNote = document.getElementById('deliv-confirm-diff-note');
+
+            function openDeliveryConfirmModal(voucherId, customNote) {
+                const v = vouchersMap[voucherId];
+                if (!v) return;
+                const origDue = Number(v.totalDue) || 0;
+                pendingDeliveryConfirm = { voucherId, origDue, customNote };
+                document.getElementById('deliv-confirm-info').innerHTML = `
+                    <p><strong>ভাউচার নং:</strong> ${v.voucherId} • <strong>কাস্টমার:</strong> ${v.custName}</p>
+                    <p><strong>পোশাক:</strong> ${(v.items || []).map(i => `${i.name} (${i.qty})`).join(', ')}</p>
+                    <p><strong>বর্তমান বকেয়া (Due):</strong> <span class="font-bold text-rose-700">৳${origDue}</span></p>
+                `;
+                delivAmtInput.value = origDue;
+                delivDiffNote.textContent = `মূল বকেয়া ৳${origDue} অনুযায়ী আয় খাতায় জমা হবে।`;
+                document.getElementById('deliv-confirm-note').value = customNote || '';
+                delivConfirmModal.classList.remove('hidden');
+                delivConfirmModal.classList.add('flex');
+                setTimeout(() => delivAmtInput.focus(), 50);
+            }
+
+            function closeDeliveryConfirmModal(revertSelect = true) {
+                if (revertSelect && pendingDeliveryConfirm) {
+                    renderAdminVouchers();
+                }
+                pendingDeliveryConfirm = null;
+                delivConfirmModal.classList.add('hidden');
+                delivConfirmModal.classList.remove('flex');
+            }
+
+            delivAmtInput?.addEventListener('input', () => {
+                if (!pendingDeliveryConfirm) return;
+                const entered = Math.max(0, Number(delivAmtInput.value) || 0);
+                const diff = entered - pendingDeliveryConfirm.origDue;
+                if (diff === 0) {
+                    delivDiffNote.textContent = `মূল বকেয়া ৳${pendingDeliveryConfirm.origDue} অনুযায়ী আয় খাতায় জমা হবে।`;
+                    delivDiffNote.className = 'text-[11px] font-semibold text-slate-600';
+                } else if (diff < 0) {
+                    delivDiffNote.textContent = `৳${Math.abs(diff)} কম (ডিসকাউন্ট) — চূড়ান্ত ৳${entered} আয় হিসেবে জমা হবে।`;
+                    delivDiffNote.className = 'text-[11px] font-bold text-amber-800';
+                } else {
+                    delivDiffNote.textContent = `৳${diff} বেশি (বাড়তি চার্জ) — চূড়ান্ত ৳${entered} আয় হিসেবে জমা হবে।`;
+                    delivDiffNote.className = 'text-[11px] font-bold text-emerald-700';
+                }
+            });
+
+            document.getElementById('btn-close-deliv-confirm')?.addEventListener('click', () => closeDeliveryConfirmModal(true));
+            document.getElementById('btn-cancel-deliv-confirm')?.addEventListener('click', () => closeDeliveryConfirmModal(true));
+
+            document.getElementById('btn-submit-deliv-confirm')?.addEventListener('click', async () => {
+                if (!pendingDeliveryConfirm) return;
+                const { voucherId, origDue } = pendingDeliveryConfirm;
+                const v = vouchersMap[voucherId];
+                if (!v) return;
+
+                const finalPaidAmount = Math.max(0, Number(delivAmtInput.value) || 0);
+                const extraNote = document.getElementById('deliv-confirm-note')?.value.trim() || '';
+                const stInfo = getStageInfo('DELIVERED');
+                const nowISO = new Date().toISOString();
+                const diffText = finalPaidAmount !== origDue ? ` (মূল বকেয়া ৳${origDue} → পরিশোধিত ৳${finalPaidAmount})` : ` (৳${finalPaidAmount} পরিশোধিত)`;
+                const finalLogNote = (extraNote || getDefaultStageNote('DELIVERED')) + diffText;
+
+                const prevLogs = Array.isArray(v.timelineLogs) ? v.timelineLogs.slice() : [];
+                prevLogs.push({
+                    stageKey: stInfo.key,
+                    step: stInfo.step,
+                    label: stInfo.label,
+                    note: finalLogNote,
+                    at: formatBanglaDateTime(nowISO)
+                });
+
+                const updates = {
+                    stage: 'DELIVERED',
+                    paymentStatus: 'PAID',
+                    totalDue: finalPaidAmount,
+                    paidAt: nowISO,
+                    updatedAt: nowISO,
+                    lastNote: finalLogNote,
+                    timelineLogs: prevLogs
+                };
+                Object.assign(v, updates);
+                writeCache(CACHE.VOUCHERS, vouchersMap);
+                if (firebaseReady && db) {
+                    try { await db.ref(`${ROOT_PATH}/vouchers/${voucherId}`).update(updates); } catch (err) {}
+                }
+                closeDeliveryConfirmModal(false);
+                renderAdminVouchers();
+                renderAdminAccounts();
+                refreshHomeLiveStatus();
+                showToast(`${voucherId} ডেলিভারি সম্পন্ন ও ৳${finalPaidAmount} আয় হিসাবে যুক্ত হয়েছে!`);
+            });
 
             window.__updateVoucherDeliveryDate = async function (voucherId) {
                 const v = vouchersMap[voucherId];
@@ -2772,6 +3199,7 @@
                         }
                         generateNextVoucherId();
                         renderAdminVouchers();
+                        renderAdminAccounts();
                         refreshHomeLiveStatus();
                         showToast(`ভাউচার (${voucherId}) ডিলিট হয়েছে`);
                     }
@@ -2781,10 +3209,18 @@
             window.__updateVoucherStage = async function (voucherId, newStage) {
                 const v = vouchersMap[voucherId];
                 if (!v) return;
+                const noteInput = document.getElementById(`v-note-${voucherId}`);
+                const typedNote = noteInput && noteInput.value.trim() ? noteInput.value.trim() : '';
+
+                // Mandatory Due Recheck & Confirmation when marking as DELIVERED
+                if (newStage === 'DELIVERED') {
+                    openDeliveryConfirmModal(voucherId, typedNote);
+                    return;
+                }
+
                 const stInfo = getStageInfo(newStage);
                 const nowISO = new Date().toISOString();
-                const noteInput = document.getElementById(`v-note-${voucherId}`);
-                const customNote = noteInput && noteInput.value.trim() ? noteInput.value.trim() : getDefaultStageNote(newStage);
+                const customNote = typedNote || getDefaultStageNote(newStage);
                 const prevLogs = Array.isArray(v.timelineLogs) ? v.timelineLogs.slice() : [];
                 prevLogs.push({
                     stageKey: stInfo.key,
@@ -2793,9 +3229,13 @@
                     note: customNote,
                     at: formatBanglaDateTime(nowISO)
                 });
-                const updates = { stage: newStage, updatedAt: nowISO, lastNote: customNote, timelineLogs: prevLogs };
-                if (newStage === 'DELIVERED') { updates.paymentStatus = 'PAID'; updates.paidAt = nowISO; }
-                else updates.paymentStatus = 'DUE';
+                const updates = {
+                    stage: newStage,
+                    paymentStatus: 'DUE',
+                    updatedAt: nowISO,
+                    lastNote: customNote,
+                    timelineLogs: prevLogs
+                };
                 Object.assign(v, updates);
                 if (noteInput) noteInput.value = '';
                 writeCache(CACHE.VOUCHERS, vouchersMap);
@@ -2816,7 +3256,6 @@
             window.__copyVoucherUrl = function (voucherId) { copyTextSafely(getTrackingUrl(voucherId)); };
 
             document.getElementById('admin-voucher-search').addEventListener('input', renderAdminVouchers);
-            document.getElementById('admin-voucher-filter').addEventListener('change', renderAdminVouchers);
 
             document.getElementById('admin-settings-form').addEventListener('submit', async e => {
                 e.preventDefault();
@@ -2850,7 +3289,7 @@ Live Status: ${trackUrl}`;
 
             function buildFullWhatsAppMsg(v, trackUrl) {
                 const itemsLines = (v.items || []).map(i => `• ${i.name} (${i.qty}টি × ৳${i.price}) = ৳${i.qty * i.price}`).join('\n');
-                const isPaid = v.paymentStatus === 'PAID' || normalizeStageKey(v.stage) === 'DELIVERED';
+                const isPaid = isRecordPaid(v);
                 const noteLine = v.notes ? `\n*Required Notes:* ${v.notes}` : '';
                 return `*ঘরোয়া সেলাই সেবা — ডিজিটাল চুক্তিপত্র ও বকেয়া ভাউচার (DUE VOUCHER)*
 ভাউচার নং: *${v.voucherId}*
@@ -2859,16 +3298,17 @@ Live Status: ${trackUrl}`;
 
 *পোশাকের বিবরণ:*
 ${itemsLines}
-*সর্বমোট বকেয়া মজুরি:* ৳${v.totalDue} (${isPaid ? 'পরিশোধিত' : 'ডেলিভারির সময় পরিশোধযোগ্য'})
+*সর্বমোট ${isPaid ? 'পরিশোধিত' : 'বকেয়া'} মজুরি:* ৳${v.totalDue} (${isPaid ? 'পরিশোধিত' : 'ডেলিভারির সময় পরিশোধযোগ্য'})
 *সম্ভাব্য ডেলিভারি:* ${v.deliveryDate}${noteLine}
 
-লাইভ অর্ডার স্ট্যাটাস:
+লাইভ অর্ডার স্ট্যাটাস দেখুন:
 ${trackUrl}`;
             }
 
+            const voucherModal = document.getElementById('voucher-modal');
             function openVoucherModal(v) {
                 const trackUrl = getTrackingUrl(v.voucherId);
-                const isPaid = v.paymentStatus === 'PAID' || normalizeStageKey(v.stage) === 'DELIVERED';
+                const isPaid = isRecordPaid(v);
                 document.getElementById('vm-id').textContent = v.voucherId;
                 document.getElementById('vm-created').textContent = v.createdDisplay || formatBanglaDateTime(v.createdAt);
                 document.getElementById('vm-delivery').textContent = v.deliveryDate;
@@ -2878,61 +3318,74 @@ ${trackUrl}`;
                 document.getElementById('vm-items-tbody').innerHTML = (v.items || []).map(it => `
                     <tr>
                         <td class="border border-[#1e3a5f] px-2.5 py-1.5">${it.name}</td>
-                        <td class="border border-[#1e3a5f] px-2 py-1.5 text-center">${it.qty}</td>
-                        <td class="border border-[#1e3a5f] px-2 py-1.5 text-right">৳${it.price}</td>
-                        <td class="border border-[#1e3a5f] px-2.5 py-1.5 text-right font-bold text-emerald-700">৳${it.qty * it.price}</td>
+                        <td class="border border-[#1e3a5f] px-2.5 py-1.5 text-center">${it.qty}</td>
+                        <td class="border border-[#1e3a5f] px-2.5 py-1.5 text-right">৳${it.price}</td>
+                        <td class="border border-[#1e3a5f] px-2.5 py-1.5 text-right font-bold ${isPaid ? 'text-emerald-700' : 'text-rose-700'}">৳${it.qty * it.price}</td>
                     </tr>
                 `).join('');
-                document.getElementById('vm-total').textContent = v.totalDue;
-                const payStatusEl = document.getElementById('vm-payment-status');
-                payStatusEl.textContent = isPaid ? 'পরিশোধিত (PAID)' : 'বকেয়া — ডেলিভারির সময় পরিশোধযোগ্য';
-                payStatusEl.className = isPaid ? 'text-emerald-700' : 'text-rose-700';
-                document.getElementById('vm-fabric-desc').textContent = v.fabricDesc;
-                document.getElementById('vm-sample-dress').textContent = v.sampleDress;
 
+                const totalLabelEl = document.getElementById('vm-total-label');
+                const totalCellEl = document.getElementById('vm-total-cell');
+                if (totalLabelEl) {
+                    totalLabelEl.textContent = isPaid ? 'সর্বমোট পরিশোধিত মজুরি (৳):' : 'সর্বমোট বকেয়া মজুরি (৳):';
+                }
+                if (totalCellEl) {
+                    totalCellEl.className = `border border-[#1e3a5f] px-2.5 py-2 text-right text-sm sm:text-base font-bold ${isPaid ? 'text-emerald-700' : 'text-rose-700'}`;
+                }
+
+                document.getElementById('vm-total').textContent = Number(v.totalDue || 0).toLocaleString('bn-BD');
+                const payStatusEl = document.getElementById('vm-payment-status');
+                if (payStatusEl) {
+                    payStatusEl.textContent = isPaid ? 'পরিশোধিত — ডেলিভারি সম্পন্ন' : 'বকেয়া — ডেলিভারির সময় পরিশোধযোগ্য';
+                    payStatusEl.className = `font-bold ${isPaid ? 'text-emerald-700' : 'text-rose-700'}`;
+                }
+
+                document.getElementById('vm-fabric-desc').textContent = v.fabricDesc || '-';
+                document.getElementById('vm-sample-dress').textContent = v.sampleDress || '-';
                 const notesRow = document.getElementById('vm-notes-row');
-                const notesSpan = document.getElementById('vm-notes');
+                const notesEl = document.getElementById('vm-notes');
                 if (v.notes && v.notes.trim()) {
-                    notesSpan.textContent = v.notes.trim();
+                    notesEl.textContent = v.notes.trim();
                     notesRow.classList.remove('hidden');
                 } else {
                     notesRow.classList.add('hidden');
                 }
-
                 document.getElementById('vm-track-url').textContent = trackUrl;
                 document.getElementById('vm-btn-sms').href = `sms:${digitsOnly(v.custPhone)}?body=${encodeURIComponent(buildShortSMS(v, trackUrl))}`;
                 document.getElementById('vm-btn-wa').href = `https://wa.me/${toBDIntlPhone(v.custPhone)}?text=${encodeURIComponent(buildFullWhatsAppMsg(v, trackUrl))}`;
                 document.getElementById('vm-btn-copy-link').onclick = () => copyTextSafely(trackUrl);
-                const modal = document.getElementById('voucher-modal');
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
+                document.getElementById('vm-btn-print').onclick = () => window.print();
+                voucherModal.classList.remove('hidden');
+                voucherModal.classList.add('flex');
             }
 
             document.getElementById('btn-close-voucher-modal').addEventListener('click', () => {
-                const modal = document.getElementById('voucher-modal');
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
+                voucherModal.classList.add('hidden');
+                voucherModal.classList.remove('flex');
             });
-            document.getElementById('vm-btn-print').addEventListener('click', () => window.print());
+            voucherModal.addEventListener('click', e => {
+                if (e.target === voucherModal) {
+                    voucherModal.classList.add('hidden');
+                    voucherModal.classList.remove('flex');
+                }
+            });
 
+            checkUrlDeepLink();
             applySettingsToDOM();
             initCustomerControls();
             initVoucherBuilderControls();
-            checkUrlDeepLink();
-            initFirebaseListeners();
-            initAutoHeaderLocationIfPermitted();
+            renderBuilderItems();
             refreshHomeLiveStatus();
+            renderAdminAccounts();
+            initAutoHeaderLocationIfPermitted();
+            initFirebaseListeners();
+
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/ghoroa-selai-seba/sw.js?v=2', { scope: '/ghoroa-selai-seba/' }).catch(() => {});
+                });
+            }
         })();
     </script>
-	<!-----------------------SERVICE WORKER---------------------->
-	<!-- <body> বন্ধ হওয়ার ঠিক আগে -->
-	<script>
-	  if ('serviceWorker' in navigator) {
-	    window.addEventListener('load', () => {
-	      navigator.serviceWorker.register('/ghoroa-selai-seba/sw.js?v=2')
-	        .catch((err) => console.error('SW registration failed:', err));
-	    });
-	  }
-	</script>
 </body>
 </html>
