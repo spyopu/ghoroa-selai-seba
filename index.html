@@ -120,14 +120,8 @@
             </button>
 
             <nav class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+				
                 <!-- Customer Notification Bell Button -->
-                <button type="button" id="btn-header-notif-bell" onclick="window.__toggleNotifDrawer('customer')" class="relative p-1.5 text-amber-700 hover:text-amber-900 cursor-pointer transition inline-flex items-center justify-center" title="নোটিফিকেশন অ্যালার্ট" aria-label="নোটিফিকেশন অ্যালার্ট">
-				    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-				        <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/>
-				    </svg>
-				    <span id="cust-notif-badge" class="hidden -top-0.5 -right-0.5 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold inline-flex items-center justify-center leading-none">0</span>
-				</button>
-
                 <button type="button" id="btn-header-current-location" class="px-2.5 sm:px-3 py-1.5 rounded-xl border border-rose-600 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5" title="বর্তমান লোকেশন শনাক্ত করুন">
                     <svg class="w-3.5 h-3.5 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -136,12 +130,13 @@
                     <span id="header-loc-label" class="leading-normal py-0.5">লোকেশন</span>
                     <span id="header-loc-area-badge" class="hidden max-w-[130px] sm:max-w-[190px] truncate text-rose-700 text-xs font-bold leading-normal py-0.5"></span>
                 </button>
-                <button type="button" id="btn-toggle-service-area" class="px-3 sm:px-3.5 py-1.5 rounded-xl border border-sky-700 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-bold cursor-pointer transition inline-flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5 text-sky-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317.159.69.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/>
-                    </svg>
-                    <span class="leading-normal">সার্ভিস এরিয়া</span>
-                </button>
+				
+				<button type="button" id="btn-header-notif-bell" onclick="window.__toggleNotifDrawer('customer')" class="relative p-1.5 text-amber-700 hover:text-amber-900 cursor-pointer transition inline-flex items-center justify-center" title="নোটিফিকেশন অ্যালার্ট" aria-label="নোটিফিকেশন অ্যালার্ট">
+				    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+				        <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/>
+				    </svg>
+				    <span id="cust-notif-badge" class="hidden -top-0.5 -right-0.5 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold inline-flex items-center justify-center leading-none">0</span>
+				</button>
             </nav>
         </div>
     </header>
@@ -311,6 +306,13 @@
 
                 <!-- Dual Request Actions: Pick-up Form Button + Call Button -->
                 <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+					<button type="button" id="btn-toggle-service-area" class="px-3 sm:px-3.5 py-1.5 rounded-xl border border-sky-700 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-bold cursor-pointer transition inline-flex items-center gap-1.5">
+	                    <svg class="w-3.5 h-3.5 text-sky-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+	                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317.159.69.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/>
+	                    </svg>
+	                    <span class="leading-normal">সার্ভিস এরিয়া</span>
+	                </button>
+					
                     <button type="button" id="btn-toggle-pickup" class="flex items-center justify-center gap-2 bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold text-sm sm:text-base py-3.5 px-5 rounded-xl cursor-pointer transition shadow-sm">
                         <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
