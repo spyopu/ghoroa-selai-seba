@@ -90,6 +90,13 @@
             transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             transform: translateX(-50%);
         }
+        @keyframes alertPulseSlide {
+            0% { opacity: 0; transform: translateY(-6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .live-alert-enter {
+            animation: alertPulseSlide 0.25s ease-out forwards;
+        }
     </style>
 </head>
 <body class="bg-white text-slate-900 min-h-screen flex flex-col pb-16">
@@ -113,6 +120,14 @@
             </button>
 
             <nav class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Customer Notification Bell Button -->
+                <button type="button" id="btn-header-notif-bell" onclick="window.__toggleNotifDrawer('customer')" class="relative p-2 rounded-xl border border-amber-600 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold cursor-pointer transition inline-flex items-center justify-center" title="নোটিফিকেশন অ্যালার্ট" aria-label="নোটিফিকেশন অ্যালার্ট">
+				    <svg class="w-4 h-4 text-amber-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+				        <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/>
+				    </svg>
+				    <span id="cust-notif-badge" class="hidden -top-1 -right-1 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold inline-flex items-center justify-center leading-none">0</span>
+				</button>
+
                 <button type="button" id="btn-header-current-location" class="px-2.5 sm:px-3 py-1.5 rounded-xl border border-rose-600 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5" title="বর্তমান লোকেশন শনাক্ত করুন">
                     <svg class="w-3.5 h-3.5 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -123,7 +138,7 @@
                 </button>
                 <button type="button" id="btn-toggle-service-area" class="px-3 sm:px-3.5 py-1.5 rounded-xl border border-sky-700 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-bold cursor-pointer transition inline-flex items-center gap-1.5">
                     <svg class="w-3.5 h-3.5 text-sky-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317.159.69.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/>
                     </svg>
                     <span class="leading-normal">সার্ভিস এরিয়া</span>
                 </button>
@@ -132,9 +147,62 @@
     </header>
 
     <!-- =====================================================================
+         NOTIFICATION ALERT DRAWER / POPOVER (CUSTOMER & ADMIN)
+    ====================================================================== -->
+    <div id="notif-alert-drawer" class="fixed top-16 right-3 sm:right-6 z-40 hidden w-[94vw] max-w-md bg-white border-2 border-[#1e3a5f] rounded-2xl shadow-2xl p-4 space-y-3 no-print">
+        <div class="flex items-center justify-between gap-2 border-b border-[#1e3a5f]/20 pb-2.5">
+            <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-sm">🔔</span>
+                <div>
+                    <h3 id="notif-drawer-title" class="text-sm sm:text-base font-bold text-[#1e3a5f]">নোটিফিকেশন অ্যালার্ট</h3>
+                    <p id="notif-drawer-subtitle" class="text-[11px] text-slate-600">অর্ডারের সর্বশেষ আপডেট ও অ্যালার্ট হিস্ট্রি</p>
+                </div>
+            </div>
+            <button type="button" onclick="window.__closeNotifDrawer()" class="border border-rose-600 text-rose-700 hover:bg-rose-50 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">✕</button>
+        </div>
+
+        <!-- Sound & Browser Alert Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#f4f7fa] border border-[#1e3a5f]/15 rounded-xl px-3 py-2 text-xs">
+            <div class="flex items-center gap-1.5">
+                <button type="button" id="btn-toggle-notif-sound" onclick="window.__toggleNotifSound()" class="px-2.5 py-1 rounded-lg border border-indigo-700 bg-white hover:bg-indigo-50 text-indigo-900 font-bold cursor-pointer inline-flex items-center gap-1">
+                    <span id="notif-sound-icon">🔊</span>
+                    <span id="notif-sound-label">সাউন্ড চালু</span>
+                </button>
+                <button type="button" id="btn-enable-browser-notif" onclick="window.__requestBrowserNotifPermission()" class="px-2.5 py-1 rounded-lg border border-sky-700 bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold cursor-pointer inline-flex items-center gap-1">
+                    <span>🌐</span>
+                    <span id="browser-notif-label">ব্রাউজার অ্যালার্ট</span>
+                </button>
+            </div>
+            <button type="button" onclick="window.__markAllNotificationsRead()" class="text-emerald-700 hover:underline font-bold cursor-pointer">সব পঠিত করুন</button>
+        </div>
+
+        <!-- Live Alert Banner inside Drawer -->
+        <div id="notif-live-banner" class="hidden rounded-xl border border-emerald-600/40 bg-emerald-50/80 px-3 py-2 text-xs text-emerald-950 live-alert-enter"></div>
+
+        <!-- Notification History List -->
+        <div id="notif-alert-list" class="max-h-72 overflow-y-auto space-y-2 pr-0.5">
+            <p class="text-xs text-slate-500 text-center py-4">এখনো কোনো নতুন নোটিফিকেশন নেই।</p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
          CUSTOMER MAIN CONTAINER
     ====================================================================== -->
     <main id="customer-view" class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7">
+
+        <!-- Live Floating / Inline Customer Alert Strip (when new alert arrives) -->
+        <div id="customer-live-alert-bar" class="hidden mb-4 border-2 border-emerald-700 bg-emerald-50/90 rounded-2xl px-4 py-3 shadow-sm flex items-center justify-between gap-3 live-alert-enter no-print">
+            <div class="flex items-start gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-full bg-emerald-700 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">🔔</span>
+                <div class="min-w-0">
+                    <p id="cust-alert-bar-title" class="text-xs sm:text-sm font-bold text-emerald-950 truncate">নতুন অর্ডার আপডেট</p>
+                    <p id="cust-alert-bar-msg" class="text-xs text-emerald-900/90 leading-snug">-</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="window.__dismissCustomerAlertBar()" class="border border-emerald-700 text-emerald-800 hover:bg-emerald-100 text-xs font-bold px-2 py-1 rounded-lg cursor-pointer">✕</button>
+            </div>
+        </div>
 
         <!-- Service Area Popover / Drawer (Accessible from ANY customer tab & automatically switches to homepage) -->
         <div id="service-area-box" class="hidden mb-5 border-2 border-sky-700 rounded-2xl p-4 sm:p-6 bg-sky-50/70 shadow-md">
@@ -174,70 +242,70 @@
         <section id="view-home" class="space-y-5">
 
             <!-- Hero & Dual Request Buttons (Pick-up Form + Direct Call) -->
-            <div class="border-2 border-[#1e3a5f] rounded-2xl p-5 sm:p-7 bg-white shadow-sm text-center">
-                <span class="inline-flex items-center gap-1.5 bg-[#047857] text-white shadow-xs text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full mb-3">
+            <div class="border-2 border-[#1e3a5f] rounded-2xl p-5 sm:p-7 bg-gradient-to-b from-sky-50/40 via-white to-indigo-50/30 shadow-sm text-center">
+                <span class="inline-flex items-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full mb-3">
                     <svg class="w-3.5 h-3.5 text-amber-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"/>
                     </svg>
-                    <span>দোকানের চেয়ে কম মজুরিতে</span>
+                    <span>দোকানের চেয়ে কম মজুরিতে</span>
                 </span>
-                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug">
-                    <span class="text-[#1e298b]">মহিলা এবং বাচ্চাদের কাপড় সেলাই</span> <br> <span class="text-[#e11d48]">ও হোম ডেলিভারি সার্ভিস</span>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug bg-gradient-to-r from-[#1e3a5f] via-indigo-800 to-sky-700 bg-clip-text text-transparent">
+                    মহিলা এবং বাচ্চাদের কাপড় সেলাই <br> <span class="bg-gradient-to-r from-rose-600 via-pink-600 to-indigo-700 bg-clip-text text-transparent">ও হোম ডেলিভারি সার্ভিস</span>
                 </h1>
-				<hr class="my-4 w-full border-0 border-t-2 border-slate-200" />
+				<hr class="my-4 w-full border-0 border-t-2 border-indigo-900/20" />
                 <p class="mt-2 text-xs sm:text-base text-slate-800 font-medium max-w-2xl mx-auto leading-relaxed">
-                    বাসা থেকে নতুন কাপড় ও পুরনো মাপের জামা <strong class="text-[#1d4ed8] bg-blue-50 px-1.5 py-0.5 rounded font-bold">নিয়ে গিয়ে</strong> যত্নসহকারে সেলাই শেষে আবার <strong class="text-[#047857] bg-emerald-50 px-1.5 py-0.5 rounded font-bold">বাসায় পৌঁছে</strong> দেওয়া হয়। <span class="text-[#be123c] font-bold">কোনো অগ্রিম পেমেন্ট নেই—</span> ডেলিভারি বুঝে পেয়ে পেমেন্ট করতে পারবেন।
+                    বাসা থেকে নতুন কাপড় ও পুরনো মাপের জামা <strong class="text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded font-bold">নিয়ে গিয়ে</strong> যত্নসহকারে সেলাই শেষে আবার <strong class="text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-bold">বাসায় পৌঁছে</strong> দেওয়া হয়। <span class="text-rose-700 font-bold">কোনো অগ্রিম পেমেন্ট নেই—</span> ডেলিভারি বুঝে পেয়ে পেমেন্ট করতে পারবেন।
                 </p>
 
-                <!-- Key Highlights Grid (Clean Solid Cards) -->
+                <!-- Key Highlights Grid (Eye-Catchy Vibrant Cards) -->
                 <div class="mt-5 grid grid-cols-2 gap-2.5 sm:gap-3 text-left">
-				    <div class="bg-white border-2 border-[#c7d2fe] hover:border-[#4f46e5] transition rounded-xl p-3 sm:p-3.5 shadow-xs">
-				        <p class="text-xs sm:text-sm font-bold text-[#1e298b] flex items-center gap-1.5">
-                            <svg class="w-4 h-4 text-[#4338ca] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.848 8.25l1.536.887M7.848 8.25a3 3 0 11-5.196-3 3 3 0 015.196 3zm0 0l7.5 4.33m-7.5-4.33l7.5-4.33m0 8.66l1.536.887m-1.536-.887a3 3 0 11-5.196 3 3 3 0 015.196-3z"/></svg>
+				    <div class="bg-gradient-to-br from-indigo-50/90 to-white border-2 border-indigo-200/80 hover:border-indigo-400 transition rounded-xl p-3 sm:p-3.5 shadow-xs">
+				        <p class="text-xs sm:text-sm font-bold text-indigo-900 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.848 8.25l1.536.887M7.848 8.25a3 3 0 11-5.196-3 3 3 0 015.196 3zm0 0l7.5 4.33m-7.5-4.33l7.5-4.33m0 8.66l1.536.887m-1.536-.887a3 3 0 11-5.196 3 3 3 0 015.196-3z"/></svg>
                             <span>নিখুঁত মাপ ও ফিনিশিং</span>
                         </p>
-				        <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">পুরনো মাপের জামা অনুযায়ী নিখুঁত কাটিং ও যত্নশীল সেলাই</p>
+				        <p class="text-xs text-indigo-950/80 font-medium mt-1 leading-relaxed">পুরনো মাপের জামা অনুযায়ী নিখুঁত কাটিং ও যত্নশীল সেলাই</p>
 				    </div>
 				
-				    <div class="bg-white border-2 border-[#bae6fd] hover:border-[#0284c7] transition rounded-xl p-3 sm:p-3.5 shadow-xs">
-				        <p class="text-xs sm:text-sm font-bold text-[#0c4a6e] flex items-center gap-1.5">
-                            <svg class="w-4 h-4 text-[#0369a1] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+				    <div class="bg-gradient-to-br from-sky-50/90 to-white border-2 border-sky-200/80 hover:border-sky-400 transition rounded-xl p-3 sm:p-3.5 shadow-xs">
+				        <p class="text-xs sm:text-sm font-bold text-sky-900 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             <span>সময়মতো ডেলিভারি</span>
                         </p>
-				        <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">কাজের ধাপ অনুযায়ী সময়মতো সেলাই শেষ করে বাসায় পৌঁছে দেওয়া</p>
+				        <p class="text-xs text-sky-950/80 font-medium mt-1 leading-relaxed">কাজের ধাপ অনুযায়ী সময়মতো সেলাই শেষ করে বাসায় পৌঁছে দেওয়া</p>
 				    </div>
 				
-				    <div class="bg-white border-2 border-[#a7f3d0] hover:border-[#059669] transition rounded-xl p-3 sm:p-3.5 shadow-xs">
-				        <p class="text-xs sm:text-sm font-bold text-[#064e3b] flex items-center gap-1.5">
-                            <svg class="w-4 h-4 text-[#047857] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
-                            <span>সাশ্রয়ী ও ন্যায্য মজুরি</span>
+				    <div class="bg-gradient-to-br from-emerald-50/90 to-white border-2 border-emerald-200/80 hover:border-emerald-400 transition rounded-xl p-3 sm:p-3.5 shadow-xs">
+				        <p class="text-xs sm:text-sm font-bold text-emerald-900 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
+                            <span>সাশ্রয়ী ও ন্যায্য মজুরি</span>
                         </p>
-				        <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">দোকানের তুলনায় কম খরচে যত্ন সহকারে নিখুঁত সেলাইয়ের সুবিধা</p>
+				        <p class="text-xs text-emerald-950/80 font-medium mt-1 leading-relaxed">দোকানের তুলনায় কম খরচে যত্ন সহকারে নিখুঁত সেলাইয়ের সুবিধা</p>
 				    </div>
 				
-				    <div class="bg-white border-2 border-[#fde68a] hover:border-[#d97706] transition rounded-xl p-3 sm:p-3.5 shadow-xs">
-				        <p class="text-xs sm:text-sm font-bold text-[#78350f] flex items-center gap-1.5">
-                            <svg class="w-4 h-4 text-[#b45309] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+				    <div class="bg-gradient-to-br from-amber-50/90 to-white border-2 border-amber-200/80 hover:border-amber-400 transition rounded-xl p-3 sm:p-3.5 shadow-xs">
+				        <p class="text-xs sm:text-sm font-bold text-amber-900 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
                             <span>কাপড়ের পূর্ণ দায়িত্ব</span>
                         </p>
-				        <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">আপনার নতুন কাপড় ও পুরনো মাপের জামা নিরাপদে সংরক্ষণ ও সেলাই</p>
+				        <p class="text-xs text-amber-950/80 font-medium mt-1 leading-relaxed">আপনার নতুন কাপড় ও পুরনো মাপের জামা নিরাপদে সংরক্ষণ ও সেলাই</p>
 				    </div>
 				
-				    <div class="bg-white border-2 border-[#e9d5ff] hover:border-[#9333ea] transition rounded-xl p-3 sm:p-3.5 shadow-xs">
-				        <p class="text-xs sm:text-sm font-bold text-[#581c87] flex items-center gap-1.5">
-                            <svg class="w-4 h-4 text-[#7e22ce] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+				    <div class="bg-gradient-to-br from-purple-50/90 to-white border-2 border-purple-200/80 hover:border-purple-400 transition rounded-xl p-3 sm:p-3.5 shadow-xs">
+				        <p class="text-xs sm:text-sm font-bold text-purple-900 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-purple-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
                             <span>সহজ অর্ডার ট্র্যাকিং</span>
                         </p>
-				        <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">কাপড় নেওয়া থেকে ডেলিভারি—অর্ডারের আপডেট সহজেই জানার সুবিধা</p>
+				        <p class="text-xs text-purple-950/80 font-medium mt-1 leading-relaxed">কাপড় নেওয়া থেকে ডেলিভারি—অর্ডারের আপডেট সহজেই জানার সুবিধা</p>
 				    </div>
 				
-				    <div class="bg-white border-2 border-[#fecdd3] hover:border-[#e11d48] transition rounded-xl p-3 sm:p-3.5 shadow-xs">
-				        <p class="text-xs sm:text-sm font-bold text-[#881337] flex items-center gap-1.5">
-                            <svg class="w-4 h-4 text-[#be123c] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/></svg>
+				    <div class="bg-gradient-to-br from-rose-50/90 to-white border-2 border-rose-200/80 hover:border-rose-400 transition rounded-xl p-3 sm:p-3.5 shadow-xs">
+				        <p class="text-xs sm:text-sm font-bold text-rose-900 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/></svg>
                             <span>স্বচ্ছ হিসাব ও রসিদ</span>
                         </p>
-				        <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">কাপড় নেওয়ার সাথে সাথেই ডিজিটাল ভাউচারে পরিষ্কার হিসাব</p>
+				        <p class="text-xs text-rose-950/80 font-medium mt-1 leading-relaxed">কাপড় নেওয়ার সাথে সাথেই ডিজিটাল ভাউচারে পরিষ্কার হিসাব</p>
 				    </div>
 				</div>
 
@@ -713,8 +781,28 @@
                 <p class="text-xs text-slate-600 mt-0.5">স্ট্যাটাস, পিক-আপ সময়, ডেলিভারি তারিখ ও দরকারি নোটস এখান থেকেই ম্যানেজ করুন</p>
             </div>
             <div class="flex items-center gap-2">
+                <button type="button" id="btn-admin-notif-bell" onclick="window.__toggleNotifDrawer('admin')" class="relative border border-amber-600 bg-amber-50 hover:bg-amber-100 text-amber-900 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer inline-flex items-center gap-1.5">
+                    <span>🔔</span>
+                    <span>অ্যালার্ট</span>
+                    <span id="admin-notif-badge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold inline-flex items-center justify-center leading-none">0</span>
+                </button>
                 <button type="button" id="btn-view-customer" class="border border-sky-700 bg-sky-50 text-sky-800 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer">কাস্টমার ভিউ</button>
                 <button type="button" id="btn-admin-logout" class="bg-rose-700 hover:bg-rose-800 text-white px-3 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer">লগআউট</button>
+            </div>
+        </div>
+
+        <!-- Live Admin Alert Banner -->
+        <div id="admin-live-alert-bar" class="hidden mb-4 border-2 border-amber-600 bg-amber-50/90 rounded-2xl px-4 py-3 shadow-sm flex items-center justify-between gap-3 live-alert-enter no-print">
+            <div class="flex items-start gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-full bg-amber-700 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">🔔</span>
+                <div class="min-w-0">
+                    <p id="admin-alert-bar-title" class="text-xs sm:text-sm font-bold text-amber-950 truncate">নতুন অ্যালার্ট</p>
+                    <p id="admin-alert-bar-msg" class="text-xs text-amber-900/90 leading-snug">-</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="window.__toggleNotifDrawer('admin')" class="bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold px-2.5 py-1 rounded-lg cursor-pointer">দেখুন</button>
+                <button type="button" onclick="window.__dismissAdminAlertBar()" class="border border-amber-700 text-amber-800 hover:bg-amber-100 text-xs font-bold px-2 py-1 rounded-lg cursor-pointer">✕</button>
             </div>
         </div>
 
@@ -1135,7 +1223,10 @@
                 SETTINGS: 'tk_settings_v6',
                 VOUCHERS: 'tk_vouchers_v6',
                 REQUESTS: 'tk_requests_v6',
-                MY_TRACK: 'tk_my_active_order_v6'
+                MY_TRACK: 'tk_my_active_order_v6',
+                EXPENSES: 'tk_expenses_v6',
+                NOTIFICATIONS: 'tk_notifications_v6',
+                NOTIF_PREFS: 'tk_notif_prefs_v6'
             };
 
             function readCache(key, fallback) {
@@ -1149,11 +1240,12 @@
                 try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
             }
 
-            CACHE.EXPENSES = 'tk_expenses_v6';
             let appSettings = Object.assign({}, DEFAULT_SETTINGS, readCache(CACHE.SETTINGS, {}));
             let vouchersMap = readCache(CACHE.VOUCHERS, {});
             let requestsMap = readCache(CACHE.REQUESTS, {});
             let expensesMap = readCache(CACHE.EXPENSES, {});
+            let notificationsMap = readCache(CACHE.NOTIFICATIONS, {});
+            let notifPrefs = Object.assign({ soundEnabled: true, browserEnabled: false }, readCache(CACHE.NOTIF_PREFS, {}));
             let activeHomeTracker = readCache(CACHE.MY_TRACK, null);
             let builderItems = [];
             let selectedCustomerGarments = new Set();
@@ -1165,6 +1257,346 @@
             let pendingDeliveryConfirm = null;
             let editingVoucherId = null;
             let editVoucherItems = [];
+            let activeNotifAudience = 'customer';
+            let initialSnapshotLoaded = { requests: false, vouchers: false, notifications: false };
+
+            // =================================================================
+            // NOTIFICATION ALERT SYSTEM (NON-DESTRUCTIVE + SOUND + BROWSER)
+            // =================================================================
+            let audioCtx = null;
+
+            function playAlertChime() {
+                if (!notifPrefs.soundEnabled) return;
+                try {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return;
+                    if (!audioCtx) audioCtx = new Ctx();
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume().catch(() => {});
+                    }
+                    const now = audioCtx.currentTime;
+                    const freqs = [659.25, 880]; // E5 -> A5 gentle chime
+                    freqs.forEach((f, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(f, now + idx * 0.11);
+                        gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+                        gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.11 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.28);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.11);
+                        osc.stop(now + idx * 0.11 + 0.3);
+                    });
+                } catch (e) {}
+            }
+
+            function triggerBrowserAlert(title, body) {
+                if (!notifPrefs.browserEnabled) return;
+                if (!('Notification' in window)) return;
+                if (Notification.permission === 'granted') {
+                    try {
+                        new Notification(title, { body: body, tag: 'digital-dorji-alert' });
+                    } catch (e) {}
+                }
+            }
+
+            window.__requestBrowserNotifPermission = async function () {
+                if (!('Notification' in window)) {
+                    showToast('এই ব্রাউজারে সিস্টেম নোটিফিকেশন সমর্থিত নয়।');
+                    return;
+                }
+                try {
+                    const perm = await Notification.requestPermission();
+                    if (perm === 'granted') {
+                        notifPrefs.browserEnabled = true;
+                        writeCache(CACHE.NOTIF_PREFS, notifPrefs);
+                        updateNotifPrefsUI();
+                        showToast('ব্রাউজার নোটিফিকেশন অ্যালার্ট চালু হয়েছে!');
+                        new Notification('Digital Dorji (ডিজিটাল দর্জি)', {
+                            body: 'অর্ডারের নতুন আপডেট আসলে এখানে অ্যালার্ট পাবেন।'
+                        });
+                    } else {
+                        notifPrefs.browserEnabled = false;
+                        writeCache(CACHE.NOTIF_PREFS, notifPrefs);
+                        updateNotifPrefsUI();
+                        showToast('ব্রাউজার নোটিফিকেশন অনুমতি দেওয়া হয়নি।');
+                    }
+                } catch (e) {
+                    showToast('নোটিফিকেশন অনুমতি সেট করা যায়নি।');
+                }
+            };
+
+            window.__toggleNotifSound = function () {
+                notifPrefs.soundEnabled = !notifPrefs.soundEnabled;
+                writeCache(CACHE.NOTIF_PREFS, notifPrefs);
+                updateNotifPrefsUI();
+                if (notifPrefs.soundEnabled) {
+                    playAlertChime();
+                    showToast('অ্যালার্ট সাউন্ড চালু করা হয়েছে');
+                } else {
+                    showToast('অ্যালার্ট সাউন্ড মিউট করা হয়েছে');
+                }
+            };
+
+            function updateNotifPrefsUI() {
+                const iconEl = document.getElementById('notif-sound-icon');
+                const labelEl = document.getElementById('notif-sound-label');
+                const browserLabelEl = document.getElementById('browser-notif-label');
+                if (iconEl) iconEl.textContent = notifPrefs.soundEnabled ? '🔊' : '🔇';
+                if (labelEl) labelEl.textContent = notifPrefs.soundEnabled ? 'সাউন্ড চালু' : 'সাউন্ড বন্ধ';
+                if (browserLabelEl) {
+                    const granted = ('Notification' in window) && Notification.permission === 'granted' && notifPrefs.browserEnabled;
+                    browserLabelEl.textContent = granted ? 'ব্রাউজার চালু ✓' : 'ব্রাউজার অ্যালার্ট';
+                }
+            }
+
+            function isAlertRelevantToCurrentCustomer(alertObj) {
+                if (!alertObj || alertObj.audience === 'admin') return false;
+                if (!activeHomeTracker) return true;
+                const trackerPhone = digitsOnly(activeHomeTracker.phone || '');
+                const alertPhone = digitsOnly(alertObj.phone || '');
+                const refId = String(alertObj.refId || '').toUpperCase();
+                const trackedVoucher = String(activeHomeTracker.voucherId || '').toUpperCase();
+                const trackedReq = String(activeHomeTracker.reqId || '').toUpperCase();
+
+                if (trackedVoucher && refId && refId === trackedVoucher) return true;
+                if (trackedReq && refId && refId === trackedReq) return true;
+                if (trackerPhone.length >= 6 && alertPhone.length >= 6 && trackerPhone.endsWith(alertPhone.slice(-10))) return true;
+                return false;
+            }
+
+            function getNotificationsForAudience(audience) {
+                const all = Object.values(notificationsMap || {}).filter(Boolean);
+                if (audience === 'admin') {
+                    return all.filter(n => n.audience === 'admin');
+                }
+                const matched = all.filter(n => isAlertRelevantToCurrentCustomer(n));
+                return matched.length ? matched : all.filter(n => n.audience === 'customer');
+            }
+
+            function renderNotificationBadgesAndBanners(latestAlert = null) {
+                const custList = getNotificationsForAudience('customer');
+                const adminList = getNotificationsForAudience('admin');
+                const custUnread = custList.filter(n => !n.readByCustomer).length;
+                const adminUnread = adminList.filter(n => !n.readByAdmin).length;
+
+                const cBadge = document.getElementById('cust-notif-badge');
+                if (cBadge) {
+                    cBadge.textContent = custUnread > 99 ? '99+' : String(custUnread);
+                    cBadge.classList.toggle('hidden', custUnread <= 0);
+                }
+
+                const aBadge = document.getElementById('admin-notif-badge');
+                if (aBadge) {
+                    aBadge.textContent = adminUnread > 99 ? '99+' : String(adminUnread);
+                    aBadge.classList.toggle('hidden', adminUnread <= 0);
+                }
+
+                if (latestAlert) {
+                    if (latestAlert.audience === 'customer' && isAlertRelevantToCurrentCustomer(latestAlert)) {
+                        const bar = document.getElementById('customer-live-alert-bar');
+                        const tEl = document.getElementById('cust-alert-bar-title');
+                        const mEl = document.getElementById('cust-alert-bar-msg');
+                        if (bar && tEl && mEl) {
+                            tEl.textContent = latestAlert.title || 'নতুন অর্ডার আপডেট';
+                            mEl.textContent = latestAlert.message || '';
+                            bar.classList.remove('hidden');
+                        }
+                    } else if (latestAlert.audience === 'admin') {
+                        const bar = document.getElementById('admin-live-alert-bar');
+                        const tEl = document.getElementById('admin-alert-bar-title');
+                        const mEl = document.getElementById('admin-alert-bar-msg');
+                        if (bar && tEl && mEl) {
+                            tEl.textContent = latestAlert.title || 'নতুন পিক-আপ / স্ট্যাটাস অ্যালার্ট';
+                            mEl.textContent = latestAlert.message || '';
+                            bar.classList.remove('hidden');
+                        }
+                    }
+
+                    const drawer = document.getElementById('notif-alert-drawer');
+                    const liveBanner = document.getElementById('notif-live-banner');
+                    if (drawer && !drawer.classList.contains('hidden') && liveBanner) {
+                        liveBanner.innerHTML = `<strong class="block">${latestAlert.title || 'আপডেট'}</strong><span>${latestAlert.message || ''}</span>`;
+                        liveBanner.classList.remove('hidden');
+                    }
+                }
+
+                const drawer = document.getElementById('notif-alert-drawer');
+                if (drawer && !drawer.classList.contains('hidden')) {
+                    renderNotifDrawerList();
+                }
+            }
+
+            window.__dismissCustomerAlertBar = function () {
+                const bar = document.getElementById('customer-live-alert-bar');
+                if (bar) bar.classList.add('hidden');
+            };
+
+            window.__dismissAdminAlertBar = function () {
+                const bar = document.getElementById('admin-live-alert-bar');
+                if (bar) bar.classList.add('hidden');
+            };
+
+            window.__closeNotifDrawer = function () {
+                const drawer = document.getElementById('notif-alert-drawer');
+                if (drawer) drawer.classList.add('hidden');
+            };
+
+            window.__toggleNotifDrawer = function (audience = 'customer') {
+                const drawer = document.getElementById('notif-alert-drawer');
+                if (!drawer) return;
+                const isHidden = drawer.classList.contains('hidden');
+                if (!isHidden && activeNotifAudience === audience) {
+                    drawer.classList.add('hidden');
+                    return;
+                }
+                activeNotifAudience = audience;
+                document.getElementById('notif-drawer-title').textContent = audience === 'admin'
+                    ? 'অ্যাডমিন নোটিফিকেশন অ্যালার্ট'
+                    : 'কাস্টমার অর্ডার অ্যালার্ট';
+                document.getElementById('notif-drawer-subtitle').textContent = audience === 'admin'
+                    ? 'নতুন পিক-আপ রিকোয়েস্ট ও স্ট্যাটাস পরিবর্তনের লগ'
+                    : 'আপনার অর্ডার, কাটিং/সেলাই ও ডেলিভারির লাইভ আপডেট';
+                updateNotifPrefsUI();
+                renderNotifDrawerList();
+                drawer.classList.remove('hidden');
+            };
+
+            window.__markAllNotificationsRead = async function () {
+                const list = getNotificationsForAudience(activeNotifAudience);
+                const updatesObj = {};
+                list.forEach(item => {
+                    if (!notificationsMap[item.id]) return;
+                    if (activeNotifAudience === 'admin') {
+                        notificationsMap[item.id].readByAdmin = true;
+                        updatesObj[`${item.id}/readByAdmin`] = true;
+                    } else {
+                        notificationsMap[item.id].readByCustomer = true;
+                        updatesObj[`${item.id}/readByCustomer`] = true;
+                    }
+                });
+                writeCache(CACHE.NOTIFICATIONS, notificationsMap);
+                if (firebaseReady && db && Object.keys(updatesObj).length) {
+                    try { await db.ref(`${ROOT_PATH}/notifications`).update(updatesObj); } catch (e) {}
+                }
+                renderNotificationBadgesAndBanners();
+                renderNotifDrawerList();
+                showToast('সব নোটিফিকেশন পঠিত হিসেবে চিহ্নিত হয়েছে');
+            };
+
+            window.__focusNotificationTarget = function (notifId) {
+                const n = notificationsMap[notifId];
+                if (!n) return;
+                if (activeNotifAudience === 'admin') {
+                    n.readByAdmin = true;
+                } else {
+                    n.readByCustomer = true;
+                }
+                writeCache(CACHE.NOTIFICATIONS, notificationsMap);
+                if (firebaseReady && db) {
+                    try {
+                        db.ref(`${ROOT_PATH}/notifications/${notifId}`).update(
+                            activeNotifAudience === 'admin' ? { readByAdmin: true } : { readByCustomer: true }
+                        );
+                    } catch (e) {}
+                }
+                window.__closeNotifDrawer();
+
+                if (activeNotifAudience === 'admin') {
+                    const isAdminVisible = !document.getElementById('admin-view').classList.contains('hidden');
+                    if (isAdminVisible) {
+                        if (n.category === 'REQUEST') switchAdminTab('tab-requests');
+                        else switchAdminTab('tab-vouchers');
+                    }
+                } else {
+                    if (n.refId) {
+                        if (String(n.refId).toUpperCase().startsWith('REQ-')) {
+                            activeHomeTracker = { reqId: n.refId, phone: n.phone || '' };
+                        } else {
+                            activeHomeTracker = { voucherId: n.refId, phone: n.phone || '' };
+                        }
+                        writeCache(CACHE.MY_TRACK, activeHomeTracker);
+                        refreshHomeLiveStatus();
+                    }
+                    switchPublicView('view-track');
+                }
+                renderNotificationBadgesAndBanners();
+            };
+
+            function renderNotifDrawerList() {
+                const listEl = document.getElementById('notif-alert-list');
+                if (!listEl) return;
+                const items = getNotificationsForAudience(activeNotifAudience)
+                    .slice()
+                    .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+
+                if (!items.length) {
+                    listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-5">এখনো কোনো নোটিফিকেশন অ্যালার্ট আসেনি।</p>`;
+                    return;
+                }
+
+                listEl.innerHTML = items.slice(0, 30).map(n => {
+                    const unread = activeNotifAudience === 'admin' ? !n.readByAdmin : !n.readByCustomer;
+                    return `
+                        <button type="button" onclick="window.__focusNotificationTarget('${n.id}')" class="w-full text-left border ${unread ? 'border-amber-600 bg-amber-50/60' : 'border-slate-200 bg-white'} hover:bg-[#f4f7fa] rounded-xl p-2.5 transition cursor-pointer">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    ${unread ? '<span class="w-2 h-2 rounded-full bg-rose-600 shrink-0"></span>' : ''}
+                                    <span class="text-xs font-bold text-[#1e3a5f] truncate">${n.title || 'আপডেট'}</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 shrink-0">${n.timeDisplay || ''}</span>
+                            </div>
+                            <p class="text-xs text-slate-700 mt-1 leading-snug">${n.message || ''}</p>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            async function pushNotificationAlert({ audience = 'customer', category = 'STATUS', refId = '', phone = '', title = '', message = '', silentSound = false }) {
+                const id = 'ALT-' + Date.now() + '-' + Math.floor(100 + Math.random() * 900);
+                const nowISO = new Date().toISOString();
+                const alertObj = {
+                    id,
+                    audience,
+                    category,
+                    refId: refId || '',
+                    phone: phone || '',
+                    title: title || 'নোটিফিকেশন অ্যালার্ট',
+                    message: message || '',
+                    createdAt: nowISO,
+                    timeDisplay: formatBanglaDateTime(nowISO),
+                    readByCustomer: false,
+                    readByAdmin: false
+                };
+
+                notificationsMap[id] = alertObj;
+                writeCache(CACHE.NOTIFICATIONS, notificationsMap);
+
+                if (firebaseReady && db) {
+                    try {
+                        await db.ref(`${ROOT_PATH}/notifications/${id}`).set(alertObj);
+                    } catch (e) {}
+                }
+
+                renderNotificationBadgesAndBanners(alertObj);
+                if (!silentSound) {
+                    playAlertChime();
+                    triggerBrowserAlert(alertObj.title, alertObj.message);
+                }
+                return alertObj;
+            }
+
+            document.addEventListener('click', e => {
+                const drawer = document.getElementById('notif-alert-drawer');
+                if (!drawer || drawer.classList.contains('hidden')) return;
+                const cBell = document.getElementById('btn-header-notif-bell');
+                const aBell = document.getElementById('btn-admin-notif-bell');
+                if (!drawer.contains(e.target) && !(cBell && cBell.contains(e.target)) && !(aBell && aBell.contains(e.target))) {
+                    drawer.classList.add('hidden');
+                }
+            });
 
             function isRecordPaid(record) {
                 if (!record) return false;
@@ -2126,6 +2558,7 @@
                     setDbBadge('লোকাল স্টোরেজ মোড', false);
                     refreshHomeLiveStatus();
                     renderAdminAccounts();
+                    renderNotificationBadgesAndBanners();
                     return;
                 }
 
@@ -2142,13 +2575,43 @@
                 }, () => {});
 
                 db.ref(`${ROOT_PATH}/vouchers`).on('value', snap => {
-                    vouchersMap = snap.val() || {};
+                    const incomingVouchers = snap.val() || {};
+                    const prevVouchers = vouchersMap || {};
+                    vouchersMap = Object.assign({}, prevVouchers, incomingVouchers);
                     writeCache(CACHE.VOUCHERS, vouchersMap);
                     document.getElementById('voucher-count-badge').textContent = Object.keys(vouchersMap).length;
                     const activeAdminTab = document.querySelector('.admin-tab-panel:not(.hidden)');
                     if (activeAdminTab && activeAdminTab.id === 'tab-create' && !builderItems.length && !document.getElementById('vc-name').value.trim()) {
                         generateNextVoucherId();
                     }
+                    if (initialSnapshotLoaded.vouchers) {
+                        Object.values(incomingVouchers).forEach(v => {
+                            if (!v) return;
+                            const oldV = prevVouchers[v.voucherId];
+                            const newStage = normalizeStageKey(v.stage);
+                            const oldStage = oldV ? normalizeStageKey(oldV.stage) : null;
+                            if (!oldV) {
+                                const stInfo = getStageInfo(newStage);
+                                renderNotificationBadgesAndBanners({
+                                    audience: 'customer',
+                                    refId: v.voucherId,
+                                    phone: v.custPhone,
+                                    title: `ভাউচার ${v.voucherId} তৈরি হয়েছে`,
+                                    message: `${stInfo.label} — মোট ৳${Number(v.totalDue || 0).toLocaleString('bn-BD')}`
+                                });
+                            } else if (oldStage && newStage !== oldStage) {
+                                const stInfo = getStageInfo(newStage);
+                                renderNotificationBadgesAndBanners({
+                                    audience: 'customer',
+                                    refId: v.voucherId,
+                                    phone: v.custPhone,
+                                    title: `অর্ডার (${v.voucherId}) আপডেট: ${stInfo.label}`,
+                                    message: v.lastNote || getDefaultStageNote(newStage)
+                                });
+                            }
+                        });
+                    }
+                    initialSnapshotLoaded.vouchers = true;
                     renderAdminRequests();
                     renderAdminVouchers();
                     renderAdminAccounts();
@@ -2156,16 +2619,62 @@
                 }, () => {});
 
                 db.ref(`${ROOT_PATH}/requests`).on('value', snap => {
-                    requestsMap = snap.val() || {};
+                    const incomingRequests = snap.val() || {};
+                    const prevRequests = requestsMap || {};
+                    requestsMap = Object.assign({}, prevRequests, incomingRequests);
                     writeCache(CACHE.REQUESTS, requestsMap);
+                    if (initialSnapshotLoaded.requests) {
+                        Object.values(incomingRequests).forEach(r => {
+                            if (!r || r.ignored) return;
+                            const oldR = prevRequests[r.id];
+                            if (!oldR) {
+                                renderNotificationBadgesAndBanners({
+                                    audience: 'admin',
+                                    category: 'REQUEST',
+                                    refId: r.id,
+                                    phone: r.phone,
+                                    title: `নতুন পিক-আপ রিকোয়েস্ট (${r.id})`,
+                                    message: `${r.name} (${r.phone}) • ${r.area} • ${r.items}`
+                                });
+                            }
+                        });
+                    }
+                    initialSnapshotLoaded.requests = true;
                     renderAdminRequests();
                     refreshHomeLiveStatus();
                 }, () => {});
 
                 db.ref(`${ROOT_PATH}/expenses`).on('value', snap => {
-                    expensesMap = snap.val() || {};
+                    const incomingExpenses = snap.val() || {};
+                    expensesMap = Object.assign({}, expensesMap || {}, incomingExpenses);
                     writeCache(CACHE.EXPENSES, expensesMap);
                     renderAdminAccounts();
+                }, () => {});
+
+                db.ref(`${ROOT_PATH}/notifications`).on('value', snap => {
+                    const incomingNotifs = snap.val() || {};
+                    const prevNotifs = notificationsMap || {};
+                    notificationsMap = Object.assign({}, prevNotifs, incomingNotifs);
+                    writeCache(CACHE.NOTIFICATIONS, notificationsMap);
+
+                    let newestAlert = null;
+                    if (initialSnapshotLoaded.notifications) {
+                        const added = Object.values(incomingNotifs)
+                            .filter(n => n && !prevNotifs[n.id])
+                            .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                        if (added.length) {
+                            newestAlert = added[0];
+                            if (newestAlert.audience === 'customer' && isAlertRelevantToCurrentCustomer(newestAlert)) {
+                                playAlertChime();
+                                triggerBrowserAlert(newestAlert.title, newestAlert.message);
+                            } else if (newestAlert.audience === 'admin') {
+                                playAlertChime();
+                                triggerBrowserAlert(newestAlert.title, newestAlert.message);
+                            }
+                        }
+                    }
+                    initialSnapshotLoaded.notifications = true;
+                    renderNotificationBadgesAndBanners(newestAlert);
                 }, () => {});
 
                 db.ref(`${ROOT_PATH}/requests`).on('child_removed', snap => {
@@ -2357,6 +2866,25 @@
                     }
                 }
 
+                await pushNotificationAlert({
+                    audience: 'customer',
+                    category: 'REQUEST',
+                    refId: reqId,
+                    phone: payload.phone,
+                    title: `পিক-আপ রিকোয়েস্ট (${reqId}) গৃহীত হয়েছে`,
+                    message: `${payload.pickupDate} (${payload.pickupTime}) — ${payload.items}`,
+                    silentSound: true
+                });
+
+                await pushNotificationAlert({
+                    audience: 'admin',
+                    category: 'REQUEST',
+                    refId: reqId,
+                    phone: payload.phone,
+                    title: `নতুন পিক-আপ রিকোয়েস্ট (${reqId})`,
+                    message: `${payload.name} (${payload.phone}) • ${payload.area} • ${payload.pickupDate} (${payload.pickupTime})`
+                });
+
                 sendTelegramOrderAlert(payload).catch(() => {});
 
                 e.target.reset();
@@ -2452,8 +2980,8 @@
                             db.ref(`${ROOT_PATH}/vouchers`).once('value'),
                             db.ref(`${ROOT_PATH}/requests`).once('value')
                         ]);
-                        if (vSnap.val()) vouchersMap = vSnap.val();
-                        if (rSnap.val()) requestsMap = rSnap.val();
+                        if (vSnap.val()) vouchersMap = Object.assign({}, vouchersMap || {}, vSnap.val());
+                        if (rSnap.val()) requestsMap = Object.assign({}, requestsMap || {}, rSnap.val());
                     } catch (err) {}
                 }
 
@@ -2479,6 +3007,7 @@
                     activeHomeTracker = { voucherId: vMatches[0].voucherId, phone: vMatches[0].custPhone };
                     writeCache(CACHE.MY_TRACK, activeHomeTracker);
                     refreshHomeLiveStatus();
+                    renderNotificationBadgesAndBanners();
                     container.innerHTML = vMatches.map(v => buildTrackVoucherCardHTML(v)).join('');
                     return;
                 }
@@ -2489,6 +3018,7 @@
                     activeHomeTracker = { reqId: r.id, phone: r.phone };
                     writeCache(CACHE.MY_TRACK, activeHomeTracker);
                     refreshHomeLiveStatus();
+                    renderNotificationBadgesAndBanners();
                     const reqStage = r.stage || (r.status === 'ACCEPTED' ? 'ACCEPT' : 'REQUEST');
                     container.innerHTML = `
                         <div class="border-2 border-[#1e3a5f] bg-[#f4f7fa] rounded-2xl p-4 space-y-3">
@@ -2554,6 +3084,7 @@
                 renderAdminRequests();
                 renderAdminVouchers();
                 renderAdminAccounts();
+                renderNotificationBadgesAndBanners();
             }
 
             if (window.location.search.includes('admin') || window.location.hash.includes('admin')) {
@@ -2588,10 +3119,12 @@
             });
 
             function exitAdminMode() {
+                window.__closeNotifDrawer();
                 document.getElementById('admin-view').classList.add('hidden');
                 document.getElementById('customer-view').classList.remove('hidden');
                 document.getElementById('public-bottom-nav').classList.remove('hidden');
                 refreshHomeLiveStatus();
+                renderNotificationBadgesAndBanners();
             }
 
             document.getElementById('btn-view-customer').addEventListener('click', exitAdminMode);
@@ -2705,107 +3238,173 @@
                             <div class="flex flex-wrap items-center gap-2 pt-1">
                                 ${smartStepControl}
                                 <button type="button" onclick="window.__acceptAndFillVoucher('${req.id}')" class="${voucherBtnClass}">ভাউচার তৈরি করুন</button>
-                                ${req.gpsUrl ? `<a href="${req.gpsUrl}" target="_blank" rel="noopener" class="border border-rose-600 bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold text-xs px-3 py-2 rounded-lg">Google Maps-এ দেখুন</a><button type="button" onclick="window.__copyMapLink('${req.gpsUrl}')" class="border border-sky-700 bg-sky-50 text-sky-800 hover:bg-sky-100 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">ম্যাপ লিংক কপি</button>` : ''}
-                                <button type="button" onclick="window.__ignorePickupRequest('${req.id}')" class="border border-amber-700 bg-amber-50 text-amber-800 hover:bg-amber-100 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">Ignore করুন</button>
-                                <button type="button" onclick="window.__deletePickupRequest('${req.id}')" class="border border-rose-700 bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">ডিলিট করুন</button>
+                                ${req.gpsUrl ? `<a href="${req.gpsUrl}" target="_blank" rel="noopener" class="border border-sky-700 bg-sky-50 text-sky-800 hover:bg-sky-100 font-bold text-xs px-3 py-2 rounded-lg">🗺️ ম্যাপ</a>` : ''}
+                                ${req.gpsUrl ? `<button type="button" onclick="window.__copyMapLink('${req.gpsUrl}')" class="border border-indigo-700 text-indigo-800 hover:bg-indigo-50 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">লিংক কপি</button>` : ''}
+                                <button type="button" onclick="window.__ignoreRequest('${req.id}')" class="border border-rose-600 text-rose-700 hover:bg-rose-50 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">বাতিল/মুছুন</button>
                             </div>
                         </div>
                     `;
                 }).join('');
             }
 
-            window.__updateRequestSchedule = async function (reqId) {
-                const req = requestsMap[reqId];
-                if (!req) return;
-                const newDate = document.getElementById(`req-date-${reqId}`)?.value || req.pickupDate;
-                const newTime = document.getElementById(`req-time-${reqId}`)?.value || req.pickupTime;
-                const updates = { pickupDate: newDate, pickupTime: newTime };
-                Object.assign(req, updates);
-                writeCache(CACHE.REQUESTS, requestsMap);
-                if (firebaseReady && db) {
-                    try { await db.ref(`${ROOT_PATH}/requests/${reqId}`).update(updates); } catch (err) {}
-                }
-                renderAdminRequests();
-                refreshHomeLiveStatus();
-                showToast(`পিক-আপ সময় আপডেট হয়েছে: ${newDate} (${newTime})`);
-            };
-
             window.__setRequestStage = async function (reqId, stageKey) {
                 const req = requestsMap[reqId];
                 if (!req) return;
-                const stInfo = getStageInfo(stageKey);
+                const stObj = getStageInfo(stageKey);
                 const nowISO = new Date().toISOString();
-                const noteInput = document.getElementById(`req-note-${reqId}`);
-                const customNote = noteInput && noteInput.value.trim() ? noteInput.value.trim() : getDefaultStageNote(stageKey);
-                const prevLogs = Array.isArray(req.timelineLogs) ? req.timelineLogs.slice() : [];
-                prevLogs.push({
-                    stageKey: stInfo.key,
-                    step: stInfo.step,
-                    label: stInfo.label,
-                    note: customNote,
+                const customNote = (document.getElementById(`req-note-${reqId}`)?.value || '').trim();
+                const existingLogs = Array.isArray(req.timelineLogs) ? req.timelineLogs.slice() : [];
+                existingLogs.push({
+                    stageKey: stObj.key,
+                    step: stObj.step,
+                    label: stObj.label,
+                    note: customNote || getDefaultStageNote(stObj.key),
                     at: formatBanglaDateTime(nowISO)
                 });
                 const updates = {
-                    stage: stageKey,
-                    status: stageKey === 'REQUEST' ? 'PENDING' : 'ACCEPTED',
+                    stage: stObj.key,
+                    status: stObj.key === 'REQUEST' ? 'PENDING' : 'ACCEPTED',
+                    lastNote: customNote || getDefaultStageNote(stObj.key),
                     updatedAt: nowISO,
-                    lastNote: customNote,
-                    timelineLogs: prevLogs
+                    timelineLogs: existingLogs
                 };
-                Object.assign(req, updates);
-                if (noteInput) noteInput.value = '';
+                requestsMap[reqId] = Object.assign({}, req, updates);
                 writeCache(CACHE.REQUESTS, requestsMap);
                 if (firebaseReady && db) {
                     try { await db.ref(`${ROOT_PATH}/requests/${reqId}`).update(updates); } catch (err) {}
                 }
+                await pushNotificationAlert({
+                    audience: 'customer',
+                    category: 'STATUS',
+                    refId: reqId,
+                    phone: req.phone,
+                    title: `পিক-আপ (${reqId}) আপডেট: ${stObj.label}`,
+                    message: customNote || getDefaultStageNote(stObj.key)
+                });
+                await pushNotificationAlert({
+                    audience: 'admin',
+                    category: 'STATUS',
+                    refId: reqId,
+                    phone: req.phone,
+                    title: `রিকোয়েস্ট (${reqId}) ধাপ: ${stObj.label}`,
+                    message: `${req.name} — ${customNote || getDefaultStageNote(stObj.key)}`,
+                    silentSound: true
+                });
                 renderAdminRequests();
                 refreshHomeLiveStatus();
-                showToast(`স্ট্যাটাস আপডেট: ${stInfo.label}`);
+                showToast(`স্ট্যাটাস আপডেট: ${stObj.label}`);
             };
 
-            window.__acceptAndFillVoucher = function (reqId) {
+            window.__updateRequestSchedule = async function (reqId) {
+                const req = requestsMap[reqId];
+                if (!req) return;
+                const dateVal = document.getElementById(`req-date-${reqId}`)?.value || req.pickupDate;
+                const timeVal = document.getElementById(`req-time-${reqId}`)?.value || req.pickupTime;
+                const customNote = (document.getElementById(`req-note-${reqId}`)?.value || '').trim();
+                const nowISO = new Date().toISOString();
+                const currentSt = getStageInfo(req.stage || (req.status === 'ACCEPTED' ? 'ACCEPT' : 'REQUEST'));
+                const existingLogs = Array.isArray(req.timelineLogs) ? req.timelineLogs.slice() : [];
+                const scheduleText = `পিক-আপ সময় নির্ধারিত: ${dateVal} (${timeVal})`;
+                existingLogs.push({
+                    stageKey: currentSt.key,
+                    step: currentSt.step,
+                    label: currentSt.label,
+                    note: customNote ? `${scheduleText} — ${customNote}` : scheduleText,
+                    at: formatBanglaDateTime(nowISO)
+                });
+                const updates = {
+                    pickupDate: dateVal,
+                    pickupTime: timeVal,
+                    lastNote: customNote ? `${scheduleText} — ${customNote}` : scheduleText,
+                    updatedAt: nowISO,
+                    timelineLogs: existingLogs
+                };
+                requestsMap[reqId] = Object.assign({}, req, updates);
+                writeCache(CACHE.REQUESTS, requestsMap);
+                if (firebaseReady && db) {
+                    try { await db.ref(`${ROOT_PATH}/requests/${reqId}`).update(updates); } catch (err) {}
+                }
+                await pushNotificationAlert({
+                    audience: 'customer',
+                    category: 'STATUS',
+                    refId: reqId,
+                    phone: req.phone,
+                    title: `পিক-আপ সময় আপডেট (${reqId})`,
+                    message: `${dateVal} (${timeVal})${customNote ? ' — ' + customNote : ''}`
+                });
+                renderAdminRequests();
+                refreshHomeLiveStatus();
+                showToast(`পিক-আপ সময় সেভ হয়েছে: ${dateVal} (${timeVal})`);
+            };
+
+            window.__acceptAndFillVoucher = async function (reqId) {
                 const req = requestsMap[reqId];
                 if (!req) return;
                 activeRequestIdForVoucher = reqId;
-                activeVoucherGps = req.gpsUrl
-                    ? { gpsLat: req.gpsLat ?? null, gpsLng: req.gpsLng ?? null, gpsUrl: req.gpsUrl }
+                activeVoucherGps = (req.gpsLat != null && req.gpsLng != null)
+                    ? { gpsLat: req.gpsLat, gpsLng: req.gpsLng, gpsUrl: req.gpsUrl || buildGoogleMapsUrl(req.gpsLat, req.gpsLng) }
                     : null;
-                generateNextVoucherId();
-                document.getElementById('vc-name').value = req.name;
-                document.getElementById('vc-phone').value = req.phone;
-                document.getElementById('vc-address').value = `${req.address}, ${req.area}`;
-                document.getElementById('vc-notes').value = req.notes || '';
-                builderItems = [];
-                GARMENT_PRESETS.forEach(p => { if ((req.items || '').includes(p.name)) builderItems.push({ name: p.name, qty: 1, price: p.price }); });
-                renderBuilderItems();
-                switchAdminTab('tab-create');
-                showToast('কাস্টমারের তথ্য ও Required Notes ভাউচার ফরমে বসানো হয়েছে!');
-            };
 
-            window.__ignorePickupRequest = async function (reqId) {
-                const req = requestsMap[reqId];
-                if (!req) return;
-                const updates = { ignored: true, stage: 'IGNORED', status: 'IGNORED' };
-                Object.assign(req, updates);
+                const nowISO = new Date().toISOString();
+                const existingLogs = Array.isArray(req.timelineLogs) ? req.timelineLogs.slice() : [];
+                if (normalizeStageKey(req.stage) !== 'PICKUP') {
+                    existingLogs.push({
+                        stageKey: 'PICKUP',
+                        step: 3,
+                        label: getStageInfo('PICKUP').label,
+                        note: 'কাপড় সংগ্রহ করা হয়েছে এবং ভাউচার তৈরি হচ্ছে।',
+                        at: formatBanglaDateTime(nowISO)
+                    });
+                }
+                const updates = { stage: 'PICKUP', status: 'ACCEPTED', updatedAt: nowISO, timelineLogs: existingLogs };
+                requestsMap[reqId] = Object.assign({}, req, updates);
                 writeCache(CACHE.REQUESTS, requestsMap);
                 if (firebaseReady && db) {
                     try { await db.ref(`${ROOT_PATH}/requests/${reqId}`).update(updates); } catch (err) {}
                 }
-                renderAdminRequests();
-                refreshHomeLiveStatus();
-                showToast(`রিকোয়েস্ট (${reqId}) Ignore করে পিক-আপ তালিকা থেকে বাদ দেওয়া হয়েছে`);
+
+                generateNextVoucherId();
+                document.getElementById('vc-name').value = req.name || '';
+                document.getElementById('vc-phone').value = req.phone || '';
+                document.getElementById('vc-address').value = `${req.address || ''}${req.area ? ', ' + req.area : ''}`;
+                document.getElementById('vc-notes').value = req.notes || '';
+                builderItems = [];
+                (req.items || '').split(',').map(s => s.trim()).filter(Boolean).forEach(part => {
+                    const cleanPart = part.replace(/^থ্রি-পিস$/, 'থ্রি-পিস সেট');
+                    const found = GARMENT_PRESETS.find(p => cleanPart.includes(p.name) || p.name.includes(cleanPart));
+                    if (found) addItemToBuilder(found.name, found.price);
+                    else addItemToBuilder(cleanPart, 150);
+                });
+                renderBuilderItems();
+                switchAdminTab('tab-create');
+                showToast(`${req.name}-এর কাপড় সংগ্রহ (Pickup) মার্ক ও তথ্য ফরমে বসানো হয়েছে`);
             };
 
-            window.__deletePickupRequest = function (reqId) {
+            window.__ignoreRequest = function (reqId) {
+                const req = requestsMap[reqId];
                 openPinModal({
-                    title: 'রিকোয়েস্ট মুছে ফেলার PIN দিন',
-                    desc: `রিকোয়েস্ট (${reqId}) স্থায়ীভাবে ডিলিট করতে অ্যাডমিন PIN দিন:`,
+                    title: 'রিকোয়েস্ট বাতিল ও মুছে ফেলার PIN দিন',
+                    desc: 'এই পিক-আপ রিকোয়েস্টটি স্থায়ীভাবে বাতিল/মুছে ফেলতে অ্যাডমিন PIN দিন:',
                     btnText: 'PIN যাচাই করে মুছুন',
                     onVerified: async () => {
                         delete requestsMap[reqId];
                         writeCache(CACHE.REQUESTS, requestsMap);
+                        if (activeHomeTracker && activeHomeTracker.reqId === reqId) {
+                            activeHomeTracker = null;
+                            writeCache(CACHE.MY_TRACK, null);
+                        }
                         if (firebaseReady && db) {
                             try { await db.ref(`${ROOT_PATH}/requests/${reqId}`).remove(); } catch (err) {}
+                        }
+                        if (req) {
+                            await pushNotificationAlert({
+                                audience: 'customer',
+                                category: 'STATUS',
+                                refId: reqId,
+                                phone: req.phone,
+                                title: `পিক-আপ রিকোয়েস্ট (${reqId}) বাতিল হয়েছে`,
+                                message: 'বিস্তারিত জানতে আমাদের সাথে যোগাযোগ করুন।'
+                            });
                         }
                         renderAdminRequests();
                         refreshHomeLiveStatus();
@@ -2815,456 +3414,543 @@
             };
 
             function generateNextVoucherId() {
-                const year = new Date().getFullYear();
-                let maxSerial = 1000;
-                Object.keys(vouchersMap || {}).forEach(key => {
-                    const vObj = vouchersMap[key];
-                    const idStr = String((vObj && vObj.voucherId) || key || '');
-                    const numMatches = idStr.match(/(\d+)(?!.*\d)/);
-                    if (numMatches) {
-                        const parsed = parseInt(numMatches[1], 10);
-                        if (!isNaN(parsed) && parsed > maxSerial) {
-                            maxSerial = parsed;
-                        }
+                const yr = new Date().getFullYear();
+                let maxNum = 1000;
+                Object.keys(vouchersMap).forEach(id => {
+                    const m = id.match(/(\d+)$/);
+                    if (m) {
+                        const n = parseInt(m[1], 10);
+                        if (n > maxNum) maxNum = n;
                     }
                 });
-                const byCount = 1000 + Object.keys(vouchersMap || {}).length;
-                const nextSerial = Math.max(maxSerial, byCount) + 1;
-                const vcInput = document.getElementById('vc-id');
-                if (vcInput) {
-                    vcInput.value = `DV-${year}-${nextSerial}`;
-                }
+                document.getElementById('vc-id').value = `DV-${yr}-${maxNum + 1}`;
+                document.getElementById('vc-delivery-date').value = getISODateOffset(3);
             }
 
-            function initVoucherBuilderControls() {
-                document.getElementById('vc-delivery-date').value = getISODateOffset(3);
+            function initVoucherBuilder() {
                 const presetWrap = document.getElementById('vc-preset-buttons');
-                presetWrap.innerHTML = GARMENT_PRESETS.map((item, idx) => `
-                    <button type="button" data-pidx="${idx}" class="vc-preset-btn border border-indigo-700 bg-white text-indigo-800 px-2.5 py-1.5 rounded-lg text-xs font-bold hover:bg-indigo-700 hover:text-white cursor-pointer">+ ${item.name} (${item.price}৳)</button>
+                presetWrap.innerHTML = GARMENT_PRESETS.map(p => `
+                    <button type="button" data-name="${p.name}" data-price="${p.price}" class="preset-btn border border-indigo-700 bg-white hover:bg-indigo-50 text-indigo-900 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer">+ ${p.name} (৳${p.price})</button>
                 `).join('');
-
                 presetWrap.addEventListener('click', e => {
-                    const btn = e.target.closest('.vc-preset-btn');
+                    const btn = e.target.closest('.preset-btn');
                     if (!btn) return;
-                    const preset = GARMENT_PRESETS[Number(btn.getAttribute('data-pidx'))];
-                    if (!preset) return;
-                    const existing = builderItems.find(x => x.name === preset.name && x.price === preset.price);
-                    if (existing) existing.qty += 1;
-                    else builderItems.push({ name: preset.name, qty: 1, price: preset.price });
-                    renderBuilderItems();
+                    addItemToBuilder(btn.getAttribute('data-name'), Number(btn.getAttribute('data-price')));
                 });
 
                 document.getElementById('btn-add-custom-item').addEventListener('click', () => {
-                    builderItems.push({ name: 'কাস্টম পোশাক', qty: 1, price: 150 });
-                    renderBuilderItems();
+                    addItemToBuilder('বিশেষ পোশাক', 200);
                 });
 
-                function wireTapChips(containerId, inputId) {
-                    document.getElementById(containerId).addEventListener('click', e => {
-                        const btn = e.target.closest('.tap-chip');
-                        if (btn) document.getElementById(inputId).value = btn.getAttribute('data-val');
+                document.querySelectorAll('#chips-fabric-desc .tap-chip').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.getElementById('vc-fabric-desc').value = btn.getAttribute('data-val');
                     });
-                }
-                wireTapChips('chips-fabric-desc', 'vc-fabric-desc');
-                wireTapChips('chips-sample-dress', 'vc-sample-dress');
-                document.getElementById('chips-delivery-days').addEventListener('click', e => {
-                    const btn = e.target.closest('.deliv-chip');
-                    if (btn) document.getElementById('vc-delivery-date').value = getISODateOffset(Number(btn.getAttribute('data-days')) || 3);
                 });
+                document.querySelectorAll('#chips-sample-dress .tap-chip').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.getElementById('vc-sample-dress').value = btn.getAttribute('data-val');
+                    });
+                });
+                document.querySelectorAll('#chips-delivery-days .deliv-chip').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.getElementById('vc-delivery-date').value = getISODateOffset(Number(btn.getAttribute('data-days')));
+                    });
+                });
+            }
+
+            function addItemToBuilder(name, price) {
+                const existing = builderItems.find(i => i.name === name);
+                if (existing) existing.qty += 1;
+                else builderItems.push({ name, qty: 1, price: Number(price) || 0 });
+                renderBuilderItems();
             }
 
             function renderBuilderItems() {
-                const container = document.getElementById('vc-selected-items');
+                const wrap = document.getElementById('vc-selected-items');
                 if (!builderItems.length) {
-                    container.innerHTML = `<p class="text-xs text-slate-600 text-center py-2">উপরের যেকোনো পোশাকে ট্যাপ করলে এখানে যোগ হবে</p>`;
+                    wrap.innerHTML = `<p class="text-xs text-slate-600 text-center py-2">উপরের যেকোনো পোশাকে ট্যাপ করলে এখানে যোগ হবে</p>`;
                     document.getElementById('vc-total-due').textContent = '0';
                     return;
                 }
-                container.innerHTML = builderItems.map((it, idx) => `
-                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-white border border-[#1e3a5f]/40 rounded-lg p-2">
-                        <input type="text" value="${it.name}" oninput="window.__editBuilderItem(${idx}, 'name', this.value)" class="flex-1 min-w-[110px] border rounded px-2 py-1 text-xs sm:text-sm font-bold">
-                        <div class="flex items-center border border-[#1e3a5f] rounded overflow-hidden">
-                            <button type="button" onclick="window.__stepBuilderQty(${idx}, -1)" class="px-2.5 py-1 bg-[#f4f7fa] text-[#1e3a5f] font-bold text-xs cursor-pointer">-</button>
-                            <span class="px-2.5 py-1 text-xs font-bold">${it.qty}</span>
-                            <button type="button" onclick="window.__stepBuilderQty(${idx}, 1)" class="px-2.5 py-1 bg-[#f4f7fa] text-[#1e3a5f] font-bold text-xs cursor-pointer">+</button>
+                let total = 0;
+                wrap.innerHTML = builderItems.map((item, idx) => {
+                    const sub = item.qty * item.price;
+                    total += sub;
+                    return `
+                        <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 bg-white border border-[#1e3a5f]/35 rounded-lg p-2">
+                            <input type="text" value="${item.name}" onchange="window.__updateItemName(${idx}, this.value)" class="border rounded px-2 py-1 text-xs sm:text-sm font-bold flex-1 min-w-[110px]">
+                            <div class="flex items-center gap-1">
+                                <button type="button" onclick="window.__changeItemQty(${idx}, -1)" class="border border-[#1e3a5f] w-7 h-7 rounded font-bold text-sm cursor-pointer">−</button>
+                                <span class="w-7 text-center font-bold text-sm">${item.qty}</span>
+                                <button type="button" onclick="window.__changeItemQty(${idx}, 1)" class="border border-[#1e3a5f] w-7 h-7 rounded font-bold text-sm cursor-pointer">+</button>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="text-xs font-bold">৳</span>
+                                <input type="number" min="0" value="${item.price}" onchange="window.__changeItemPrice(${idx}, this.value)" class="border rounded px-2 py-1 text-xs sm:text-sm font-bold w-20 text-right">
+                            </div>
+                            <span class="font-bold text-xs sm:text-sm w-16 text-right text-rose-700">৳${sub}</span>
+                            <button type="button" onclick="window.__removeItem(${idx})" class="border border-rose-600 text-rose-700 px-2 py-1 rounded text-xs font-bold cursor-pointer">✕</button>
                         </div>
-                        <div class="flex items-center gap-1">
-                            <span class="text-xs font-bold">৳</span>
-                            <input type="number" min="0" value="${it.price}" oninput="window.__editBuilderItem(${idx}, 'price', this.value)" class="w-20 border rounded px-2 py-1 text-xs sm:text-sm font-bold text-right">
-                        </div>
-                        <span class="text-xs font-bold text-rose-700 w-14 text-right">৳${it.qty * it.price}</span>
-                        <button type="button" onclick="window.__removeBuilderItem(${idx})" class="border border-rose-600 text-rose-700 px-2 py-1 rounded text-xs font-bold cursor-pointer">✕</button>
-                    </div>
-                `).join('');
-                document.getElementById('vc-total-due').textContent = builderItems.reduce((sum, it) => sum + (it.qty * it.price), 0);
+                    `;
+                }).join('');
+                document.getElementById('vc-total-due').textContent = total.toLocaleString('bn-BD');
             }
 
-            window.__editBuilderItem = function (idx, field, val) {
-                if (!builderItems[idx]) return;
-                if (field === 'price') builderItems[idx].price = Math.max(0, Number(val) || 0);
-                else builderItems[idx].name = val;
-                document.getElementById('vc-total-due').textContent = builderItems.reduce((sum, it) => sum + (it.qty * it.price), 0);
-                const rows = document.getElementById('vc-selected-items').children;
-                if (rows[idx]) {
-                    const subSpan = rows[idx].querySelector('span.w-14');
-                    if (subSpan) subSpan.textContent = `৳${builderItems[idx].qty * builderItems[idx].price}`;
-                }
-            };
-
-            window.__stepBuilderQty = function (idx, delta) {
-                if (!builderItems[idx]) return;
-                builderItems[idx].qty = Math.max(1, builderItems[idx].qty + delta);
-                renderBuilderItems();
-            };
-
-            window.__removeBuilderItem = function (idx) {
-                builderItems.splice(idx, 1);
-                renderBuilderItems();
-            };
+            window.__updateItemName = (i, val) => { if (builderItems[i]) { builderItems[i].name = val; renderBuilderItems(); } };
+            window.__changeItemQty = (i, d) => { if (!builderItems[i]) return; builderItems[i].qty += d; if (builderItems[i].qty <= 0) builderItems.splice(i, 1); renderBuilderItems(); };
+            window.__changeItemPrice = (i, val) => { if (builderItems[i]) { builderItems[i].price = Math.max(0, Number(val) || 0); renderBuilderItems(); } };
+            window.__removeItem = i => { builderItems.splice(i, 1); renderBuilderItems(); };
 
             document.getElementById('voucher-creator-form').addEventListener('submit', async e => {
                 e.preventDefault();
-                if (!builderItems.length) { showToast('কমপক্ষে ১টি পোশাক যোগ করুন!'); return; }
-
-                const rawVoucherId = document.getElementById('vc-id').value.trim();
-                const voucherId = rawVoucherId.replace(/[.#$\[\]\/]/g, '-').toUpperCase();
-                if (!voucherId) { showToast('সঠিক ভাউচার নং দিন!'); return; }
-                if (vouchersMap[voucherId]) {
-                    showToast(`ভাউচার নং (${voucherId}) ইতিমধ্যে আছে! অন্য নাম বা সিরিয়াল দিন।`);
-                    document.getElementById('vc-id').focus();
-                    return;
-                }
-
+                if (!builderItems.length) { showToast('অন্তত ১টি পোশাকের আইটেম যোগ করুন'); return; }
                 const btn = document.getElementById('btn-save-voucher');
                 btn.disabled = true;
                 btn.textContent = 'সেভ হচ্ছে...';
 
-                const totalDue = builderItems.reduce((sum, it) => sum + (it.qty * it.price), 0);
+                const voucherId = document.getElementById('vc-id').value.trim().toUpperCase();
+                const totalDue = builderItems.reduce((s, it) => s + (it.qty * it.price), 0);
                 const nowISO = new Date().toISOString();
-                const sourceReqId = activeRequestIdForVoucher;
-                const sourceReqObj = sourceReqId ? requestsMap[sourceReqId] : null;
-                const prevReqLogs = sourceReqObj && Array.isArray(sourceReqObj.timelineLogs) ? sourceReqObj.timelineLogs.slice() : [];
-                const mergedLogs = prevReqLogs.length
-                    ? prevReqLogs.concat([{
+                const timeNowFormatted = formatBanglaDateTime(nowISO);
+                const linkedReq = activeRequestIdForVoucher ? requestsMap[activeRequestIdForVoucher] : null;
+                const initialLogs = [];
+                if (linkedReq && Array.isArray(linkedReq.timelineLogs) && linkedReq.timelineLogs.length) {
+                    linkedReq.timelineLogs.forEach(l => initialLogs.push(l));
+                } else {
+                    initialLogs.push({
                         stageKey: 'PICKUP',
                         step: 3,
                         label: getStageInfo('PICKUP').label,
-                        note: 'কাপড় সংগ্রহ ও ডিজিটাল ভাউচার তৈরি সম্পন্ন হয়েছে।',
-                        at: formatBanglaDateTime(nowISO)
-                    }])
-                    : [
-                        {
-                            stageKey: 'REQUEST',
-                            step: 1,
-                            label: getStageInfo('REQUEST').label,
-                            note: 'অর্ডার/রিকোয়েস্ট গ্রহণ করা হয়েছে।',
-                            at: formatBanglaDateTime(nowISO)
-                        },
-                        {
-                            stageKey: 'PICKUP',
-                            step: 3,
-                            label: getStageInfo('PICKUP').label,
-                            note: 'কাপড় সংগ্রহ ও ডিজিটাল ভাউচার তৈরি সম্পন্ন হয়েছে।',
-                            at: formatBanglaDateTime(nowISO)
-                        }
-                    ];
+                        note: 'কাপড় সংগ্রহ করা হয়েছে।',
+                        at: timeNowFormatted
+                    });
+                }
+                initialLogs.push({
+                    stageKey: 'CUTTING',
+                    step: 4,
+                    label: getStageInfo('CUTTING').label,
+                    note: 'ভাউচার তৈরি হয়েছে এবং কাটিং সিরিয়ালে/প্রক্রিয়ায় রয়েছে।',
+                    at: timeNowFormatted
+                });
 
-                const voucherObj = {
+                const voucherData = {
                     voucherId,
-                    sourceReqId: sourceReqId || null,
                     custName: document.getElementById('vc-name').value.trim(),
                     custPhone: document.getElementById('vc-phone').value.trim(),
                     custAddress: document.getElementById('vc-address').value.trim(),
-                    items: JSON.parse(JSON.stringify(builderItems)),
+                    items: builderItems.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
                     totalDue,
+                    paymentStatus: 'DUE',
                     fabricDesc: document.getElementById('vc-fabric-desc').value.trim(),
                     sampleDress: document.getElementById('vc-sample-dress').value.trim(),
-                    deliveryDate: document.getElementById('vc-delivery-date').value,
                     notes: document.getElementById('vc-notes').value.trim(),
+                    deliveryDate: document.getElementById('vc-delivery-date').value,
                     gpsLat: activeVoucherGps ? activeVoucherGps.gpsLat : null,
                     gpsLng: activeVoucherGps ? activeVoucherGps.gpsLng : null,
                     gpsUrl: activeVoucherGps ? activeVoucherGps.gpsUrl : '',
-                    stage: 'PICKUP',
-                    paymentStatus: 'DUE',
+                    stage: 'CUTTING',
+                    lastNote: 'ভাউচার তৈরি হয়েছে এবং কাটিং সিরিয়ালে/প্রক্রিয়ায় রয়েছে।',
                     createdAt: nowISO,
-                    createdDisplay: formatBanglaDateTime(nowISO),
-                    lastNote: 'কাপড় সংগ্রহ ও ডিজিটাল ভাউচার তৈরি সম্পন্ন হয়েছে।',
-                    timelineLogs: mergedLogs
+                    createdDisplay: timeNowFormatted,
+                    updatedAt: nowISO,
+                    sourceReqId: activeRequestIdForVoucher || null,
+                    timelineLogs: initialLogs
                 };
+
+                vouchersMap[voucherId] = voucherData;
+                writeCache(CACHE.VOUCHERS, vouchersMap);
+                activeHomeTracker = { voucherId: voucherId, phone: voucherData.custPhone };
+                writeCache(CACHE.MY_TRACK, activeHomeTracker);
                 activeVoucherGps = null;
 
-                vouchersMap[voucherId] = voucherObj;
-                writeCache(CACHE.VOUCHERS, vouchersMap);
-                if (sourceReqId && requestsMap[sourceReqId]) {
-                    delete requestsMap[sourceReqId];
-                    writeCache(CACHE.REQUESTS, requestsMap);
-                }
-
                 if (firebaseReady && db) {
-                    try {
-                        await db.ref(`${ROOT_PATH}/vouchers/${voucherId}`).set(voucherObj);
-                        if (sourceReqId) {
-                            await db.ref(`${ROOT_PATH}/requests/${sourceReqId}`).remove();
-                        }
-                    } catch (err) {}
+                    try { await db.ref(`${ROOT_PATH}/vouchers/${voucherId}`).set(voucherData); } catch (err) {}
                 }
 
-                activeRequestIdForVoucher = null;
-                document.getElementById('voucher-count-badge').textContent = Object.keys(vouchersMap).length;
-                renderAdminRequests();
-                renderAdminVouchers();
-                refreshHomeLiveStatus();
-                switchAdminTab('tab-vouchers');
-                showToast(`Due Voucher (${voucherId}) তৈরি হয়েছে এবং সকল ভাউচার ও স্ট্যাটাসে স্থানান্তরিত হয়েছে!`);
-                openVoucherModal(voucherObj);
+                if (activeRequestIdForVoucher) {
+                    const reqIdToClear = activeRequestIdForVoucher;
+                    delete requestsMap[reqIdToClear];
+                    writeCache(CACHE.REQUESTS, requestsMap);
+                    if (firebaseReady && db) {
+                        try { await db.ref(`${ROOT_PATH}/requests/${reqIdToClear}`).remove(); } catch (err) {}
+                    }
+                    activeRequestIdForVoucher = null;
+                }
 
-                e.target.reset();
+                await pushNotificationAlert({
+                    audience: 'customer',
+                    category: 'VOUCHER',
+                    refId: voucherId,
+                    phone: voucherData.custPhone,
+                    title: `ভাউচার ${voucherId} জেনারেট হয়েছে`,
+                    message: `বকেয়া: ৳${totalDue.toLocaleString('bn-BD')} • সম্ভাব্য ডেলিভারি: ${voucherData.deliveryDate}`
+                });
+
+                await pushNotificationAlert({
+                    audience: 'admin',
+                    category: 'VOUCHER',
+                    refId: voucherId,
+                    phone: voucherData.custPhone,
+                    title: `নতুন ভাউচার (${voucherId}) সেভ হয়েছে`,
+                    message: `${voucherData.custName} — মোট মজুরি ৳${totalDue.toLocaleString('bn-BD')}`,
+                    silentSound: true
+                });
+
                 builderItems = [];
                 renderBuilderItems();
+                e.target.reset();
+                document.getElementById('vc-notes').value = '';
                 document.getElementById('vc-fabric-desc').value = 'নতুন সুতি কাপড় (থ্রি-পিস)';
                 document.getElementById('vc-sample-dress').value = 'মাপের পুরনো জামা নেওয়া হয়েছে';
-                document.getElementById('vc-delivery-date').value = getISODateOffset(3);
                 generateNextVoucherId();
-
+                renderAdminRequests();
+                renderAdminVouchers();
+                renderAdminAccounts();
+                refreshHomeLiveStatus();
+                switchAdminTab('tab-vouchers');
+                openVoucherModal(voucherData);
+                showToast(`ভাউচার ${voucherId} সেভ হয়েছে!`);
                 btn.disabled = false;
                 btn.textContent = 'Due Voucher সেভ ও জেনারেট করুন';
             });
 
-            // =================================================================
-            // ALL VOUCHERS FILTERING, DROPDOWN STATUS, EDIT & COLLAPSIBLE EXTRA
-            // =================================================================
             document.getElementById('btn-vouchers-new-voucher')?.addEventListener('click', () => {
                 activeRequestIdForVoucher = null;
                 activeVoucherGps = null;
+                builderItems = [];
+                renderBuilderItems();
+                document.getElementById('voucher-creator-form').reset();
+                document.getElementById('vc-notes').value = '';
+                document.getElementById('vc-fabric-desc').value = 'নতুন সুতি কাপড় (থ্রি-পিস)';
+                document.getElementById('vc-sample-dress').value = 'মাপের পুরনো জামা নেওয়া হয়েছে';
+                generateNextVoucherId();
                 switchAdminTab('tab-create');
             });
+
+            function getVoucherFilterBucket(v) {
+                const stKey = normalizeStageKey(v.stage);
+                if (stKey === 'DELIVERED') return 'COMPLETED';
+                if (stKey === 'CUTTING' || stKey === 'SEWING' || stKey === 'FINISHING') return 'RUNNING';
+                if (stKey === 'ACCEPT' || stKey === 'PICKUP' || stKey === 'READY_TO_DELIVERY') return 'PENDING';
+                return 'NEW';
+            }
+
+            function updateVoucherFilterCounts() {
+                const allList = Object.values(vouchersMap || {}).filter(Boolean);
+                const counts = { ALL: allList.length, NEW: 0, PENDING: 0, RUNNING: 0, COMPLETED: 0 };
+                allList.forEach(v => {
+                    const b = getVoucherFilterBucket(v);
+                    counts[b] = (counts[b] || 0) + 1;
+                });
+                Object.keys(counts).forEach(k => {
+                    const el = document.getElementById(`vfilter-count-${k}`);
+                    if (el) el.textContent = counts[k];
+                });
+            }
 
             document.getElementById('voucher-status-filter-bar')?.addEventListener('click', e => {
                 const btn = e.target.closest('.v-filter-btn');
                 if (!btn) return;
                 currentVoucherFilter = btn.getAttribute('data-vfilter') || 'ALL';
                 document.querySelectorAll('.v-filter-btn').forEach(b => {
-                    const active = b.getAttribute('data-vfilter') === currentVoucherFilter;
-                    b.classList.toggle('bg-[#1e3a5f]', active);
-                    b.classList.toggle('text-white', active);
-                    b.classList.toggle('bg-white', !active);
-                    b.classList.toggle('text-[#1e3a5f]', !active);
+                    const isSel = b.getAttribute('data-vfilter') === currentVoucherFilter;
+                    b.classList.toggle('bg-[#1e3a5f]', isSel);
+                    b.classList.toggle('text-white', isSel);
+                    b.classList.toggle('bg-white', !isSel);
+                    b.classList.toggle('text-[#1e3a5f]', !isSel);
                 });
                 renderAdminVouchers();
             });
 
-            function getVoucherCategory(v) {
-                const key = normalizeStageKey(v.stage);
-                const isPaid = isRecordPaid(v);
-                if (isPaid) return 'COMPLETED';
-                if (key === 'REQUEST' || key === 'ACCEPT' || key === 'PICKUP') return 'NEW';
-                if (key === 'CUTTING' || key === 'SEWING' || key === 'FINISHING') return 'RUNNING';
-                if (key === 'READY_TO_DELIVERY') return 'PENDING';
-                return 'PENDING';
-            }
-
-            window.__toggleVoucherExtras = function (voucherId) {
-                const box = document.getElementById(`v-extras-${voucherId}`);
-                if (box) box.classList.toggle('hidden');
-            };
-
-            window.__openVoucherExpenseBox = function (voucherId) {
-                const box = document.getElementById(`v-extras-${voucherId}`);
-                if (box && box.classList.contains('hidden')) {
-                    box.classList.remove('hidden');
-                }
-                const lossRow = document.getElementById(`v-loss-box-${voucherId}`);
-                if (lossRow) {
-                    lossRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                }
-                const amtInput = document.getElementById(`v-loss-amt-${voucherId}`);
-                if (amtInput) amtInput.focus();
-            };
-
             function renderAdminVouchers() {
+                updateVoucherFilterCounts();
                 const container = document.getElementById('admin-vouchers-list');
-                const search = (document.getElementById('admin-voucher-search').value || '').toLowerCase().trim();
+                const q = (document.getElementById('admin-voucher-search').value || '').trim().toLowerCase();
+                const qDigits = digitsOnly(q);
 
-                const allMatchingSearch = Object.values(vouchersMap).filter(v => {
+                let list = Object.values(vouchersMap).filter(v => {
                     if (!v) return false;
-                    return !search || (v.voucherId || '').toLowerCase().includes(search) || (v.custName || '').toLowerCase().includes(search) || (v.custPhone || '').toLowerCase().includes(search);
+                    if (currentVoucherFilter !== 'ALL' && getVoucherFilterBucket(v) !== currentVoucherFilter) {
+                        return false;
+                    }
+                    if (!q) return true;
+                    return (v.voucherId || '').toLowerCase().includes(q) ||
+                           (v.custName || '').toLowerCase().includes(q) ||
+                           (qDigits.length >= 3 && digitsOnly(v.custPhone).includes(qDigits));
                 });
 
-                const counts = { ALL: allMatchingSearch.length, NEW: 0, PENDING: 0, RUNNING: 0, COMPLETED: 0 };
-                allMatchingSearch.forEach(v => {
-                    const cat = getVoucherCategory(v);
-                    if (counts[cat] !== undefined) counts[cat]++;
-                });
-
-                ['ALL', 'NEW', 'PENDING', 'RUNNING', 'COMPLETED'].forEach(key => {
-                    const el = document.getElementById(`vfilter-count-${key}`);
-                    if (el) el.textContent = counts[key];
-                });
-
-                const list = allMatchingSearch
-                    .filter(v => currentVoucherFilter === 'ALL' || getVoucherCategory(v) === currentVoucherFilter)
-                    .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-
+                list.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
                 if (!list.length) {
-                    container.innerHTML = `<div class="border border-[#1e3a5f]/35 rounded-xl p-5 bg-[#f4f7fa] text-sm">এই ক্যাটাগরিতে কোনো ভাউচার পাওয়া যায়নি।</div>`;
+                    container.innerHTML = `<div class="border border-[#1e3a5f]/35 rounded-xl p-5 bg-[#f4f7fa] text-sm">কোনো ভাউচার পাওয়া যায়নি।</div>`;
                     return;
                 }
 
                 container.innerHTML = list.map(v => {
-                    const currentKey = normalizeStageKey(v.stage);
+                    const st = getStageInfo(v.stage);
                     const isPaid = isRecordPaid(v);
-                    const trackUrl = getTrackingUrl(v.voucherId);
-                    const smsText = buildShortSMS(v, trackUrl);
-                    const waText = buildFullWhatsAppMsg(v, trackUrl);
-                    const itemsText = (v.items || []).map(i => `${i.name} (${i.qty})`).join(', ');
-
-                    const stageDropdownOptions = ORDER_STAGES.map(st =>
-                        `<option value="${st.key}" ${currentKey === st.key ? 'selected' : ''}>${st.step}. ${st.label}</option>`
-                    ).join('');
+                    const stageOpts = ORDER_STAGES.map(s => `<option value="${s.key}" ${st.key === s.key ? 'selected' : ''}>${s.step}. ${s.label}</option>`).join('');
+                    const amountLine = renderAmountStatusHTML(v.totalDue, isPaid);
 
                     return `
-                        <div class="border-2 border-[#1e3a5f] rounded-2xl p-4 space-y-3 ${isPaid ? 'bg-[#f4f7fa]' : 'bg-white'}">
-                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e3a5f]/20 pb-2">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="font-bold text-sm sm:text-base text-indigo-900">${v.voucherId}</span>
-                                    <span class="px-2.5 py-0.5 rounded text-xs font-bold border ${isPaid ? 'bg-emerald-50 text-emerald-800 border-emerald-700' : 'bg-rose-50 text-rose-700 border-rose-600'}">${renderAmountStatusHTML(v.totalDue, isPaid)}</span>
+                        <div class="border-2 border-[#1e3a5f] rounded-xl p-4 bg-white space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e3a5f]/20 pb-2.5">
+                                <div>
+                                    <span class="font-bold text-base text-indigo-900">${v.voucherId}</span>
+                                    <span class="mx-1.5 font-bold">•</span>
+                                    <span class="font-bold text-sm sm:text-base">${v.custName}</span>
+                                    <span class="text-xs text-slate-600 ml-1">(${v.custPhone})</span>
                                 </div>
-                                <div class="flex items-center gap-1.5 text-xs">
-                                    <label class="font-bold text-sky-900">ডেলিভারি:</label>
-                                    <input type="date" id="v-deliv-${v.voucherId}" value="${v.deliveryDate || ''}" class="border rounded-lg px-2 py-1 text-xs font-bold">
-                                    <button type="button" onclick="window.__updateVoucherDeliveryDate('${v.voucherId}')" class="border border-sky-700 bg-sky-50 text-sky-800 hover:bg-sky-100 font-bold px-2.5 py-1 rounded-lg cursor-pointer">সেভ</button>
+                                <span class="px-2.5 py-1 rounded text-xs font-bold ${isPaid ? 'bg-emerald-700 text-white' : 'bg-amber-50 text-amber-900 border border-amber-600'}">${st.step}. ${st.label}</span>
+                            </div>
+                            <div class="text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
+                                <span><strong>পোশাক:</strong> ${(v.items || []).map(i => `${i.name} (${i.qty})`).join(', ')} · ${amountLine}</span>
+                                <span><strong>ডেলিভারি:</strong> <span class="text-sky-800 font-bold">${v.deliveryDate}</span></span>
+                            </div>
+                            ${v.notes ? `<div class="bg-amber-50/70 border border-amber-300 rounded-lg px-3 py-2 text-xs"><strong class="text-amber-800">Required Notes:</strong> ${v.notes}</div>` : ''}
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center pt-1">
+                                <div class="sm:col-span-5">
+                                    <label class="block text-[11px] font-bold mb-0.5 text-indigo-900">কাজের ধাপ আপডেট করুন:</label>
+                                    <select onchange="window.__updateVoucherStage('${v.voucherId}', this.value)" class="w-full border rounded-lg px-2.5 py-2 text-xs sm:text-sm font-bold">${stageOpts}</select>
+                                </div>
+                                <div class="sm:col-span-7">
+                                    <label class="block text-[11px] font-bold mb-0.5 text-indigo-900">আপডেট নোট (কাস্টমারের টাইমলাইনে দেখাবে):</label>
+                                    <input id="v-note-${v.voucherId}" type="text" value="${v.lastNote || ''}" placeholder="যেমন: সেলাই প্রায় শেষ, কাল সকালে ডেলিভারি হবে..." class="w-full border rounded-lg px-2.5 py-2 text-xs sm:text-sm">
                                 </div>
                             </div>
-
-                            <div class="text-xs sm:text-sm space-y-0.5">
-                                <p><strong>কাস্টমার:</strong> ${v.custName} (<a href="tel:${digitsOnly(v.custPhone)}" class="text-emerald-700 font-bold underline">${v.custPhone}</a>) — ${v.custAddress}</p>
-                                <p><strong>পোশাক:</strong> ${itemsText}</p>
-                            </div>
-                            ${v.notes ? `<div class="bg-amber-50/70 border border-amber-300 rounded-lg p-2 text-xs"><strong class="text-amber-800">Notes:</strong> ${v.notes}</div>` : ''}
-
-                            <!-- Compact Order Status Dropdown + Primary Actions -->
-                            <div class="bg-[#f4f7fa] border border-[#1e3a5f]/20 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
-                                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[230px]">
-                                    <label for="v-stage-select-${v.voucherId}" class="text-xs font-bold text-indigo-900 shrink-0">স্ট্যাটাস:</label>
-                                    <select id="v-stage-select-${v.voucherId}" onchange="window.__updateVoucherStage('${v.voucherId}', this.value)" class="border-2 border-indigo-700 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-bold text-indigo-900 flex-1 max-w-xs cursor-pointer">
-                                        ${stageDropdownOptions}
-                                    </select>
-                                </div>
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <button type="button" onclick="window.__openVoucherById('${v.voucherId}')" class="bg-[#1e3a5f] hover:bg-[#152943] text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">ভাউচার</button>
-                                    ${v.gpsUrl ? `<a href="${v.gpsUrl}" target="_blank" rel="noopener" class="border border-rose-600 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold px-3 py-1.5 rounded-lg">Google Maps</a>` : ''}
-                                    <button type="button" onclick="window.__openVoucherExpenseBox('${v.voucherId}')" class="border border-rose-700 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">খরচ</button>
-                                    <button type="button" onclick="window.__toggleVoucherExtras('${v.voucherId}')" class="border border-slate-500 bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">••• অন্যান্য</button>
-                                </div>
-                            </div>
-
-                            <!-- Collapsible Secondary Options (Edit, Note, Cost/Loss, Map Copy, SMS, WhatsApp, Copy, Delete) -->
-                            <div id="v-extras-${v.voucherId}" class="hidden border-t border-dashed border-[#1e3a5f]/25 pt-3 space-y-2.5">
-                                <div class="flex flex-wrap items-center gap-2 text-xs">
-                                    <span class="font-bold text-indigo-900">টাইমলাইন নোট:</span>
-                                    <input type="text" id="v-note-${v.voucherId}" placeholder="স্ট্যাটাস পরিবর্তনের আগে চাইলে নোট লিখুন..." class="flex-1 min-w-[180px] border rounded-lg px-2.5 py-1 text-xs">
-                                </div>
-                                <div id="v-loss-box-${v.voucherId}" class="bg-rose-50/40 border border-rose-600/25 rounded-xl p-2.5 flex flex-wrap items-center gap-2 text-xs">
-                                    <span class="font-bold text-rose-800">খরচ / লস যোগ:</span>
-                                    <select id="v-loss-type-${v.voucherId}" class="border rounded-lg px-2 py-1 text-xs font-bold">
+                            <div class="bg-[#f4f7fa] border border-[#1e3a5f]/20 rounded-xl p-2.5 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center text-xs">
+                                <div class="sm:col-span-3">
+                                    <select id="v-loss-type-${v.voucherId}" class="w-full border rounded-lg px-2 py-1.5 text-xs font-bold">
                                         <option value="EXTRA_DELIVERY">বাড়তি ডেলিভারি খরচ</option>
                                         <option value="CANCEL_LOSS">ক্যান্সেল / রিটার্ন লস</option>
-                                        <option value="EXPENSE">মেটেরিয়াল/অন্যান্য খরচ</option>
+                                        <option value="EXPENSE">সাধারণ খরচ</option>
                                     </select>
-                                    <input type="number" min="1" id="v-loss-amt-${v.voucherId}" placeholder="টাকা (৳)" class="w-24 border rounded-lg px-2 py-1 text-xs font-bold">
-                                    <input type="text" id="v-loss-note-${v.voucherId}" placeholder="কারণ লিখুন..." class="flex-1 min-w-[130px] border rounded-lg px-2 py-1 text-xs">
-                                    <button type="button" onclick="window.__addVoucherCostOrLoss('${v.voucherId}')" class="border border-rose-700 bg-rose-50 text-rose-800 hover:bg-rose-100 font-bold px-3 py-1 rounded-lg cursor-pointer">+ যুক্ত করুন</button>
                                 </div>
-                                <div class="flex flex-wrap gap-2">
-                                    <button type="button" onclick="window.__openEditVoucherModal('${v.voucherId}')" class="border border-amber-700 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">এডিট</button>
-                                    ${v.gpsUrl ? `<button type="button" onclick="window.__copyMapLink('${v.gpsUrl}')" class="border border-sky-700 bg-sky-50 text-sky-800 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">ম্যাপ লিংক কপি</button>` : ''}
-                                    <a href="sms:${digitsOnly(v.custPhone)}?body=${encodeURIComponent(smsText)}" class="border border-sky-700 bg-sky-50 text-sky-800 text-xs font-bold px-3 py-1.5 rounded-lg">SMS পাঠান</a>
-                                    <a href="https://wa.me/${toBDIntlPhone(v.custPhone)}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener" class="border border-emerald-700 bg-emerald-50 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-lg">WhatsApp</a>
-                                    <button type="button" onclick="window.__copyVoucherUrl('${v.voucherId}')" class="border border-indigo-700 bg-indigo-50 text-indigo-800 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">লিংক কপি</button>
-                                    <button type="button" onclick="window.__deleteVoucher('${v.voucherId}')" class="border border-rose-700 bg-rose-50 text-rose-700 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">ডিলিট</button>
+                                <div class="sm:col-span-3">
+                                    <input id="v-loss-amt-${v.voucherId}" type="number" min="1" placeholder="খরচ/লস টাকা (৳)" class="w-full border rounded-lg px-2.5 py-1.5 text-xs font-bold">
                                 </div>
+                                <div class="sm:col-span-4">
+                                    <input id="v-loss-note-${v.voucherId}" type="text" placeholder="কারণ (যেমন: ২য়বার যাওয়া/ক্যান্সেল)" class="w-full border rounded-lg px-2.5 py-1.5 text-xs">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <button type="button" onclick="window.__addVoucherCostOrLoss('${v.voucherId}')" class="w-full border border-rose-600 bg-white hover:bg-rose-50 text-rose-700 font-bold py-1.5 px-2 rounded-lg text-xs cursor-pointer">+ লস/খরচ</button>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <button type="button" onclick="window.__openVoucherById('${v.voucherId}')" class="bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">ভাউচার দেখুন</button>
+                                <button type="button" onclick="window.__openEditVoucherModal('${v.voucherId}')" class="border border-amber-700 bg-amber-50 text-amber-900 hover:bg-amber-100 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">✏️ এডিট</button>
+                                ${!isPaid ? `<button type="button" onclick="window.__markDeliveredPaid('${v.voucherId}')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">✓ ডেলিভারি ও PAID</button>` : ''}
+                                ${v.gpsUrl ? `<a href="${v.gpsUrl}" target="_blank" rel="noopener" class="border border-sky-700 bg-sky-50 text-sky-800 hover:bg-sky-100 font-bold text-xs px-3 py-2 rounded-lg">🗺️ ম্যাপ</a>` : ''}
+                                <button type="button" onclick="window.__deleteVoucher('${v.voucherId}')" class="border border-rose-600 text-rose-700 hover:bg-rose-50 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">মুছুন</button>
                             </div>
                         </div>
                     `;
                 }).join('');
             }
 
-            // =================================================================
-            // EDIT VOUCHER MODAL LOGIC
-            // =================================================================
-            const editVoucherModal = document.getElementById('edit-voucher-modal');
+            document.getElementById('admin-voucher-search').addEventListener('input', renderAdminVouchers);
 
-            function renderEditVoucherItems() {
-                const listEl = document.getElementById('ev-items-list');
-                const totalEl = document.getElementById('ev-total-due');
-                if (!listEl || !totalEl) return;
-                if (!editVoucherItems.length) {
-                    listEl.innerHTML = `<p class="text-xs text-slate-600 text-center py-2">কমপক্ষে ১টি আইটেম যোগ করুন</p>`;
-                    totalEl.textContent = '0';
-                    return;
+            const delivConfirmModal = document.getElementById('delivery-confirm-modal');
+            const delivAmtInput = document.getElementById('deliv-confirm-amount');
+            const delivNoteInput = document.getElementById('deliv-confirm-note');
+            const delivDiffNote = document.getElementById('deliv-confirm-diff-note');
+
+            function updateDeliveryDiffPreview() {
+                if (!pendingDeliveryConfirm) return;
+                const expected = Number(pendingDeliveryConfirm.expectedDue || 0);
+                const entered = Math.max(0, Number(delivAmtInput.value || 0));
+                const diff = entered - expected;
+                if (diff === 0) {
+                    delivDiffNote.textContent = `মূল বকেয়া (৳${expected.toLocaleString('bn-BD')}) পুরোপুরি মিলে গেছে।`;
+                    delivDiffNote.className = 'text-[11px] font-semibold text-emerald-700';
+                } else if (diff < 0) {
+                    delivDiffNote.textContent = `মূল বকেয়ার চেয়ে ৳${Math.abs(diff).toLocaleString('bn-BD')} কম নেওয়া হচ্ছে (ডিসকাউন্ট/ছাড় হিসেবে গণ্য হবে)।`;
+                    delivDiffNote.className = 'text-[11px] font-semibold text-amber-700';
+                } else {
+                    delivDiffNote.textContent = `মূল বকেয়ার চেয়ে ৳${diff.toLocaleString('bn-BD')} বেশি নেওয়া হচ্ছে।`;
+                    delivDiffNote.className = 'text-[11px] font-semibold text-sky-800';
                 }
-                listEl.innerHTML = editVoucherItems.map((it, idx) => `
-                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-white border border-[#1e3a5f]/30 rounded-lg p-2">
-                        <input type="text" value="${it.name}" oninput="window.__evEditField(${idx}, 'name', this.value)" class="flex-1 min-w-[110px] border rounded px-2 py-1 text-xs font-bold">
-                        <div class="flex items-center border border-[#1e3a5f] rounded overflow-hidden">
-                            <button type="button" onclick="window.__evStepQty(${idx}, -1)" class="px-2 py-1 bg-[#f4f7fa] text-[#1e3a5f] font-bold text-xs cursor-pointer">-</button>
-                            <span class="px-2 py-1 text-xs font-bold">${it.qty}</span>
-                            <button type="button" onclick="window.__evStepQty(${idx}, 1)" class="px-2 py-1 bg-[#f4f7fa] text-[#1e3a5f] font-bold text-xs cursor-pointer">+</button>
-                        </div>
-                        <div class="flex items-center gap-1">
-                            <span class="text-xs font-bold">৳</span>
-                            <input type="number" min="0" value="${it.price}" oninput="window.__evEditField(${idx}, 'price', this.value)" class="w-20 border rounded px-2 py-1 text-xs font-bold text-right">
-                        </div>
-                        <button type="button" onclick="window.__evRemoveItem(${idx})" class="border border-rose-600 text-rose-700 px-2 py-1 rounded text-xs font-bold cursor-pointer">✕</button>
-                    </div>
-                `).join('');
-                totalEl.textContent = editVoucherItems.reduce((sum, it) => sum + (it.qty * it.price), 0);
             }
 
-            window.__evEditField = function (idx, field, val) {
-                if (!editVoucherItems[idx]) return;
-                if (field === 'price') editVoucherItems[idx].price = Math.max(0, Number(val) || 0);
-                else editVoucherItems[idx].name = val;
-                const totalEl = document.getElementById('ev-total-due');
-                if (totalEl) totalEl.textContent = editVoucherItems.reduce((sum, it) => sum + (it.qty * it.price), 0);
+            function closeDeliveryConfirmModal() {
+                pendingDeliveryConfirm = null;
+                if (delivConfirmModal) {
+                    delivConfirmModal.classList.add('hidden');
+                    delivConfirmModal.classList.remove('flex');
+                }
+            }
+
+            document.getElementById('btn-close-deliv-confirm')?.addEventListener('click', closeDeliveryConfirmModal);
+            document.getElementById('btn-cancel-deliv-confirm')?.addEventListener('click', closeDeliveryConfirmModal);
+            delivAmtInput?.addEventListener('input', updateDeliveryDiffPreview);
+
+            async function finalizeDeliveryAndPayment(voucherId, finalPaidAmount, customNote) {
+                const v = vouchersMap[voucherId];
+                if (!v) return;
+                const paidAmt = Math.max(0, Number(finalPaidAmount));
+                const nowISO = new Date().toISOString();
+                const stageObj = getStageInfo('DELIVERED');
+                const noteText = (customNote || '').trim() || `ডেলিভারি সম্পন্ন হয়েছে এবং ৳${paidAmt.toLocaleString('bn-BD')} পরিশোধ (PAID) হয়েছে।`;
+                const existingLogs = Array.isArray(v.timelineLogs) ? v.timelineLogs.slice() : [];
+                existingLogs.push({
+                    stageKey: 'DELIVERED',
+                    step: stageObj.step,
+                    label: stageObj.label,
+                    note: noteText,
+                    at: formatBanglaDateTime(nowISO)
+                });
+                const updates = {
+                    stage: 'DELIVERED',
+                    paymentStatus: 'PAID',
+                    totalDue: paidAmt,
+                    lastNote: noteText,
+                    paidAt: nowISO,
+                    updatedAt: nowISO,
+                    timelineLogs: existingLogs
+                };
+                vouchersMap[voucherId] = Object.assign({}, v, updates);
+                writeCache(CACHE.VOUCHERS, vouchersMap);
+                if (firebaseReady && db) {
+                    try { await db.ref(`${ROOT_PATH}/vouchers/${voucherId}`).update(updates); } catch (err) {}
+                }
+
+                await pushNotificationAlert({
+                    audience: 'customer',
+                    category: 'DELIVERY',
+                    refId: voucherId,
+                    phone: v.custPhone,
+                    title: `ডেলিভারি সম্পন্ন (${voucherId}) — PAID`,
+                    message: `${noteText}`
+                });
+
+                renderAdminVouchers();
+                renderAdminAccounts();
+                refreshHomeLiveStatus();
+                showToast(`${voucherId} ডেলিভারি সম্পন্ন ও ৳${paidAmt.toLocaleString('bn-BD')} আয়ে জমা হয়েছে!`);
+            }
+
+            document.getElementById('btn-submit-deliv-confirm')?.addEventListener('click', async () => {
+                if (!pendingDeliveryConfirm) return;
+                const vId = pendingDeliveryConfirm.voucherId;
+                const amt = Number(delivAmtInput.value);
+                if (Number.isNaN(amt) || amt < 0) {
+                    showToast('সঠিক টাকার পরিমাণ দিন');
+                    return;
+                }
+                const noteVal = delivNoteInput.value.trim() || (document.getElementById(`v-note-${vId}`)?.value || '').trim();
+                closeDeliveryConfirmModal();
+                await finalizeDeliveryAndPayment(vId, amt, noteVal);
+            });
+
+            window.__updateVoucherStage = async function (voucherId, newStage) {
+                const v = vouchersMap[voucherId];
+                if (!v) return;
+                const normalizedNewStage = normalizeStageKey(newStage);
+                if (normalizedNewStage === 'DELIVERED' && !isRecordPaid(v)) {
+                    openDeliveryConfirmModal(voucherId);
+                    renderAdminVouchers();
+                    return;
+                }
+                const noteVal = (document.getElementById(`v-note-${voucherId}`)?.value || '').trim();
+                const stageObj = getStageInfo(normalizedNewStage);
+                const nowISO = new Date().toISOString();
+                const finalNote = noteVal || getDefaultStageNote(normalizedNewStage);
+                const existingLogs = Array.isArray(v.timelineLogs) ? v.timelineLogs.slice() : [];
+                existingLogs.push({
+                    stageKey: stageObj.key,
+                    step: stageObj.step,
+                    label: stageObj.label,
+                    note: finalNote,
+                    at: formatBanglaDateTime(nowISO)
+                });
+                const updates = {
+                    stage: stageObj.key,
+                    lastNote: finalNote,
+                    updatedAt: nowISO,
+                    timelineLogs: existingLogs
+                };
+                if (stageObj.key === 'DELIVERED') {
+                    updates.paymentStatus = 'PAID';
+                    if (!v.paidAt) updates.paidAt = nowISO;
+                }
+                vouchersMap[voucherId] = Object.assign({}, v, updates);
+                writeCache(CACHE.VOUCHERS, vouchersMap);
+                if (firebaseReady && db) {
+                    try { await db.ref(`${ROOT_PATH}/vouchers/${voucherId}`).update(updates); } catch (err) {}
+                }
+
+                await pushNotificationAlert({
+                    audience: 'customer',
+                    category: 'STATUS',
+                    refId: voucherId,
+                    phone: v.custPhone,
+                    title: `অর্ডার (${voucherId}) আপডেট: ${stageObj.label}`,
+                    message: finalNote
+                });
+
+                renderAdminVouchers();
+                renderAdminAccounts();
+                refreshHomeLiveStatus();
+                showToast(`${voucherId} স্ট্যাটাস: ${stageObj.label}`);
             };
 
-            window.__evStepQty = function (idx, delta) {
-                if (!editVoucherItems[idx]) return;
-                editVoucherItems[idx].qty = Math.max(1, editVoucherItems[idx].qty + delta);
-                renderEditVoucherItems();
+            function openDeliveryConfirmModal(voucherId) {
+                const v = vouchersMap[voucherId];
+                if (!v || !delivConfirmModal) return;
+                const expectedDue = Number(v.totalDue || 0);
+                pendingDeliveryConfirm = { voucherId, expectedDue };
+                document.getElementById('deliv-confirm-info').innerHTML = `
+                    <p><strong>ভাউচার নং:</strong> ${v.voucherId} • <strong>কাস্টমার:</strong> ${v.custName}</p>
+                    <p><strong>পোশাক:</strong> ${(v.items || []).map(i => `${i.name} (${i.qty})`).join(', ')}</p>
+                    <p><strong>ভাউচারের নির্ধারিত বকেয়া:</strong> <span class="font-bold text-rose-700">৳${expectedDue.toLocaleString('bn-BD')}</span></p>
+                `;
+                delivAmtInput.value = expectedDue;
+                delivNoteInput.value = (document.getElementById(`v-note-${voucherId}`)?.value || '').trim();
+                updateDeliveryDiffPreview();
+                delivConfirmModal.classList.remove('hidden');
+                delivConfirmModal.classList.add('flex');
+                setTimeout(() => delivAmtInput.focus(), 50);
+            }
+
+            window.__markDeliveredPaid = function (voucherId) {
+                openDeliveryConfirmModal(voucherId);
             };
 
-            window.__evRemoveItem = function (idx) {
-                editVoucherItems.splice(idx, 1);
-                renderEditVoucherItems();
-            };
+            // Edit Voucher Modal Logic
+            const editVoucherModal = document.getElementById('edit-voucher-modal');
+            function renderEditVoucherItems() {
+                const wrap = document.getElementById('ev-items-list');
+                if (!wrap) return;
+                let total = 0;
+                wrap.innerHTML = editVoucherItems.map((it, idx) => {
+                    const sub = (Number(it.qty) || 0) * (Number(it.price) || 0);
+                    total += sub;
+                    return `
+                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-white border border-[#1e3a5f]/30 rounded-lg p-2">
+                            <input type="text" value="${it.name || ''}" onchange="window.__evUpdateName(${idx}, this.value)" class="border rounded px-2 py-1 text-xs sm:text-sm font-bold flex-1 min-w-[110px]">
+                            <input type="number" min="1" value="${it.qty || 1}" onchange="window.__evUpdateQty(${idx}, this.value)" class="border rounded px-2 py-1 text-xs sm:text-sm font-bold w-16 text-center">
+                            <input type="number" min="0" value="${it.price || 0}" onchange="window.__evUpdatePrice(${idx}, this.value)" class="border rounded px-2 py-1 text-xs sm:text-sm font-bold w-24 text-right">
+                            <span class="text-xs sm:text-sm font-bold text-emerald-700 w-16 text-right">৳${sub}</span>
+                            <button type="button" onclick="window.__evRemoveItem(${idx})" class="border border-rose-600 text-rose-700 px-2 py-1 rounded text-xs font-bold cursor-pointer">✕</button>
+                        </div>
+                    `;
+                }).join('');
+                document.getElementById('ev-total-due').textContent = total.toLocaleString('bn-BD');
+            }
+
+            window.__evUpdateName = (i, val) => { if (editVoucherItems[i]) { editVoucherItems[i].name = val; renderEditVoucherItems(); } };
+            window.__evUpdateQty = (i, val) => { if (editVoucherItems[i]) { editVoucherItems[i].qty = Math.max(1, Number(val) || 1); renderEditVoucherItems(); } };
+            window.__evUpdatePrice = (i, val) => { if (editVoucherItems[i]) { editVoucherItems[i].price = Math.max(0, Number(val) || 0); renderEditVoucherItems(); } };
+            window.__evRemoveItem = i => { editVoucherItems.splice(i, 1); renderEditVoucherItems(); };
 
             document.getElementById('btn-ev-add-item')?.addEventListener('click', () => {
-                editVoucherItems.push({ name: 'পোশাক', qty: 1, price: 150 });
+                editVoucherItems.push({ name: 'নতুন আইটেম', qty: 1, price: 150 });
                 renderEditVoucherItems();
             });
 
-            window.__openEditVoucherModal = function (voucherId) {
-                const v = vouchersMap[voucherId];
-                if (!v || !editVoucherModal) return;
-                editingVoucherId = voucherId;
-                document.getElementById('ev-id-label').textContent = voucherId;
-                document.getElementById('ev-name').value = v.custName || '';
-                document.getElementById('ev-phone').value = v.custPhone || '';
-                document.getElementById('ev-address').value = v.custAddress || '';
-                document.getElementById('ev-delivery-date').value = v.deliveryDate || getISODateOffset(3);
-                document.getElementById('ev-fabric-desc').value = v.fabricDesc || '';
-                document.getElementById('ev-sample-dress').value = v.sampleDress || '';
-                document.getElementById('ev-notes').value = v.notes || '';
-                editVoucherItems = JSON.parse(JSON.stringify(v.items || []));
-                renderEditVoucherItems();
-                editVoucherModal.classList.remove('hidden');
-                editVoucherModal.classList.add('flex');
-            };
-
             function closeEditVoucherModal() {
                 editingVoucherId = null;
+                editVoucherItems = [];
                 if (editVoucherModal) {
                     editVoucherModal.classList.add('hidden');
                     editVoucherModal.classList.remove('flex');
@@ -3274,14 +3960,47 @@
             document.getElementById('btn-close-edit-voucher')?.addEventListener('click', closeEditVoucherModal);
             document.getElementById('btn-cancel-edit-voucher')?.addEventListener('click', closeEditVoucherModal);
 
+            window.__openEditVoucherModal = function (voucherId) {
+                const v = vouchersMap[voucherId];
+                if (!v || !editVoucherModal) return;
+                editingVoucherId = voucherId;
+                document.getElementById('ev-id-label').textContent = v.voucherId;
+                document.getElementById('ev-name').value = v.custName || '';
+                document.getElementById('ev-phone').value = v.custPhone || '';
+                document.getElementById('ev-address').value = v.custAddress || '';
+                document.getElementById('ev-delivery-date').value = v.deliveryDate || getISODateOffset(3);
+                document.getElementById('ev-fabric-desc').value = v.fabricDesc || '';
+                document.getElementById('ev-sample-dress').value = v.sampleDress || '';
+                document.getElementById('ev-notes').value = v.notes || '';
+                editVoucherItems = Array.isArray(v.items) && v.items.length
+                    ? v.items.map(it => ({ name: it.name, qty: Number(it.qty) || 1, price: Number(it.price) || 0 }))
+                    : [{ name: 'পোশাক', qty: 1, price: Number(v.totalDue) || 0 }];
+                renderEditVoucherItems();
+                editVoucherModal.classList.remove('hidden');
+                editVoucherModal.classList.add('flex');
+            };
+
             document.getElementById('edit-voucher-form')?.addEventListener('submit', async e => {
                 e.preventDefault();
                 if (!editingVoucherId || !vouchersMap[editingVoucherId]) return;
                 if (!editVoucherItems.length) {
-                    showToast('কমপক্ষে ১টি আইটেম রাখুন');
+                    showToast('অন্তত ১টি আইটেম রাখুন');
                     return;
                 }
-                const totalDue = editVoucherItems.reduce((sum, it) => sum + (it.qty * it.price), 0);
+                const vId = editingVoucherId;
+                const oldV = vouchersMap[vId];
+                const newTotal = editVoucherItems.reduce((s, it) => s + ((Number(it.qty) || 0) * (Number(it.price) || 0)), 0);
+                const nowISO = new Date().toISOString();
+                const currentSt = getStageInfo(oldV.stage);
+                const existingLogs = Array.isArray(oldV.timelineLogs) ? oldV.timelineLogs.slice() : [];
+                existingLogs.push({
+                    stageKey: currentSt.key,
+                    step: currentSt.step,
+                    label: currentSt.label,
+                    note: 'ভাউচারের তথ্য ও হিসাব আপডেট করা হয়েছে।',
+                    at: formatBanglaDateTime(nowISO)
+                });
+
                 const updates = {
                     custName: document.getElementById('ev-name').value.trim(),
                     custPhone: document.getElementById('ev-phone').value.trim(),
@@ -3290,174 +4009,50 @@
                     fabricDesc: document.getElementById('ev-fabric-desc').value.trim(),
                     sampleDress: document.getElementById('ev-sample-dress').value.trim(),
                     notes: document.getElementById('ev-notes').value.trim(),
-                    items: JSON.parse(JSON.stringify(editVoucherItems)),
-                    totalDue,
-                    updatedAt: new Date().toISOString()
+                    items: editVoucherItems.map(it => ({
+                        name: it.name,
+                        qty: Math.max(1, Number(it.qty) || 1),
+                        price: Math.max(0, Number(it.price) || 0)
+                    })),
+                    totalDue: newTotal,
+                    updatedAt: nowISO,
+                    timelineLogs: existingLogs
                 };
-                Object.assign(vouchersMap[editingVoucherId], updates);
+
+                vouchersMap[vId] = Object.assign({}, oldV, updates);
                 writeCache(CACHE.VOUCHERS, vouchersMap);
                 if (firebaseReady && db) {
-                    try { await db.ref(`${ROOT_PATH}/vouchers/${editingVoucherId}`).update(updates); } catch (err) {}
+                    try { await db.ref(`${ROOT_PATH}/vouchers/${vId}`).update(updates); } catch (err) {}
                 }
-                const savedId = editingVoucherId;
+
+                await pushNotificationAlert({
+                    audience: 'customer',
+                    category: 'VOUCHER',
+                    refId: vId,
+                    phone: updates.custPhone,
+                    title: `ভাউচার (${vId}) আপডেট হয়েছে`,
+                    message: `মোট মজুরি: ৳${newTotal.toLocaleString('bn-BD')} • ডেলিভারি: ${updates.deliveryDate}`
+                });
+
                 closeEditVoucherModal();
                 renderAdminVouchers();
                 renderAdminAccounts();
                 refreshHomeLiveStatus();
-                showToast(`ভাউচার (${savedId}) আপডেট করা হয়েছে!`);
+                showToast(`ভাউচার ${vId} সফলভাবে আপডেট হয়েছে!`);
             });
-
-            window.__updateVoucherDeliveryDate = async function (voucherId) {
-                const v = vouchersMap[voucherId];
-                if (!v) return;
-                const newDate = document.getElementById(`v-deliv-${voucherId}`)?.value || v.deliveryDate;
-                const updates = { deliveryDate: newDate };
-                Object.assign(v, updates);
-                writeCache(CACHE.VOUCHERS, vouchersMap);
-                if (firebaseReady && db) {
-                    try { await db.ref(`${ROOT_PATH}/vouchers/${voucherId}`).update(updates); } catch (err) {}
-                }
-                renderAdminVouchers();
-                refreshHomeLiveStatus();
-                showToast(`ডেলিভারি তারিখ আপডেট হয়েছে: ${newDate}`);
-            };
-
-            async function commitVoucherStageUpdate(voucherId, stageKey, finalPaidAmount = null, customNoteOverride = null) {
-                const v = vouchersMap[voucherId];
-                if (!v) return;
-                const isDelivered = stageKey === 'DELIVERED';
-                const stInfo = getStageInfo(stageKey);
-                const nowISO = new Date().toISOString();
-                const noteInput = document.getElementById(`v-note-${voucherId}`);
-                const typedNote = customNoteOverride !== null ? customNoteOverride : (noteInput ? noteInput.value.trim() : '');
-                const customNote = typedNote ? typedNote : getDefaultStageNote(stageKey);
-                const prevLogs = Array.isArray(v.timelineLogs) ? v.timelineLogs.slice() : [];
-                prevLogs.push({
-                    stageKey: stInfo.key,
-                    step: stInfo.step,
-                    label: stInfo.label,
-                    note: customNote,
-                    at: formatBanglaDateTime(nowISO)
-                });
-                const updatedTotal = (isDelivered && finalPaidAmount !== null && !isNaN(finalPaidAmount))
-                    ? Math.max(0, Number(finalPaidAmount))
-                    : Number(v.totalDue || 0);
-
-                const updates = {
-                    stage: stageKey,
-                    paymentStatus: isDelivered ? 'PAID' : 'DUE',
-                    totalDue: updatedTotal,
-                    updatedAt: nowISO,
-                    paidAt: isDelivered ? nowISO : null,
-                    lastNote: customNote,
-                    timelineLogs: prevLogs
-                };
-                Object.assign(v, updates);
-                if (noteInput) noteInput.value = '';
-                writeCache(CACHE.VOUCHERS, vouchersMap);
-                if (firebaseReady && db) {
-                    try { await db.ref(`${ROOT_PATH}/vouchers/${voucherId}`).update(updates); } catch (err) {}
-                }
-                renderAdminVouchers();
-                renderAdminAccounts();
-                refreshHomeLiveStatus();
-                showToast(isDelivered
-                    ? `ডেলিভারি কনফার্ম! ৳${updatedTotal.toLocaleString('bn-BD')} আয় হিসাবে যুক্ত হয়েছে।`
-                    : `ভাউচার ${voucherId} স্ট্যাটাস আপডেট: ${stInfo.label}`);
-            }
-
-            // =================================================================
-            // DELIVERY DUE RECHECK & CONFIRMATION MODAL LOGIC
-            // =================================================================
-            const delivConfirmModal = document.getElementById('delivery-confirm-modal');
-            const delivConfirmAmtInput = document.getElementById('deliv-confirm-amount');
-            const delivConfirmDiffNote = document.getElementById('deliv-confirm-diff-note');
-            const delivConfirmNoteInput = document.getElementById('deliv-confirm-note');
-
-            function openDeliveryConfirmModal(voucherId) {
-                const v = vouchersMap[voucherId];
-                if (!v || !delivConfirmModal) return;
-                const origDue = Number(v.totalDue || 0);
-                pendingDeliveryConfirm = { voucherId, origDue };
-                document.getElementById('deliv-confirm-info').innerHTML = `
-                    <p><strong>ভাউচার নং:</strong> <span class="text-indigo-900 font-bold">${v.voucherId}</span></p>
-                    <p><strong>কাস্টমার:</strong> ${v.custName} (${v.custPhone})</p>
-                    <p><strong>ভাউচারের মূল বকেয়া:</strong> <span class="font-bold text-rose-700">৳${origDue.toLocaleString('bn-BD')}</span></p>
-                `;
-                delivConfirmAmtInput.value = origDue;
-                delivConfirmNoteInput.value = '';
-                delivConfirmDiffNote.textContent = 'মূল বকেয়া অনুযায়ী আয়-ব্যয় খাতায় জমা হবে।';
-                delivConfirmDiffNote.className = 'text-[11px] font-semibold text-slate-600';
-                delivConfirmModal.classList.remove('hidden');
-                delivConfirmModal.classList.add('flex');
-                setTimeout(() => delivConfirmAmtInput.focus(), 50);
-            }
-
-            function closeDeliveryConfirmModal(revertSelect = true) {
-                if (revertSelect && pendingDeliveryConfirm) {
-                    const v = vouchersMap[pendingDeliveryConfirm.voucherId];
-                    const selEl = document.getElementById(`v-stage-select-${pendingDeliveryConfirm.voucherId}`);
-                    if (v && selEl) {
-                        selEl.value = normalizeStageKey(v.stage);
-                    }
-                }
-                pendingDeliveryConfirm = null;
-                if (delivConfirmModal) {
-                    delivConfirmModal.classList.add('hidden');
-                    delivConfirmModal.classList.remove('flex');
-                }
-            }
-
-            delivConfirmAmtInput?.addEventListener('input', () => {
-                if (!pendingDeliveryConfirm) return;
-                const entered = Math.max(0, Number(delivConfirmAmtInput.value) || 0);
-                const diff = entered - pendingDeliveryConfirm.origDue;
-                if (diff === 0) {
-                    delivConfirmDiffNote.textContent = 'মূল বকেয়া অনুযায়ী আয়-ব্যয় খাতায় জমা হবে।';
-                    delivConfirmDiffNote.className = 'text-[11px] font-semibold text-slate-600';
-                } else if (diff < 0) {
-                    delivConfirmDiffNote.textContent = `মূল বকেয়া থেকে ৳${Math.abs(diff).toLocaleString('bn-BD')} কম (ডিসকাউন্ট) — চূড়ান্ত ৳${entered.toLocaleString('bn-BD')} আয় জমা হবে।`;
-                    delivConfirmDiffNote.className = 'text-[11px] font-bold text-amber-800';
-                } else {
-                    delivConfirmDiffNote.textContent = `মূল বকেয়া থেকে ৳${diff.toLocaleString('bn-BD')} বেশি — চূড়ান্ত ৳${entered.toLocaleString('bn-BD')} আয় জমা হবে।`;
-                    delivConfirmDiffNote.className = 'text-[11px] font-bold text-emerald-700';
-                }
-            });
-
-            document.getElementById('btn-close-deliv-confirm')?.addEventListener('click', () => closeDeliveryConfirmModal(true));
-            document.getElementById('btn-cancel-deliv-confirm')?.addEventListener('click', () => closeDeliveryConfirmModal(true));
-
-            document.getElementById('btn-submit-deliv-confirm')?.addEventListener('click', async () => {
-                if (!pendingDeliveryConfirm) return;
-                const { voucherId, origDue } = pendingDeliveryConfirm;
-                const finalAmt = Math.max(0, Number(delivConfirmAmtInput.value) || 0);
-                const extraNote = delivConfirmNoteInput.value.trim();
-                const diff = finalAmt - origDue;
-                const autoSummary = diff !== 0
-                    ? `ডেলিভারি সম্পন্ন (মূল ৳${origDue}, প্রাপ্ত ৳${finalAmt}${extraNote ? ' — ' + extraNote : ''})`
-                    : (extraNote ? `ডেলিভারি সম্পন্ন — ${extraNote}` : getDefaultStageNote('DELIVERED'));
-                closeDeliveryConfirmModal(false);
-                await commitVoucherStageUpdate(voucherId, 'DELIVERED', finalAmt, autoSummary);
-            });
-
-            window.__updateVoucherStage = async function (voucherId, stageKey) {
-                const v = vouchersMap[voucherId];
-                if (!v) return;
-                if (stageKey === 'DELIVERED' && !isRecordPaid(v)) {
-                    openDeliveryConfirmModal(voucherId);
-                    return;
-                }
-                await commitVoucherStageUpdate(voucherId, stageKey);
-            };
 
             window.__deleteVoucher = function (voucherId) {
                 openPinModal({
                     title: 'ভাউচার মুছে ফেলার PIN দিন',
-                    desc: `ভাউচার (${voucherId}) স্থায়ীভাবে ডিলিট করতে অ্যাডমিন PIN দিন:`,
+                    desc: `ভাউচার ${voucherId} স্থায়ীভাবে মুছে ফেলতে অ্যাডমিন PIN দিন:`,
                     btnText: 'PIN যাচাই করে মুছুন',
                     onVerified: async () => {
                         delete vouchersMap[voucherId];
                         writeCache(CACHE.VOUCHERS, vouchersMap);
+                        if (activeHomeTracker && activeHomeTracker.voucherId === voucherId) {
+                            activeHomeTracker = null;
+                            writeCache(CACHE.MY_TRACK, null);
+                        }
                         if (firebaseReady && db) {
                             try { await db.ref(`${ROOT_PATH}/vouchers/${voucherId}`).remove(); } catch (err) {}
                         }
@@ -3465,65 +4060,24 @@
                         renderAdminVouchers();
                         renderAdminAccounts();
                         refreshHomeLiveStatus();
-                        showToast('ভাউচার ডিলিট হয়েছে');
+                        showToast('ভাউচার মুছে ফেলা হয়েছে');
                     }
                 });
             };
 
-            window.__openVoucherById = id => vouchersMap[id] && openVoucherModal(vouchersMap[id]);
-            window.__copyVoucherUrl = id => copyTextSafely(getTrackingUrl(id));
-            document.getElementById('admin-voucher-search').addEventListener('input', renderAdminVouchers);
-
-            function buildShortSMS(v, trackUrl) {
-                const isPaid = isRecordPaid(v);
-                return `Digital Dorji: ${v.custName}, Voucher ${v.voucherId}, ${isPaid ? 'PAID' : 'Due'} Tk.${v.totalDue}. Delivery: ${v.deliveryDate}. Track: ${trackUrl}`;
-            }
-
-            function buildFullWhatsAppMsg(v, trackUrl) {
-                const isPaid = isRecordPaid(v);
-                const itemsLines = (v.items || []).map(it => `• ${it.name} (${it.qty}টি) = ৳${it.qty * it.price}`).join('\n');
-                const noteLine = v.notes ? `\nনোটস: ${v.notes}` : '';
-                return `*Digital Dorji (ডিজিটাল দর্জি)*\nআসসালামু আলাইকুম *${v.custName}*,\nভাউচার নং: *${v.voucherId}*\n\n*পোশাকের বিবরণ:*\n${itemsLines}\n\n*মোট ${isPaid ? 'পরিশোধিত (PAID)' : 'বকেয়া'}: ৳${v.totalDue}* (${isPaid ? 'PAID — পরিশোধিত' : 'ডেলিভারির সময় প্রদেয়'})\nসম্ভাব্য ডেলিভারি: ${v.deliveryDate}${noteLine}\n\n*লাইভ অর্ডার স্ট্যাটাস দেখুন:*\n${trackUrl}`;
-            }
+            window.__openVoucherById = function (voucherId) {
+                if (vouchersMap[voucherId]) openVoucherModal(vouchersMap[voucherId]);
+            };
 
             const voucherModal = document.getElementById('voucher-modal');
             function openVoucherModal(v) {
-                const trackUrl = getTrackingUrl(v.voucherId);
                 const isPaid = isRecordPaid(v);
                 document.getElementById('vm-id').textContent = v.voucherId;
-                document.getElementById('vm-created').textContent = v.createdDisplay || '-';
+                document.getElementById('vm-created').textContent = v.createdDisplay || formatBanglaDateTime(v.createdAt);
                 document.getElementById('vm-delivery').textContent = v.deliveryDate || '-';
                 document.getElementById('vm-name').textContent = v.custName;
                 document.getElementById('vm-phone').textContent = v.custPhone;
                 document.getElementById('vm-address').textContent = v.custAddress;
-                document.getElementById('vm-fabric-desc').textContent = v.fabricDesc || '-';
-                document.getElementById('vm-sample-dress').textContent = v.sampleDress || '-';
-                const notesRow = document.getElementById('vm-notes-row');
-                if (v.notes) {
-                    notesRow.classList.remove('hidden');
-                    document.getElementById('vm-notes').textContent = v.notes;
-                } else {
-                    notesRow.classList.add('hidden');
-                }
-                document.getElementById('vm-total').textContent = v.totalDue;
-                const totalLabelEl = document.getElementById('vm-total-label');
-                const totalCellEl = document.getElementById('vm-total-cell');
-                if (totalLabelEl) {
-                    totalLabelEl.textContent = isPaid ? 'সর্বমোট পরিশোধিত মজুরি (PAID):' : 'সর্বমোট বকেয়া মজুরি (৳):';
-                }
-                if (totalCellEl) {
-                    totalCellEl.className = `border border-[#1e3a5f] px-2.5 py-2 text-right text-sm sm:text-base font-bold ${isPaid ? 'text-emerald-700' : 'text-rose-700'}`;
-                }
-                document.getElementById('vm-track-url').textContent = trackUrl;
-
-                const payEl = document.getElementById('vm-payment-status');
-                if (isPaid) {
-                    payEl.textContent = 'PAID — পরিশোধিত (Delivered)';
-                    payEl.className = 'font-bold text-emerald-700';
-                } else {
-                    payEl.textContent = 'বকেয়া — ডেলিভারির সময় পরিশোধযোগ্য';
-                    payEl.className = 'font-bold text-rose-700';
-                }
 
                 document.getElementById('vm-items-tbody').innerHTML = (v.items || []).map(it => `
                     <tr>
@@ -3534,31 +4088,83 @@
                     </tr>
                 `).join('');
 
-                document.getElementById('vm-btn-sms').href = `sms:${digitsOnly(v.custPhone)}?body=${encodeURIComponent(buildShortSMS(v, trackUrl))}`;
-                document.getElementById('vm-btn-wa').href = `https://wa.me/${toBDIntlPhone(v.custPhone)}?text=${encodeURIComponent(buildFullWhatsAppMsg(v, trackUrl))}`;
+                const formattedAmt = Number(v.totalDue || 0).toLocaleString('bn-BD');
+                document.getElementById('vm-total-label').textContent = isPaid ? 'সর্বমোট PAID (পরিশোধিত) মজুরি (৳):' : 'সর্বমোট বকেয়া মজুরি (৳):';
+                document.getElementById('vm-total').textContent = formattedAmt;
+                const totalCell = document.getElementById('vm-total-cell');
+                totalCell.className = `border border-[#1e3a5f] px-2.5 py-2 text-right text-sm sm:text-base font-bold ${isPaid ? 'text-emerald-700' : 'text-rose-700'}`;
+                totalCell.innerHTML = `${isPaid ? 'PAID — ' : ''}৳<span id="vm-total">${formattedAmt}</span>`;
+
+                const payStatusEl = document.getElementById('vm-payment-status');
+                if (isPaid) {
+                    payStatusEl.textContent = 'PAID — ডেলিভারি সম্পন্ন ও পরিশোধিত';
+                    payStatusEl.className = 'font-bold text-emerald-700';
+                } else {
+                    payStatusEl.textContent = 'বকেয়া — ডেলিভারির সময় পরিশোধযোগ্য';
+                    payStatusEl.className = 'font-bold text-rose-700';
+                }
+
+                document.getElementById('vm-fabric-desc').textContent = v.fabricDesc || '-';
+                document.getElementById('vm-sample-dress').textContent = v.sampleDress || '-';
+                const notesRow = document.getElementById('vm-notes-row');
+                if (v.notes) {
+                    document.getElementById('vm-notes').textContent = v.notes;
+                    notesRow.classList.remove('hidden');
+                } else {
+                    notesRow.classList.add('hidden');
+                }
+
+                const trackUrl = getTrackingUrl(v.voucherId);
+                document.getElementById('vm-track-url').textContent = trackUrl;
+
+                const statusPrefix = isPaid ? `PAID ৳${formattedAmt}` : `বকেয়া ৳${formattedAmt}`;
+                const smsText = `Digital Dorji ভাউচার ${v.voucherId}: ${statusPrefix}, ডেলিভারি ${v.deliveryDate}। ট্র্যাক লিংক: ${trackUrl}`;
+                document.getElementById('vm-btn-sms').href = `sms:${toBDIntlPhone(v.custPhone)}?body=${encodeURIComponent(smsText)}`;
+                document.getElementById('vm-btn-wa').href = `https://wa.me/${toBDIntlPhone(v.custPhone)}?text=${encodeURIComponent(smsText)}`;
                 document.getElementById('vm-btn-copy-link').onclick = () => copyTextSafely(trackUrl);
 
                 voucherModal.classList.remove('hidden');
                 voucherModal.classList.add('flex');
             }
 
-            document.getElementById('btn-close-voucher-modal').addEventListener('click', () => { voucherModal.classList.add('hidden'); voucherModal.classList.remove('flex'); });
+            document.getElementById('btn-close-voucher-modal').addEventListener('click', () => {
+                voucherModal.classList.add('hidden');
+                voucherModal.classList.remove('flex');
+            });
             document.getElementById('vm-btn-print').addEventListener('click', () => window.print());
+
+            document.getElementById('btn-test-telegram')?.addEventListener('click', async () => {
+                appSettings.tgEnabled = document.getElementById('set-tg-enabled').checked;
+                appSettings.tgToken = document.getElementById('set-tg-token').value.trim();
+                appSettings.tgChatId = document.getElementById('set-tg-chat-id').value.trim();
+                const sent = await sendTelegramOrderAlert({
+                    id: 'TEST-101',
+                    name: 'টেস্ট কাস্টমার',
+                    phone: '01601499664',
+                    area: 'কোনাপাড়া',
+                    address: 'গ্যাস রোড, কোনাপাড়া',
+                    pickupDate: getISODateOffset(0),
+                    pickupTime: 'সকাল ১০টা - ১২টা',
+                    items: 'থ্রি-পিস (১)',
+                    notes: 'Telegram অ্যালার্ট টেস্ট মেসেজ'
+                });
+                showToast(sent ? 'Telegram টেস্ট মেসেজ পাঠানো হয়েছে!' : 'Telegram Bot Token বা Chat ID যাচাই করুন');
+            });
 
             document.getElementById('admin-settings-form').addEventListener('submit', async e => {
                 e.preventDefault();
                 const updated = {
-                    ownerName: document.getElementById('set-owner-name').value.trim(),
-                    ownerNid: document.getElementById('set-owner-nid').value.trim(),
-                    ownerAddress: document.getElementById('set-owner-address').value.trim(),
+                    ownerName: document.getElementById('set-owner-name').value.trim() || DEFAULT_SETTINGS.ownerName,
+                    ownerNid: document.getElementById('set-owner-nid').value.trim() || '-',
+                    ownerAddress: document.getElementById('set-owner-address').value.trim() || DEFAULT_SETTINGS.ownerAddress,
                     phone: document.getElementById('set-phone').value.trim(),
-                    wa: document.getElementById('set-wa').value.trim(),
+                    wa: digitsOnly(document.getElementById('set-wa').value.trim()),
                     messenger: document.getElementById('set-messenger').value.trim(),
                     fb: document.getElementById('set-fb').value.trim(),
                     pin: document.getElementById('set-pin').value.trim() || '1234',
-                    tgEnabled: document.getElementById('set-tg-enabled').checked,
-                    tgToken: document.getElementById('set-tg-token').value.trim(),
-                    tgChatId: document.getElementById('set-tg-chat-id').value.trim()
+                    tgEnabled: document.getElementById('set-tg-enabled')?.checked !== false,
+                    tgToken: (document.getElementById('set-tg-token')?.value || '').trim() || DEFAULT_SETTINGS.tgToken,
+                    tgChatId: (document.getElementById('set-tg-chat-id')?.value || '').trim() || DEFAULT_SETTINGS.tgChatId
                 };
                 appSettings = Object.assign({}, appSettings, updated);
                 writeCache(CACHE.SETTINGS, appSettings);
@@ -3566,41 +4172,27 @@
                 if (firebaseReady && db) {
                     try { await db.ref(`${ROOT_PATH}/settings`).set(appSettings); } catch (err) {}
                 }
-                showToast('সেটিংস সেভ করা হয়েছে!');
-            });
-
-            document.getElementById('btn-test-telegram')?.addEventListener('click', async () => {
-                const token = document.getElementById('set-tg-token').value.trim();
-                const chatId = document.getElementById('set-tg-chat-id').value.trim();
-                if (!token || !chatId) {
-                    showToast('Bot Token ও Chat ID দিন');
-                    return;
-                }
-                appSettings.tgEnabled = document.getElementById('set-tg-enabled').checked;
-                appSettings.tgToken = token;
-                appSettings.tgChatId = chatId;
-                const ok = await sendTelegramOrderAlert({
-                    id: 'TEST-1001',
-                    name: 'টেস্ট কাস্টমার',
-                    phone: appSettings.phone || '01601499664',
-                    area: 'কোনাপাড়া',
-                    address: 'বাসা ১, রোড ২',
-                    pickupDate: getISODateOffset(0),
-                    pickupTime: 'সকাল ১০টা - ১২টা',
-                    items: 'থ্রি-পিস সেট',
-                    notes: 'Telegram অ্যালার্ট টেস্ট মেসেজ'
-                });
-                showToast(ok ? 'Telegram টেস্ট মেসেজ পাঠানো হয়েছে!' : 'Telegram মেসেজ পাঠানো যায়নি। Token/Chat ID চেক করুন।');
+                showToast('সেটিংস ও পরিচিতি সেভ হয়েছে!');
             });
 
             applySettingsToDOM();
             initCustomerControls();
-            initVoucherBuilderControls();
+            initVoucherBuilder();
             checkUrlDeepLink();
-            refreshHomeLiveStatus();
             initFirebaseListeners();
             initAutoHeaderLocationIfPermitted();
+            updateNotifPrefsUI();
+            renderNotificationBadgesAndBanners();
+            refreshHomeLiveStatus();
+            renderAdminAccounts();
         })();
     </script>
+	<script>
+	if ('serviceWorker' in navigator) {
+	  window.addEventListener('load', () => {
+	    navigator.serviceWorker.register('/ghoroa-selai-seba/sw.js?v=2');
+	  });
+	}
+	</script>
 </body>
 </html>
