@@ -273,29 +273,29 @@
 				    </div>
 				</div>
 
-                <!-- Dual Request Actions: Service Area + Pick-up Form Button + Call Button -->
-				<div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch">
-				    <button type="button" id="btn-toggle-service-area" class="w-full h-11 sm:h-12 px-4 rounded-full bg-white border border-slate-500 hover:border-[#1e3a5f] text-[#1e3a5f] text-xs sm:text-sm font-bold cursor-pointer transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
-				        <svg class="w-4 h-4 text-[#1e3a5f] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-				            <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/>
-				        </svg>
-				        <span class="leading-normal">আমাদের সার্ভিস এরিয়া দেখুন</span>
-				    </button>
-				
-				    <button type="button" id="btn-toggle-pickup" class="w-full h-11 sm:h-12 px-4 rounded-full bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition whitespace-nowrap">
-				        <svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-				            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
-				        </svg>
-				        <span>ফরম পূরণ করে অর্ডার করুন</span>
-				    </button>
-				
-				    <a id="home-btn-call" href="tel:01601499664" class="w-full h-11 sm:h-12 px-4 rounded-full bg-white border border-rose-700 hover:bg-rose-50/50 text-rose-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition whitespace-nowrap">
-				        <svg class="w-4 h-4 text-rose-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-				            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
-				        </svg>
-				        <span id="home-call-label">কল করে অর্ডার করুন</span>
-				    </a>
-				</div>
+                <!-- Dual Request Actions: Pick-up Form Button + Call Button -->
+                <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+					<button type="button" id="btn-toggle-service-area" class="w-fit mx-auto px-4 py-2 rounded-full border border-amber-600 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold cursor-pointer transition inline-flex items-center justify-center gap-1.5 shadow-2xs">
+					    <svg class="w-4 h-4 text-amber-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+					        <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317.159.69.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/>
+					    </svg>
+					    <span class="leading-normal"> আমাদের সার্ভিস এরিয়া দেখুন </span>
+					</button>
+					
+					<button type="button" id="btn-toggle-pickup" class="w-full flex items-center justify-center gap-2 bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold text-sm sm:text-base py-3.5 px-5 rounded-xl cursor-pointer transition shadow-sm">
+					    <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+					        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
+					    </svg>
+					    <span>ফরম পূরণ করে অর্ডার করুন</span>
+					</button>
+					
+					<a id="home-btn-call" href="tel:01601499664" class="w-full flex items-center justify-center gap-2 border-2 border-emerald-700 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-bold text-sm sm:text-base py-3.5 px-5 rounded-xl transition shadow-sm">
+					    <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+					        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+					    </svg>
+					    <span id="home-call-label">কল করে অর্ডার করুন</span>
+					</a>
+                </div>
             </div>
 
 			<!-- Service Area Popover / Drawer (Accessible from ANY customer tab & automatically switches to homepage) -->
@@ -1714,142 +1714,141 @@
             }
 
             function updateHeaderLocationBadge(displayArea) {
-                const headerBtn = document.getElementById('btn-header-current-location');
-                const labelEl = document.getElementById('header-loc-label');
-                const badgeEl = document.getElementById('header-loc-area-badge');
-                if (!badgeEl || !displayArea) return;
-                if (labelEl) {
-                    labelEl.textContent = '';
-                    labelEl.classList.add('hidden');
-                }
-                if (headerBtn) {
-                    headerBtn.classList.remove('border', 'border-rose-600', 'bg-rose-50', 'hover:bg-rose-100', 'px-2.5', 'sm:px-3', 'py-1.5', 'rounded-xl');
-                    headerBtn.classList.add('bg-transparent', 'border-0', 'px-1', 'py-1');
-                }
-                badgeEl.textContent = displayArea;
-                badgeEl.title = displayArea;
-                badgeEl.classList.remove('hidden');
-            }
+				const headerBtn = document.getElementById('btn-header-current-location');
+				const labelEl = document.getElementById('header-loc-label');
+				const badgeEl = document.getElementById('header-loc-area-badge');
+				if (!badgeEl || !displayArea) return;
+				if (labelEl) {
+					labelEl.textContent = '';
+					labelEl.classList.add('hidden');
+				}
+				if (headerBtn) {
+					headerBtn.classList.remove('border', 'border-rose-600', 'bg-rose-50', 'hover:bg-rose-100', 'px-2.5', 'sm:px-3', 'py-1.5', 'rounded-xl');
+					headerBtn.classList.add('bg-transparent', 'border-0', 'px-1', 'py-1');
+				}
+				badgeEl.textContent = displayArea;
+				badgeEl.title = displayArea;
+				badgeEl.classList.remove('hidden');
+			}
 
-            function startHeaderLiveWatchPosition(showNotification = false) {
-                if (!navigator.geolocation) return;
-                if (headerWatchId !== null) {
-                    navigator.geolocation.clearWatch(headerWatchId);
-                    headerWatchId = null;
-                }
-                const labelEl = document.getElementById('header-loc-label');
-                const badgeEl = document.getElementById('header-loc-area-badge');
-                const hasDetectedAlready = badgeEl && !badgeEl.classList.contains('hidden');
-                if (labelEl && !hasDetectedAlready) labelEl.textContent = 'খুঁজছে...';
+			function startHeaderLiveWatchPosition(showNotification = false) {
+				if (!navigator.geolocation) return;
+				if (headerWatchId !== null) {
+					navigator.geolocation.clearWatch(headerWatchId);
+					headerWatchId = null;
+				}
+				const labelEl = document.getElementById('header-loc-label');
+				const badgeEl = document.getElementById('header-loc-area-badge');
+				const hasDetectedAlready = badgeEl && !badgeEl.classList.contains('hidden');
+				if (labelEl && !hasDetectedAlready) labelEl.textContent = 'খুঁজছে...';
 
-                headerWatchId = navigator.geolocation.watchPosition(async pos => {
-                    const lat = Number(pos.coords.latitude.toFixed(6));
-                    const lng = Number(pos.coords.longitude.toFixed(6));
-                    const gpsUrl = buildGoogleMapsUrl(lat, lng);
-                    currentCustomerGps = { gpsLat: lat, gpsLng: lng, gpsUrl };
+				navigator.geolocation.getCurrentPosition(async pos => {
+					const lat = Number(pos.coords.latitude.toFixed(6));
+					const lng = Number(pos.coords.longitude.toFixed(6));
+					const gpsUrl = buildGoogleMapsUrl(lat, lng);
+					currentCustomerGps = { gpsLat: lat, gpsLng: lng, gpsUrl };
 
-                    const detectedAreaLabel = await resolveAreaNameFromCoords(lat, lng);
-                    const displayArea = detectedAreaLabel || `${lat.toFixed(2)}, ${lng.toFixed(2)}`;
-                    const prevBadgeText = document.getElementById('header-loc-area-badge')?.textContent || '';
+					const detectedAreaLabel = await resolveAreaNameFromCoords(lat, lng);
+					const displayArea = detectedAreaLabel || `${lat.toFixed(2)}, ${lng.toFixed(2)}`;
+					const prevBadgeText = document.getElementById('header-loc-area-badge')?.textContent || '';
 
-                    updateHeaderLocationBadge(displayArea);
+					updateHeaderLocationBadge(displayArea);
 
-                    const addrInput = document.getElementById('cust-address');
-                    if (addrInput && detectedAreaLabel) {
-                        const curVal = addrInput.value.trim();
-                        if (!curVal) {
-                            addrInput.value = detectedAreaLabel + ', ';
-                        } else if (!curVal.includes(detectedAreaLabel)) {
-                            addrInput.value = `${detectedAreaLabel}, ${curVal}`;
-                        }
-                    }
+					const addrInput = document.getElementById('cust-address');
+					if (addrInput && detectedAreaLabel) {
+						const curVal = addrInput.value.trim();
+						if (!curVal) {
+							addrInput.value = detectedAreaLabel + ', ';
+						} else if (!curVal.includes(detectedAreaLabel)) {
+							addrInput.value = `${detectedAreaLabel}, ${curVal}`;
+						}
+					}
 
-                    if (showNotification || (prevBadgeText && prevBadgeText !== displayArea)) {
-                        showToast(detectedAreaLabel ? `বর্তমান এলাকা: ${detectedAreaLabel}` : 'বর্তমান লোকেশন আপডেট হয়েছে!');
-                    }
-                }, () => {
-                    const isBadgeHidden = !badgeEl || badgeEl.classList.contains('hidden');
-                    if (labelEl && isBadgeHidden) {
-                        labelEl.classList.remove('hidden');
-                        labelEl.textContent = 'লোকেশন';
-                    }
-                }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 });
-            }
+					if (showNotification || (prevBadgeText && prevBadgeText !== displayArea)) {
+						showToast(detectedAreaLabel ? `বর্তমান এলাকা: ${detectedAreaLabel}` : 'বর্তমান লোকেশন আপডেট হয়েছে!');
+					}
+				}, () => {
+					const isBadgeHidden = !badgeEl || badgeEl.classList.contains('hidden');
+					if (labelEl && isBadgeHidden) {
+						labelEl.classList.remove('hidden');
+						labelEl.textContent = 'লোকেশন';
+					}
+				}, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+			}
 
-            function initAutoHeaderLocationIfPermitted() {
-                if (!navigator.geolocation) return;
-                if (navigator.permissions && typeof navigator.permissions.query === 'function') {
-                    navigator.permissions.query({ name: 'geolocation' }).then(status => {
-                        if (status.state === 'granted') {
-                            startHeaderLiveWatchPosition(false);
-                        }
-                        status.onchange = () => {
-                            if (status.state === 'granted') {
-                                startHeaderLiveWatchPosition(false);
-                            }
-                        };
-                    }).catch(() => {});
-                }
-            }
+			function initAutoHeaderLocationIfPermitted() {
+				if (!navigator.geolocation) return;
+				if (navigator.permissions && typeof navigator.permissions.query === 'function') {
+					navigator.permissions.query({ name: 'geolocation' }).then(status => {
+						if (status.state === 'granted') {
+							startHeaderLiveWatchPosition(false);
+						}
+						status.onchange = () => {
+							if (status.state === 'granted') {
+								startHeaderLiveWatchPosition(false);
+							}
+						};
+					}).catch(() => {});
+				}
+			}
 
-            function detectAndFillCurrentLocation(triggerBtnEl, openPickupDrawerAfter = false) {
-                if (!navigator.geolocation) {
-                    showToast('আপনার ব্রাউজারে লোকেশন সুবিধা নেই।');
-                    return;
-                }
-                const isHeaderTrigger = triggerBtnEl && triggerBtnEl.id === 'btn-header-current-location';
-                if (isHeaderTrigger) {
-                    startHeaderLiveWatchPosition(true);
-                    return;
-                }
+			function detectAndFillCurrentLocation(triggerBtnEl, openPickupDrawerAfter = false) {
+				if (!navigator.geolocation) {
+					showToast('আপনার ব্রাউজারে লোকেশন সুবিধা নেই।');
+					return;
+				}
+				const isHeaderTrigger = triggerBtnEl && triggerBtnEl.id === 'btn-header-current-location';
+				if (isHeaderTrigger) {
+					startHeaderLiveWatchPosition(true);
+					return;
+				}
 
-                const origBtnHtml = triggerBtnEl ? triggerBtnEl.innerHTML : '';
-                if (triggerBtnEl) {
-                    triggerBtnEl.disabled = true;
-                    triggerBtnEl.textContent = 'লোকেশন নেওয়া হচ্ছে...';
-                }
+				const origBtnHtml = triggerBtnEl ? triggerBtnEl.innerHTML : '';
+				if (triggerBtnEl) {
+					triggerBtnEl.disabled = true;
+					triggerBtnEl.textContent = 'লোকেশন নেওয়া হচ্ছে...';
+				}
 
-                navigator.geolocation.getCurrentPosition(async pos => {
-                    const lat = Number(pos.coords.latitude.toFixed(6));
-                    const lng = Number(pos.coords.longitude.toFixed(6));
-                    const gpsUrl = buildGoogleMapsUrl(lat, lng);
-                    currentCustomerGps = { gpsLat: lat, gpsLng: lng, gpsUrl };
+				navigator.geolocation.getCurrentPosition(async pos => {
+					const lat = Number(pos.coords.latitude.toFixed(6));
+					const lng = Number(pos.coords.longitude.toFixed(6));
+					const gpsUrl = buildGoogleMapsUrl(lat, lng);
+					currentCustomerGps = { gpsLat: lat, gpsLng: lng, gpsUrl };
 
-                    const detectedAreaLabel = await resolveAreaNameFromCoords(lat, lng);
-                    const displayArea = detectedAreaLabel || `${lat.toFixed(2)}, ${lng.toFixed(2)}`;
-                    updateHeaderLocationBadge(displayArea);
-                    startHeaderLiveWatchPosition(false);
+					const detectedAreaLabel = await resolveAreaNameFromCoords(lat, lng);
+					const displayArea = detectedAreaLabel || `${lat.toFixed(2)}, ${lng.toFixed(2)}`;
+					updateHeaderLocationBadge(displayArea);
 
-                    if (openPickupDrawerAfter) {
-                        switchPublicView('view-home');
-                        const drawer = document.getElementById('pickup-form-drawer');
-                        if (drawer) drawer.classList.remove('hidden');
-                    }
+					if (openPickupDrawerAfter) {
+						switchPublicView('view-home');
+						const drawer = document.getElementById('pickup-form-drawer');
+						if (drawer) drawer.classList.remove('hidden');
+					}
 
-                    const addrInput = document.getElementById('cust-address');
-                    if (addrInput && detectedAreaLabel) {
-                        const curVal = addrInput.value.trim();
-                        if (!curVal) {
-                            addrInput.value = detectedAreaLabel + ', ';
-                        } else if (!curVal.includes(detectedAreaLabel)) {
-                            addrInput.value = `${detectedAreaLabel}, ${curVal}`;
-                        }
-                        if (openPickupDrawerAfter) addrInput.focus();
-                    }
+					const addrInput = document.getElementById('cust-address');
+					if (addrInput && detectedAreaLabel) {
+						const curVal = addrInput.value.trim();
+						if (!curVal) {
+							addrInput.value = detectedAreaLabel + ', ';
+						} else if (!curVal.includes(detectedAreaLabel)) {
+							addrInput.value = `${detectedAreaLabel}, ${curVal}`;
+						}
+						if (openPickupDrawerAfter) addrInput.focus();
+					}
 
-                    if (triggerBtnEl) {
-                        triggerBtnEl.disabled = false;
-                        if (origBtnHtml) triggerBtnEl.innerHTML = origBtnHtml;
-                    }
-                    showToast(detectedAreaLabel ? `বর্তমান এলাকা: ${detectedAreaLabel}` : 'বর্তমান লোকেশন শনাক্ত হয়েছে!');
-                }, () => {
-                    if (triggerBtnEl) {
-                        triggerBtnEl.disabled = false;
-                        if (origBtnHtml) triggerBtnEl.innerHTML = origBtnHtml;
-                    }
-                    showToast('লোকেশন অনুমতি দিন অথবা ঠিকানা লিখে দিন।');
-                }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
-            }
+					if (triggerBtnEl) {
+						triggerBtnEl.disabled = false;
+						if (origBtnHtml) triggerBtnEl.innerHTML = origBtnHtml;
+					}
+					showToast(detectedAreaLabel ? `বর্তমান এলাকা: ${detectedAreaLabel}` : 'বর্তমান লোকেশন শনাক্ত হয়েছে!');
+				}, () => {
+					if (triggerBtnEl) {
+						triggerBtnEl.disabled = false;
+						if (origBtnHtml) triggerBtnEl.innerHTML = origBtnHtml;
+					}
+					showToast('লোকেশন অনুমতি দিন অথবা ঠিকানা লিখে দিন।');
+				}, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
+			}
 
             function escapeHtmlForTelegram(str) {
                 return String(str || '')
