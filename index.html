@@ -4886,6 +4886,40 @@
             </div>
         </div>
     </div>
-
+	
+	<!-- =====================================================================
+         CODING SECURITY
+    ====================================================================== -->
+	<script>
+	  // IIFE (Immediately Invoked Function Expression) ব্যবহার করা হয়েছে
+	  // যাতে ভেতরের ভেরিয়েবলগুলো গ্লোবাল স্কোপে ছড়িয়ে না পড়ে এবং অন্য কোডের সাথে কনফ্লিক্ট না করে
+	  (function () {
+	    // ১. রাইট-ক্লিক (Context Menu) নিয়ন্ত্রণ
+	    document.addEventListener("contextmenu", function (e) {
+	      // ইউজার যদি INPUT বা TEXTAREA বক্সে রাইট-ক্লিক করে, তবে স্বাভাবিক মেনু কাজ করবে
+	      // অন্য জায়গায় রাইট-ক্লিক করলে ব্রাউজারের ডিফল্ট মেনু বন্ধ থাকবে
+	      if (!["INPUT", "TEXTAREA"].includes(e.target.tagName)) {
+	        e.preventDefault();
+	      }
+	    });
+	
+	    // ২. কিবোর্ড শর্টকাট ব্লক করা (DevTools, View Source, Save Page)
+	    document.addEventListener("keydown", function (e) {
+	      // বড় হাতের অক্ষরে রূপান্তর করা হয়েছে যাতে ছোট বা বড় হাতের (i/I, u/U) উভয় ক্ষেত্রেই কাজ করে
+	      const key = e.key.toUpperCase();
+	
+	      // Windows/Linux-এর জন্য Ctrl এবং Mac-এর জন্য Command (metaKey) ধরা হয়েছে
+	      const ctrlOrCmd = e.ctrlKey || e.metaKey;
+	
+	      if (
+	        e.key === "F12" || // F12 চাপলে DevTools খোলার চেষ্টা আটকাবে
+	        (ctrlOrCmd && e.shiftKey && ["I", "J", "C"].includes(key)) || // Ctrl+Shift+I / J / C (Inspect / Console / Element picker)
+	        (ctrlOrCmd && ["U", "S"].includes(key)) // Ctrl+U (View Page Source) এবং Ctrl+S (Save Page)
+	      ) {
+	        e.preventDefault();
+	      }
+	    });
+	  })();
+	</script>
 </body>
 </html>
