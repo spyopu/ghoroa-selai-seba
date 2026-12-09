@@ -4838,14 +4838,12 @@
 
                 renderCustomerReviews();
                 if (firebaseReady && db) {
-                    db.ref(`${ROOT_PATH}/reviews`).on('value', snap => {
-                        if (snap.val()) {
-                            reviewsMap = Object.assign({}, reviewsMap || {}, snap.val());
-                            writeCache(REVIEWS_CACHE_KEY, reviewsMap);
-                            renderCustomerReviews();
-                        }
-                    }, () => {});
-                }
+				    db.ref(`${ROOT_PATH}/reviews`).on('value', snap => {
+				        reviewsMap = snap.val() || {};
+				        writeCache(REVIEWS_CACHE_KEY, reviewsMap);
+				        renderCustomerReviews();
+				    }, () => {});
+				}
             }
 
             initFirebaseListeners();
