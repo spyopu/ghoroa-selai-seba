@@ -479,7 +479,7 @@
 				    </button>
 				
 				    <!-- Button 2: Pick-up Form -->
-				    <button type="button" id="btn-toggle-pickup" class="w-full min-w-0 h-11 sm:h-12 px-2.5 sm:px-4 rounded-full bg-[#be123c] border-2 border-[#be123c] hover:bg-rose-800 hover:border-rose-800 hover:text-white active:scale-[0.98] text-white text-[11px] sm:text-sm font-bold cursor-pointer transition-all duration-150 inline-flex items-center justify-center gap-1.5 shadow-sm whitespace-nowrap group">
+				    <button type="button" id="btn-toggle-pickup" class="w-full min-w-0 h-11 sm:h-12 px-2.5 sm:px-4 rounded-full bg-[#1e3a5f] border-2 border-[#1e3a5f] hover:bg-[#be123c] hover:border-[#be123c] hover:text-white active:scale-[0.98] text-white text-[11px] sm:text-sm font-bold cursor-pointer transition-all duration-150 inline-flex items-center justify-center gap-1.5 shadow-sm whitespace-nowrap group">
 				        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
 				            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
 				        </svg>
@@ -495,7 +495,7 @@
 				    </button>
 				
 				    <!-- Button 4: Call Button -->
-				    <a id="home-btn-call" href="tel:01601499664" class="w-full min-w-0 h-11 sm:h-12 px-2.5 sm:px-4 rounded-full bg-rose-600 border-2 border-rose-700 hover:bg-rose-700 hover:border-rose-800 hover:text-white active:scale-[0.98] text-white font-bold text-[11px] sm:text-sm flex items-center justify-center gap-1.5 transition-all duration-150 whitespace-nowrap group">
+				    <a id="home-btn-call" href="tel:01601499664" class="w-full min-w-0 h-11 sm:h-12 px-2.5 sm:px-4 rounded-full bg-rose-50 border border-[#be123c] hover:bg-[#be123c] hover:border-[#be123c] hover:text-white active:scale-[0.98] text-[#be123c] font-bold text-[11px] sm:text-sm flex items-center justify-center gap-1.5 transition-all duration-150 whitespace-nowrap group">
 				        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#be123c] group-hover:text-white transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
 				            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
 				        </svg>
@@ -3774,29 +3774,50 @@
             }
 
             let clickTimes = [];
-            document.getElementById('secret-admin-trigger').addEventListener('click', () => {
-                const now = Date.now();
-                clickTimes.push(now);
-                clickTimes = clickTimes.filter(t => now - t < 2000);
-                if (clickTimes.length >= 4) {
-                    clickTimes = [];
-                    openPinModal({
-                        title: 'অ্যাডমিন প্যানেল লগইন',
-                        desc: 'অ্যাডমিন প্যানেলে প্রবেশ করতে PIN দিন:',
-                        btnText: 'প্রবেশ করুন',
-                        onVerified: () => {
-                            document.getElementById('customer-view').classList.add('hidden');
-                            document.getElementById('public-bottom-nav').classList.add('hidden');
-                            document.getElementById('admin-view').classList.remove('hidden');
-                            renderAllAdmin();
-                            showToast('অ্যাডমিন প্যানেল আনলক হয়েছে');
-                        }
-                    });
-                }
-            });
+			let modalOpenedAt = 0;
 
-            document.getElementById('close-pin-modal').addEventListener('click', closePinModal);
-            pinModal.addEventListener('click', e => { if (e.target === pinModal) closePinModal(); });
+			document.getElementById('secret-admin-trigger').addEventListener('click', (e) => {
+				e.preventDefault();
+				e.stopPropagation();
+
+				const now = Date.now();
+				const isModalVisible = typeof pinModal !== 'undefined' && !pinModal.classList.contains('hidden');
+
+				if (isModalVisible || (now - modalOpenedAt < 600)) {
+					return;
+				}
+
+				clickTimes.push(now);
+				clickTimes = clickTimes.filter(t => now - t < 2000);
+
+				if (clickTimes.length >= 4) {
+					clickTimes = [];
+					modalOpenedAt = now;
+
+					openPinModal({
+						title: 'অ্যাডমিন প্যানেল লগইন',
+						desc: 'অ্যাডমিন প্যানেলে প্রবেশ করতে PIN দিন:',
+						btnText: 'প্রবেশ করুন',
+						onVerified: () => {
+							document.getElementById('customer-view').classList.add('hidden');
+							document.getElementById('public-bottom-nav').classList.add('hidden');
+							document.getElementById('admin-view').classList.remove('hidden');
+							renderAllAdmin();
+							showToast('অ্যাডমিন প্যানেল আনলক হয়েছে');
+						}
+					});
+				}
+			});
+
+			// শুধু X / Close বাটনে ক্লিক করলে মোডাল বন্ধ হবে; স্ক্রিনে ক্লিক করলে বন্ধ হবে না
+			document.getElementById('close-pin-modal').addEventListener('click', closePinModal);
+
+			// ঐচ্ছিক: Escape চাপলে মোডাল বন্ধ করতে চাইলে
+			document.addEventListener('keydown', (e) => {
+				if (e.key === 'Escape' && typeof pinModal !== 'undefined' && !pinModal.classList.contains('hidden')) {
+					closePinModal();
+				}
+			});
 
             document.getElementById('pin-form').addEventListener('submit', e => {
                 e.preventDefault();
