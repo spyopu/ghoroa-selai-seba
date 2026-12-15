@@ -1355,7 +1355,7 @@
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold mb-1 text-[#1e3a5f]" for="vc-notes">Required Notes (বিশেষ মাপ / গলা / হাতা / সেলাই নোট)</label>
+                    <label class="block text-xs font-bold mb-1 text-[#1e3a5f]" for="vc-notes">বিশেষ নোট</label>
                     <textarea id="vc-notes" rows="2" placeholder="কাস্টমারের বিশেষ কোনো নির্দেশনা বা মাপের নোট থাকলে এখানে লিখুন..." class="w-full border rounded-lg px-3 py-2 text-sm"></textarea>
                 </div>
                 <button type="submit" id="btn-save-voucher" class="w-full bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold py-3.5 px-5 rounded-xl text-sm sm:text-base cursor-pointer">Due Voucher সেভ ও জেনারেট করুন</button>
@@ -1591,7 +1591,7 @@
                     <p><strong>ভাউচার নং:</strong> <span id="vm-id" class="text-indigo-900 font-bold">-</span></p>
                     <p><strong>তারিখ ও সময়:</strong> <span id="vm-created">-</span></p>
                     <p><strong>সম্ভাব্য ডেলিভারি:</strong> <span id="vm-delivery" class="font-bold text-sky-800">-</span></p>
-                    <p><strong>অর্ডার মাধ্যম:</strong> <span id="vm-order-source-badge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#e6eef6] text-[#1e3a5f]">🌐 Browser Web</span></p>
+                    <p><strong>অর্ডার মাধ্যম:</strong> <span id="vm-order-source-badge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#e6eef6] text-[#1e3a5f]">🌐</span></p>
                 </div>
                 <div class="space-y-0.5">
                     <p><strong>কাস্টমার:</strong> <span id="vm-name">-</span></p>
@@ -1695,7 +1695,7 @@
                 return {
                     isApp,
                     code: isApp ? 'INSTALLED_APP' : 'BROWSER_WEB',
-                    label: isApp ? '📲 Installed App' : '🌐 Browser Web',
+                    label: isApp ? '📲' : '🌐',
                     badgeClass: isApp
                         ? 'bg-emerald-50 text-emerald-800 border border-emerald-600/50'
                         : 'bg-slate-100 text-slate-700 border border-slate-300'
@@ -4192,7 +4192,7 @@
                                    <span>📋</span>
                                    <span>ম্যাপ লিংক কপি</span>
                                </button>
-                               <span class="text-[11px] font-mono text-slate-600">(${Number(r.gpsLat).toFixed(5)}, ${Number(r.gpsLng).toFixed(5)})</span>
+                              
                            </div>`
                         : `<p class="text-[11px] text-slate-500 mt-1">GPS লোকেশন যুক্ত করা হয়নি</p>`;
 
