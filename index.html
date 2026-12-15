@@ -1643,6 +1643,28 @@
         </div>
     </div>
 
+    <!-- Exit Confirmation Modal -->
+    <div id="exitConfirmModal" class="hidden fixed inset-0 z-[60] bg-slate-950/65 flex items-center justify-center p-4 no-print">
+        <div class="bg-white border-2 border-[#1e3a5f] rounded-2xl max-w-xs w-full p-5 shadow-2xl text-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center mx-auto text-xl font-bold">
+                !
+            </div>
+            <h3 class="text-base font-bold text-[#1e3a5f]">অ্যাপ থেকে বের হতে চান?</h3>
+    
+            <div class="flex gap-2.5 pt-1">
+                <button type="button" onclick="window.__closeExitModal()" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer transition">
+                    থাকুন
+                </button>
+                <button type="button" onclick="window.__confirmAppExit()" class="flex-1 py-2.5 px-3 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold cursor-pointer transition">
+                    বের হোন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    // =================================================================
+    // javascript part
+    // =================================================================
     <script>
         (function () {
             'use strict';
@@ -5753,5 +5775,116 @@
             }
         })();
     </script>
+
+    <!-- =====================================================================
+         <!-- Exit Confirmation Modal -->
+    ====================================================================== -->
+    <script>
+    (function () {
+    'use strict';
+
+    let allowAppExit = false;
+
+    const MODAL_IDS = [
+        'exitConfirmModal',
+        'pin-modal',
+        'edit-voucher-modal',
+        'delivery-confirm-modal',
+        'admin-pickup-time-modal',
+        'order-success-modal',
+        'app-install-offer-modal',
+        'all-reviews-modal',
+        'voucher-modal'
+    ];
+
+    function initExitGuard() {
+        try {
+            if (!history.state || !history.state.ddExitGuard) {
+                history.pushState({ ddExitGuard: true }, '', window.location.href);
+            }
+        } catch (e) {}
+    }
+
+    window.addEventListener('load', initExitGuard);
+    document.addEventListener('click', initExitGuard, { once: true });
+
+    window.addEventListener('popstate', function () {
+        if (allowAppExit) return;
+
+        let closedAnyModal = false;
+
+        for (const id of MODAL_IDS) {
+            const el = document.getElementById(id);
+            if (!el) continue;
+
+            const isVisible = !el.classList.contains('hidden') && window.getComputedStyle(el).display !== 'none';
+            if (isVisible) {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+                closedAnyModal = true;
+                break; // একবারে একটি মোডাল বন্ধ করবে
+            }
+        }
+
+        // খোলা ড্রয়ার থাকলে সেগুলোও বন্ধ করে দিবে
+        if (!closedAnyModal) {
+            const notifDrawer = document.getElementById('notif-alert-drawer');
+            const serviceBox = document.getElementById('service-area-box');
+            const pickupBox = document.getElementById('pickup-form-drawer');
+            const reviewBox = document.getElementById('review-drawer');
+
+            if (notifDrawer && !notifDrawer.classList.contains('hidden')) {
+                notifDrawer.classList.add('hidden');
+                closedAnyModal = true;
+            } else if (serviceBox && !serviceBox.classList.contains('hidden')) {
+                serviceBox.classList.add('hidden');
+                closedAnyModal = true;
+            } else if (reviewBox && !reviewBox.classList.contains('hidden')) {
+                reviewBox.classList.add('hidden');
+                closedAnyModal = true;
+            } else if (pickupBox && !pickupBox.classList.contains('hidden')) {
+                pickupBox.classList.add('hidden');
+                closedAnyModal = true;
+            }
+        }
+
+        initExitGuard();
+
+        if (!closedAnyModal) {
+            const exitModal = document.getElementById('exitConfirmModal');
+            if (exitModal) {
+                exitModal.classList.remove('hidden');
+                exitModal.classList.add('flex');
+            }
+        }
+    });
+
+    window.__closeExitModal = function () {
+        const exitModal = document.getElementById('exitConfirmModal');
+        if (exitModal) {
+            exitModal.classList.add('hidden');
+            exitModal.classList.remove('flex');
+        }
+        initExitGuard();
+    };
+
+    window.__confirmAppExit = function () {
+        allowAppExit = true;
+        const exitModal = document.getElementById('exitConfirmModal');
+        if (exitModal) {
+            exitModal.classList.add('hidden');
+            exitModal.classList.remove('flex');
+        }
+        try {
+            window.close();
+        } catch (e) {}
+        setTimeout(() => {
+            try {
+                history.go(-2);
+            } catch (e) {}
+        }, 80);
+    };
+})();
+</script>
 </body>
 </html>
