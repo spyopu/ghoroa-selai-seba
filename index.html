@@ -3921,70 +3921,146 @@
             const pinTitle = document.getElementById('pin-modal-title');
             const pinDesc = document.getElementById('pin-modal-desc');
             const pinSubmitBtn = document.getElementById('pin-submit-btn');
+            
             let pinModalMode = 'LOGIN';
-
+            let pinModalOpenedAt = 0;
+            
+            function isPinModalOpen() {
+                return pinModal && !pinModal.classList.contains('hidden');
+            }
+            
             function openPinModal(mode = 'LOGIN', customDesc = '', onVerified = null) {
+                if (!pinModal) return;
+            
                 pinModalMode = mode;
                 pendingDeleteCallback = typeof onVerified === 'function' ? onVerified : null;
-                pinError.classList.add('hidden');
-                pinInput.value = '';
+                if (pinError) pinError.classList.add('hidden');
+                if (pinInput) pinInput.value = '';
+            
                 if (mode === 'DELETE_CONFIRM') {
-                    pinTitle.innerHTML = `<svg class="w-4 h-4 text-rose-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg><span>ডিলিট কনফার্ম করতে PIN দিন</span>`;
-                    pinDesc.textContent = customDesc || 'রেকর্ডটি স্থায়ীভাবে ডিলিট করতে অ্যাডমিন PIN লিখুন:';
-                    pinSubmitBtn.textContent = 'PIN যাচাই ও ডিলিট করুন';
-                    pinSubmitBtn.className = 'w-full bg-rose-700 hover:bg-rose-800 text-white font-bold py-2.5 rounded-lg cursor-pointer';
+                    if (pinTitle) {
+                        pinTitle.innerHTML = `<svg class="w-4 h-4 text-rose-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg><span>ডিলিট কনফার্ম করতে PIN দিন</span>`;
+                    }
+                    if (pinDesc) {
+                        pinDesc.textContent = customDesc || 'রেকর্ডটি স্থায়ীভাবে ডিলিট করতে অ্যাডমিন PIN লিখুন:';
+                    }
+                    if (pinSubmitBtn) {
+                        pinSubmitBtn.textContent = 'PIN যাচাই ও ডিলিট করুন';
+                        pinSubmitBtn.className = 'w-full bg-rose-700 hover:bg-rose-800 text-white font-bold py-2.5 rounded-lg cursor-pointer';
+                    }
                 } else {
-                    pinTitle.innerHTML = `<svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg><span>অ্যাডমিন প্যানেল লগইন</span>`;
-                    pinDesc.textContent = 'অ্যাডমিন প্যানেলে প্রবেশ করতে PIN দিন:';
-                    pinSubmitBtn.textContent = 'প্রবেশ করুন';
-                    pinSubmitBtn.className = 'w-full bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold py-2.5 rounded-lg cursor-pointer';
+                    if (pinTitle) {
+                        pinTitle.innerHTML = `<svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg><span>অ্যাডমিন প্যানেল লগইন</span>`;
+                    }
+                    if (pinDesc) {
+                        pinDesc.textContent = 'অ্যাডমিন প্যানেলে প্রবেশ করতে PIN দিন:';
+                    }
+                    if (pinSubmitBtn) {
+                        pinSubmitBtn.textContent = 'প্রবেশ করুন';
+                        pinSubmitBtn.className = 'w-full bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold py-2.5 rounded-lg cursor-pointer';
+                    }
                 }
+            
+                pinModalOpenedAt = Date.now();
                 pinModal.classList.remove('hidden');
                 pinModal.classList.add('flex');
-                setTimeout(() => pinInput.focus(), 50);
+            
+                setTimeout(() => {
+                    if (isPinModalOpen() && pinInput) {
+                        pinInput.focus({ preventScroll: true });
+                    }
+                }, 60);
             }
-
+            
             function closePinModal() {
+                if (!pinModal) return;
                 pinModal.classList.add('hidden');
                 pinModal.classList.remove('flex');
-                pinInput.value = '';
-                pinError.classList.add('hidden');
+                if (pinInput) pinInput.value = '';
+                if (pinError) pinError.classList.add('hidden');
                 pendingDeleteCallback = null;
                 pinModalMode = 'LOGIN';
             }
-
+            
             let secretClicks = 0;
             let secretTimer = null;
-            document.getElementById('secret-admin-trigger').addEventListener('click', () => {
-                secretClicks++;
-                clearTimeout(secretTimer);
-                secretTimer = setTimeout(() => { secretClicks = 0; }, 1200);
-                if (secretClicks >= 4) {
-                    secretClicks = 0;
-                    openPinModal('LOGIN');
-                }
-            });
-
-            document.getElementById('close-pin-modal').addEventListener('click', closePinModal);
-            pinModal.addEventListener('click', e => { if (e.target === pinModal) closePinModal(); });
-
-            document.getElementById('pin-form').addEventListener('submit', async e => {
-                e.preventDefault();
-                if (pinInput.value.trim() === String(appSettings.pin || '1234')) {
-                    if (pinModalMode === 'DELETE_CONFIRM') {
-                        const cb = pendingDeleteCallback;
-                        closePinModal();
-                        if (typeof cb === 'function') await cb();
-                        return;
+            const secretTrigger = document.getElementById('secret-admin-trigger');
+            
+            if (secretTrigger) {
+                secretTrigger.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+            
+                    // মোডাল ইতিমধ্যে খোলা থাকলে অতিরিক্ত ক্লিক কোনো রিসেট বা বন্ধ করার কাজ করবে না
+                    if (isPinModalOpen()) return;
+            
+                    secretClicks++;
+                    clearTimeout(secretTimer);
+                    secretTimer = setTimeout(() => {
+                        secretClicks = 0;
+                    }, 1500);
+            
+                    if (secretClicks >= 4) {
+                        secretClicks = 0;
+                        clearTimeout(secretTimer);
+                        openPinModal('LOGIN');
                     }
+                });
+            }
+            
+            const closePinModalBtn = document.getElementById('close-pin-modal');
+            if (closePinModalBtn) {
+                closePinModalBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
                     closePinModal();
-                    enterAdminPanel();
-                } else {
-                    pinError.classList.remove('hidden');
-                    pinInput.select();
+                });
+            }
+            
+            if (pinModal) {
+                // মোডালের ভেতরে ক্লিক করলে ব্যাকড্রপে গিয়ে ভুলবশত বন্ধ হওয়া আটকায়
+                const pinModalCard = pinModal.querySelector(':scope > div');
+                if (pinModalCard) {
+                    pinModalCard.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                    });
                 }
-            });
-
+            
+                pinModal.addEventListener('click', (e) => {
+                    // খোলার পর প্রথম ২৫০ms-এর ভেতর পড়া residual click ইগনোর করবে
+                    if (Date.now() - pinModalOpenedAt < 250) return;
+                    if (e.target === pinModal) {
+                        closePinModal();
+                    }
+                });
+            }
+            
+            const pinForm = document.getElementById('pin-form');
+            if (pinForm) {
+                pinForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const enteredPin = pinInput ? pinInput.value.trim() : '';
+                    const expectedPin = String((typeof appSettings !== 'undefined' && appSettings.pin) || '1234');
+            
+                    if (enteredPin === expectedPin) {
+                        if (pinModalMode === 'DELETE_CONFIRM') {
+                            const cb = pendingDeleteCallback;
+                            closePinModal();
+                            if (typeof cb === 'function') await cb();
+                            return;
+                        }
+                        closePinModal();
+                        enterAdminPanel();
+                    } else {
+                        if (pinError) pinError.classList.remove('hidden');
+                        if (pinInput) {
+                            pinInput.focus({ preventScroll: true });
+                            pinInput.select();
+                        }
+                    }
+                });
+            }
+            
             function enterAdminPanel() {
                 document.getElementById('customer-view').classList.add('hidden');
                 document.getElementById('public-bottom-nav').classList.add('hidden');
@@ -3997,7 +4073,7 @@
                 renderNotificationBadgesAndBanners();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
-
+            
             document.getElementById('btn-admin-logout').addEventListener('click', () => {
                 window.__closeNotifDrawer();
                 document.getElementById('admin-view').classList.add('hidden');
@@ -4005,7 +4081,7 @@
                 document.getElementById('public-bottom-nav').classList.remove('hidden');
                 switchPublicView('view-home');
             });
-
+            
             document.getElementById('btn-view-customer').addEventListener('click', () => {
                 window.__closeNotifDrawer();
                 document.getElementById('admin-view').classList.add('hidden');
@@ -4013,7 +4089,7 @@
                 document.getElementById('public-bottom-nav').classList.remove('hidden');
                 switchPublicView('view-home');
             });
-
+            
             function switchAdminTab(tabId) {
                 document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
                 document.getElementById(tabId).classList.remove('hidden');
@@ -4027,11 +4103,11 @@
                 if (tabId === 'tab-vouchers') renderVouchers();
                 if (tabId === 'tab-requests') renderRequests();
             }
-
+            
             document.querySelectorAll('.admin-tab-btn').forEach(btn => {
                 btn.addEventListener('click', () => switchAdminTab(btn.getAttribute('data-tab')));
             });
-
+            
             document.getElementById('btn-vouchers-new-voucher').addEventListener('click', () => {
                 activeRequestIdForVoucher = null;
                 activeVoucherGps = null;
@@ -4045,7 +4121,7 @@
                 switchAdminTab('tab-create');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
-
+            
             function generateNextVoucherId() {
                 const year = new Date().getFullYear();
                 let maxSeq = 1000;
