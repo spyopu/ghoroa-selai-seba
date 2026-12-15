@@ -4639,7 +4639,7 @@
                                     <span class="text-xs font-bold px-2.5 py-0.5 rounded ${isPaid ? 'bg-emerald-700 text-white' : 'bg-rose-50 text-rose-700 border border-rose-300'}">${isPaid ? 'পরিশোধিত' : 'বকেয়া'}</span>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-1.5">
-                                    <button type="button" onclick="window.__openVoucherModal('${v.voucherId}')" class="bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">ভাউচার</button>
+                                    <button type="button" onclick="window.__openVoucherModal('${v.voucherId}')" class="bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">ভাউচার </button>
                                     <button type="button" onclick="window.__openEditVoucherModal('${v.voucherId}')" class="border border-sky-700 bg-sky-50 hover:bg-sky-100 text-sky-900 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">এডিট</button>
                                     <button type="button" onclick="window.__deleteVoucher('${v.voucherId}')" class="border border-rose-600 text-rose-700 hover:bg-rose-50 text-xs font-bold px-2.5 py-1.5 rounded-lg cursor-pointer">ডিলিট</button>
                                 </div>
@@ -4659,10 +4659,10 @@
                                 <div class="bg-[#f4f7fa] border border-[#1e3a5f]/25 rounded-xl p-2.5 space-y-2">
                                     <label class="block text-xs font-bold text-indigo-900">কাজের ধাপ (${st.step}/8):</label>
                                     <select onchange="window.__updateVoucherStage('${v.voucherId}', this.value)" class="w-full border rounded-lg px-2 py-1.5 text-xs font-bold">${stageOpts}</select>
-                                    <input id="stage-note-${v.voucherId}" type="text" value="${v.lastNote || ''}" placeholder="আপডেট নোট (ঐচ্ছিক)" class="w-full border rounded-lg px-2 py-1 text-xs">
+                                    <input id="stage-note-${v.voucherId}" type="text" value="" placeholder="আপডেট নোট (ঐচ্ছিক)" class="w-full border rounded-lg px-2 py-1 text-xs">
                                     <div class="flex gap-1.5">
-                                        <button type="button" onclick="window.__saveStageNote('${v.voucherId}')" class="flex-1 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold py-1.5 rounded-lg cursor-pointer">নোট সেভ</button>
-                                        ${!isPaid ? `<button type="button" onclick="window.__markDeliveredPaid('${v.voucherId}')" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-1.5 rounded-lg cursor-pointer">ডেলিভারি ও জমা</button>` : ''}
+                                        <button type="button" onclick="window.__saveStageNote('${v.voucherId}')" class="flex-1 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold py-1.5 rounded-lg cursor-pointer">স্ট্যাটাস আপডেট</button>
+                                        ${!isPaid ? `<button type="button" onclick="window.__markDeliveredPaid('${v.voucherId}')" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-1.5 rounded-lg cursor-pointer">ডেলিভারি ও পেমেন্ট</button>` : ''}
                                     </div>
                                 </div>
                             </div>
@@ -4760,7 +4760,7 @@
                     message: `${v.custName}: ${entryNote}`
                 });
 
-                showToast('নোট সেভ হয়েছে');
+                showToast('স্ট্যাটাস আপডেট হয়েছে');
             };
 
             const delivConfirmModal = document.getElementById('delivery-confirm-modal');
