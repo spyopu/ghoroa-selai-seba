@@ -4027,8 +4027,8 @@
                 }
             
                 pinModal.addEventListener('click', (e) => {
-                    // খোলার পর প্রথম ২৫০ms-এর ভেতর পড়া residual click ইগনোর করবে
-                    if (Date.now() - pinModalOpenedAt < 250) return;
+                    // খোলার পর প্রথম ১০০০ms-এর ভেতর পড়া residual click ইগনোর করবে
+                    if (Date.now() - pinModalOpenedAt < 1000) return;
                     if (e.target === pinModal) {
                         closePinModal();
                     }
