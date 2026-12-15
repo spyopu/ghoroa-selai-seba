@@ -4370,12 +4370,63 @@
             };
 
             // Voucher Builder
+            const ACTIVE_CHIP_CLS = 'border border-[#1e3a5f] bg-[#1e3a5f] text-white ring-2 ring-[#1e3a5f]/25 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer transition';
+            const INACTIVE_CHIP_CLS = 'border border-[#1e3a5f] bg-white text-[#1e3a5f] hover:bg-[#e6eef6] px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer transition';
+
             const presetContainer = document.getElementById('vc-preset-buttons');
+
+            function syncVoucherChipsHighlight() {
+                // ১. পোশাকের প্রিসেট বাটন হাইলাইট ও সংখ্যা আপডেট
+                presetContainer.querySelectorAll('button[data-preset-name]').forEach(btn => {
+                    const pName = btn.getAttribute('data-preset-name');
+                    const pPrice = btn.getAttribute('data-preset-price');
+                    const matchItem = builderItems.find(x => (x.name || '').trim() === pName);
+                    const isSelected = Boolean(matchItem);
+
+                    btn.className = isSelected ? ACTIVE_CHIP_CLS : INACTIVE_CHIP_CLS;
+                    btn.textContent = isSelected
+                        ? `✓ ${pName} (${matchItem.qty}) • ৳${pPrice}`
+                        : `+ ${pName} (৳${pPrice})`;
+                });
+
+                // ২. জমাকৃত কাপড়ের বিবরণ চিপস হাইলাইট
+                const fabricVal = (document.getElementById('vc-fabric-desc')?.value || '').trim();
+                document.querySelectorAll('#chips-fabric-desc .tap-chip').forEach(b => {
+                    const chipVal = (b.getAttribute('data-val') || '').trim();
+                    b.className = (fabricVal && chipVal === fabricVal)
+                        ? `tap-chip ${ACTIVE_CHIP_CLS}`
+                        : `tap-chip ${INACTIVE_CHIP_CLS}`;
+                });
+
+                // ৩. মাপের জামা চিপস হাইলাইট
+                const sampleVal = (document.getElementById('vc-sample-dress')?.value || '').trim();
+                document.querySelectorAll('#chips-sample-dress .tap-chip').forEach(b => {
+                    const chipVal = (b.getAttribute('data-val') || '').trim();
+                    b.className = (sampleVal && chipVal === sampleVal)
+                        ? `tap-chip ${ACTIVE_CHIP_CLS}`
+                        : `tap-chip ${INACTIVE_CHIP_CLS}`;
+                });
+
+                // ৪. সম্ভাব্য ডেলিভারি দিন চিপস হাইলাইট
+                const delivDateVal = document.getElementById('vc-delivery-date')?.value || '';
+                document.querySelectorAll('#chips-delivery-days .deliv-chip').forEach(b => {
+                    const days = parseInt(b.getAttribute('data-days'), 10) || 0;
+                    const targetDate = getISODateOffset(days);
+                    b.className = (delivDateVal && delivDateVal === targetDate)
+                        ? `deliv-chip ${ACTIVE_CHIP_CLS}`
+                        : `deliv-chip ${INACTIVE_CHIP_CLS}`;
+                });
+            }
+            window.__syncVoucherChipsHighlight = syncVoucherChipsHighlight;
+
+            presetContainer.innerHTML = '';
             GARMENT_PRESETS.forEach(p => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
+                btn.setAttribute('data-preset-name', p.name);
+                btn.setAttribute('data-preset-price', String(p.price));
                 btn.textContent = `+ ${p.name} (৳${p.price})`;
-                btn.className = 'border border-[#1e3a5f] text-[#1e3a5f] hover:bg-[#e6eef6] px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer';
+                btn.className = INACTIVE_CHIP_CLS;
                 btn.addEventListener('click', () => {
                     const existing = builderItems.find(x => x.name === p.name);
                     if (existing) existing.qty += 1;
@@ -4431,6 +4482,7 @@
                     }
                 }
                 document.getElementById('vc-total-due').textContent = totals.netDue;
+                syncVoucherChipsHighlight();
             }
 
             window.__updateBuilderItem = (idx, field, val) => {
@@ -4446,16 +4498,28 @@
             };
 
             document.querySelectorAll('#chips-fabric-desc .tap-chip').forEach(b => {
-                b.addEventListener('click', () => { document.getElementById('vc-fabric-desc').value = b.getAttribute('data-val'); });
+                b.addEventListener('click', () => {
+                    document.getElementById('vc-fabric-desc').value = b.getAttribute('data-val');
+                    syncVoucherChipsHighlight();
+                });
             });
+            document.getElementById('vc-fabric-desc')?.addEventListener('input', syncVoucherChipsHighlight);
+
             document.querySelectorAll('#chips-sample-dress .tap-chip').forEach(b => {
-                b.addEventListener('click', () => { document.getElementById('vc-sample-dress').value = b.getAttribute('data-val'); });
+                b.addEventListener('click', () => {
+                    document.getElementById('vc-sample-dress').value = b.getAttribute('data-val');
+                    syncVoucherChipsHighlight();
+                });
             });
+            document.getElementById('vc-sample-dress')?.addEventListener('input', syncVoucherChipsHighlight);
+
             document.querySelectorAll('#chips-delivery-days .deliv-chip').forEach(b => {
                 b.addEventListener('click', () => {
                     document.getElementById('vc-delivery-date').value = getISODateOffset(parseInt(b.getAttribute('data-days'), 10) || 3);
+                    syncVoucherChipsHighlight();
                 });
             });
+            document.getElementById('vc-delivery-date')?.addEventListener('change', syncVoucherChipsHighlight);
 
             // Save Voucher
             document.getElementById('voucher-creator-form').addEventListener('submit', async e => {
