@@ -964,6 +964,258 @@
             </div>
         </section>
 
+		<!-- =====================================================================
+     MOJURI CHART & CALCULATOR SECTION (MATCHING DIGITAL DORJI THEME)
+====================================================================== -->
+<section id="mojuri-chart-calculator" class="mt-5 border-2 border-[#1e3a5f] rounded-2xl p-4 sm:p-6 bg-white shadow-sm space-y-5 text-left no-print">
+    <!-- Header -->
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e3a5f]/20 pb-3">
+        <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#e6eef6] text-[#1e3a5f] text-xs font-bold">
+                <span>✂️</span>
+                <span>মজুরি চার্ট ও হিসাব ক্যালকুলেটর</span>
+            </span>
+            <h2 class="text-base sm:text-xl font-bold text-[#1e3a5f] mt-1">
+                পোশাকের মজুরি তালিকা ও মোট খরচের হিসাব
+            </h2>
+            <p class="text-xs text-slate-600">
+                চার্ট থেকে পোশাক যোগ করে সংখ্যা বাড়িয়ে বা কমিয়ে সহজেই মোট মজুরি হিসাব করুন
+            </p>
+        </div>
+        <button type="button" id="btn-reset-mojuri-calc" class="border border-[#1e3a5f] bg-[#f4f7fa] hover:bg-[#e6eef6] text-[#1e3a5f] px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition">
+            রিসেট করুন
+        </button>
+    </div>
+
+    <!-- Main Grid: Left = Mojuri Chart Table, Right = Live Calculator -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+        <!-- Left 7 Cols: Mojuri Rate Chart -->
+        <div class="lg:col-span-7 border border-[#1e3a5f]/30 rounded-2xl overflow-hidden bg-[#f4f7fa]/40">
+            <div class="bg-[#e6eef6] px-4 py-2.5 border-b border-[#1e3a5f]/20 flex items-center justify-between">
+                <span class="text-xs sm:text-sm font-bold text-[#1e3a5f]">মজুরি চার্ট (প্রতি পিস)</span>
+                <span class="text-[11px] font-bold text-slate-600">ট্যাপ করে ক্যালকুলেটরে যুক্ত করুন</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-white border-b border-[#1e3a5f]/20 text-[#1e3a5f]">
+                            <th class="px-3.5 py-2.5 text-left font-bold">পোশাকের ধরন</th>
+                            <th class="px-3 py-2.5 text-right font-bold">মজুরি</th>
+                            <th class="px-3.5 py-2.5 text-center font-bold w-24">যোগ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mojuri-chart-tbody" class="divide-y divide-[#1e3a5f]/15 bg-white"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Right 5 Cols: Interactive Calculator -->
+        <div class="lg:col-span-5 border-2 border-[#1e3a5f] rounded-2xl p-4 bg-[#f4f7fa] space-y-4">
+            <div class="flex items-center justify-between border-b border-[#1e3a5f]/15 pb-2">
+                <h3 class="text-sm sm:text-base font-bold text-[#1e3a5f]">মজুরি ক্যালকুলেটর</h3>
+                <span id="calc-total-qty-badge" class="px-2.5 py-0.5 rounded-full bg-[#1e3a5f] text-white text-[11px] font-bold">০টি পোশাক</span>
+            </div>
+
+            <!-- Selected Items List -->
+            <div id="mojuri-calc-items" class="space-y-2 max-h-60 overflow-y-auto pr-0.5">
+                <p class="text-xs text-slate-500 text-center py-4 bg-white border border-dashed border-[#1e3a5f]/30 rounded-xl">
+                    বাম পাশের চার্ট থেকে পোশাক যোগ করুন
+                </p>
+            </div>
+
+            <!-- Optional Discount / App Offer Toggle -->
+            <div class="bg-white border border-[#1e3a5f]/20 rounded-xl p-3 space-y-2 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                    <label for="calc-discount-input" class="font-bold text-slate-800">বিশেষ ছাড় / ডিসকাউন্ট (৳)</label>
+                    <input id="calc-discount-input" type="number" min="0" value="0" class="w-24 border rounded-lg px-2 py-1 text-right font-bold text-rose-700">
+                </div>
+                <label class="flex items-center justify-between gap-2 cursor-pointer pt-1 border-t border-slate-100">
+                    <span class="font-semibold text-emerald-800">অ্যাপ অফার ছাড় (৳১০) প্রযোজ্য</span>
+                    <input id="calc-app-offer-chk" type="checkbox" class="w-4 h-4 accent-[#1e3a5f]">
+                </label>
+            </div>
+
+            <!-- Summary Totals -->
+            <div class="bg-white border border-[#1e3a5f]/30 rounded-xl p-3.5 space-y-1.5 text-xs sm:text-sm">
+                <div class="flex items-center justify-between text-slate-700">
+                    <span>সাবটোটাল মজুরি:</span>
+                    <span class="font-bold">৳<span id="calc-subtotal">0</span></span>
+                </div>
+                <div class="flex items-center justify-between text-rose-700 font-semibold">
+                    <span>মোট ছাড়:</span>
+                    <span>-৳<span id="calc-total-discount">0</span></span>
+                </div>
+                <div class="border-t-2 border-[#1e3a5f] pt-2 flex items-center justify-between text-sm sm:text-base font-extrabold text-[#1e3a5f]">
+                    <span>আনুমানিক মোট মজুরি:</span>
+                    <span class="text-emerald-700">৳<span id="calc-grand-total">0</span></span>
+                </div>
+            </div>
+
+            <!-- Send Calculated Items to Pickup Form -->
+            <button type="button" id="btn-apply-calc-to-pickup" class="w-full bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl cursor-pointer transition shadow-sm">
+                এই পোশাক দিয়ে পিক-আপ ফরম পূরণ করুন →
+            </button>
+        </div>
+    </div>
+</section>
+
+<script>
+(function () {
+    'use strict';
+
+    const MOJURI_RATES = [
+        { name: 'থ্রি-পিস সেট', rate: 350 },
+        { name: 'কামিজ', rate: 200 },
+        { name: 'সালোয়ার', rate: 150 },
+        { name: 'প্লাজু', rate: 150 },
+        { name: 'সুতি ফ্রক', rate: 180 },
+        { name: 'ম্যাক্সি', rate: 180 },
+        { name: 'বাচ্চাদের জামা', rate: 150 },
+        { name: 'পেটিকোট', rate: 100 },
+        { name: 'হিজাব', rate: 80 },
+        { name: 'অল্টারেশন', rate: 50 }
+    ];
+
+    let calcState = {};
+
+    const tbodyEl = document.getElementById('mojuri-chart-tbody');
+    const itemsWrapEl = document.getElementById('mojuri-calc-items');
+    const qtyBadgeEl = document.getElementById('calc-total-qty-badge');
+    const subtotalEl = document.getElementById('calc-subtotal');
+    const discountEl = document.getElementById('calc-total-discount');
+    const grandTotalEl = document.getElementById('calc-grand-total');
+    const manualDiscInput = document.getElementById('calc-discount-input');
+    const appOfferChk = document.getElementById('calc-app-offer-chk');
+
+    function isStandaloneNow() {
+        try {
+            return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    if (appOfferChk && isStandaloneNow()) {
+        appOfferChk.checked = true;
+    }
+
+    function renderChartRows() {
+        if (!tbodyEl) return;
+        tbodyEl.innerHTML = MOJURI_RATES.map((item, idx) => {
+            const currentQty = calcState[item.name] || 0;
+            return `
+                <tr class="${currentQty > 0 ? 'bg-[#f4f7fa]' : ''} hover:bg-[#f4f7fa]/70 transition">
+                    <td class="px-3.5 py-2.5 font-bold text-[#1e3a5f]">
+                        ${item.name}
+                        ${currentQty > 0 ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#1e3a5f] text-white text-[10px]">${currentQty}টি</span>` : ''}
+                    </td>
+                    <td class="px-3 py-2.5 text-right font-extrabold text-emerald-700">৳${item.rate}</td>
+                    <td class="px-3.5 py-2.5 text-center">
+                        <button type="button" onclick="window.__mojuriAdd(${idx})" class="px-2.5 py-1 rounded-lg border border-[#1e3a5f] bg-white hover:bg-[#1e3a5f] text-[#1e3a5f] hover:text-white text-xs font-bold cursor-pointer transition">
+                            + যোগ
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function renderCalculator() {
+        const entries = Object.entries(calcState).filter(([, qty]) => qty > 0);
+        let subtotal = 0;
+        let totalQty = 0;
+
+        if (!entries.length) {
+            itemsWrapEl.innerHTML = `
+                <p class="text-xs text-slate-500 text-center py-4 bg-white border border-dashed border-[#1e3a5f]/30 rounded-xl">
+                    বাম পাশের চার্ট থেকে পোশাক যোগ করুন
+                </p>
+            `;
+        } else {
+            itemsWrapEl.innerHTML = entries.map(([name, qty]) => {
+                const found = MOJURI_RATES.find(r => r.name === name);
+                const rate = found ? found.rate : 0;
+                const lineTotal = qty * rate;
+                subtotal += lineTotal;
+                totalQty += qty;
+
+                return `
+                    <div class="flex items-center justify-between gap-2 bg-white border border-[#1e3a5f]/20 rounded-xl px-3 py-2 text-xs">
+                        <div class="min-w-0">
+                            <p class="font-bold text-[#1e3a5f] truncate">${name}</p>
+                            <p class="text-[11px] text-slate-500">৳${rate} × ${qty} = <strong class="text-slate-800">৳${lineTotal}</strong></p>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="window.__mojuriStep('${name.replace(/'/g, "\\'")}', -1)" class="w-6 h-6 rounded-md border border-[#1e3a5f] text-[#1e3a5f] font-bold cursor-pointer">-</button>
+                            <span class="w-6 text-center font-bold">${qty}</span>
+                            <button type="button" onclick="window.__mojuriStep('${name.replace(/'/g, "\\'")}', 1)" class="w-6 h-6 rounded-md bg-[#1e3a5f] text-white font-bold cursor-pointer">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        const manualDisc = Math.max(0, parseFloat(manualDiscInput && manualDiscInput.value) || 0);
+        const appDisc = (appOfferChk && appOfferChk.checked && subtotal > 0) ? 10 : 0;
+        const totalDisc = Math.min(subtotal, manualDisc + appDisc);
+        const grandTotal = Math.max(0, subtotal - totalDisc);
+
+        if (qtyBadgeEl) qtyBadgeEl.textContent = `${totalQty}টি পোশাক`;
+        if (subtotalEl) subtotalEl.textContent = subtotal.toLocaleString('bn-BD');
+        if (discountEl) discountEl.textContent = totalDisc.toLocaleString('bn-BD');
+        if (grandTotalEl) grandTotalEl.textContent = grandTotal.toLocaleString('bn-BD');
+
+        renderChartRows();
+    }
+
+    window.__mojuriAdd = function (idx) {
+        const item = MOJURI_RATES[idx];
+        if (!item) return;
+        calcState[item.name] = (calcState[item.name] || 0) + 1;
+        renderCalculator();
+    };
+
+    window.__mojuriStep = function (name, delta) {
+        const next = (calcState[name] || 0) + delta;
+        if (next <= 0) delete calcState[name];
+        else calcState[name] = next;
+        renderCalculator();
+    };
+
+    manualDiscInput?.addEventListener('input', renderCalculator);
+    appOfferChk?.addEventListener('change', renderCalculator);
+
+    document.getElementById('btn-reset-mojuri-calc')?.addEventListener('click', () => {
+        calcState = {};
+        if (manualDiscInput) manualDiscInput.value = '0';
+        if (appOfferChk) appOfferChk.checked = isStandaloneNow();
+        renderCalculator();
+    });
+
+    document.getElementById('btn-apply-calc-to-pickup')?.addEventListener('click', () => {
+        const entries = Object.entries(calcState).filter(([, qty]) => qty > 0);
+        if (!entries.length) return;
+        const summaryText = entries.map(([name, qty]) => `${name} (${qty}টি)`).join(', ');
+        const itemsInput = document.getElementById('cust-items');
+        const notesInput = document.getElementById('cust-notes');
+        const pickupDrawer = document.getElementById('pickup-form-drawer');
+
+        if (itemsInput) itemsInput.value = summaryText;
+        if (notesInput && !notesInput.value.trim()) {
+            const grandText = grandTotalEl ? grandTotalEl.textContent : '0';
+            notesInput.value = `আনুমানিক মজুরি হিসাব: ৳${grandText}`;
+        }
+        if (pickupDrawer) {
+            pickupDrawer.classList.remove('hidden');
+            pickupDrawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+
+    renderCalculator();
+})();
+</script>
+		
         <!-- Minimal Brand Footer (4 rapid clicks opens Admin PIN) -->
         <footer class="mt-8 pt-4 border-t border-[#1e3a5f]/15 text-center text-xs text-slate-600 select-none no-print">
             <div id="secret-admin-trigger" class="inline-flex items-center justify-center gap-2 py-1 cursor-default">
