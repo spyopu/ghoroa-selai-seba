@@ -5034,8 +5034,18 @@
                 editVoucherModal.classList.add('flex');
             };
 
-            document.getElementById('btn-close-edit-voucher').addEventListener('click', closeEditVoucherModal);
-            document.getElementById('btn-cancel-edit-voucher').addEventListener('click', closeEditVoucherModal);
+            document.getElementById('btn-close-edit-voucher').addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+                closeEditVoucherModal();
+            });
+
+            document.getElementById('btn-cancel-edit-voucher').addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+                closeEditVoucherModal();
+            });
+
             editVoucherModal.addEventListener('click', e => {
                 if (e.target === editVoucherModal) closeEditVoucherModal();
             });
@@ -5065,44 +5075,56 @@
                 showToast(`ভাউচার ${vId} আপডেট হয়েছে!`);
             }
 
-            document.getElementById('edit-voucher-form').addEventListener('submit', async e => {
-                e.preventDefault();
-                if (!editingVoucherId || !vouchersMap[editingVoucherId]) return;
-                if (!editVoucherItems.length) {
-                    showToast('অন্তত একটি পোশাকের আইটেম থাকতে হবে');
-                    return;
-                }
+            const existingEditForm = document.getElementById('edit-voucher-form');
+            const cleanEditForm = existingEditForm && existingEditForm.parentNode
+                ? (() => {
+                    const clone = existingEditForm.cloneNode(true);
+                    existingEditForm.parentNode.replaceChild(clone, existingEditForm);
+                    return clone;
+                })()
+                : existingEditForm;
 
-                const vId = editingVoucherId;
-                const oldV = vouchersMap[vId];
-                const subtotal = editVoucherItems.reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.rate) || 0)), 0);
-                const disc = Number(oldV.appDiscount || 0);
-                const netDue = Math.max(0, subtotal - disc);
-                const nowISO = new Date().toISOString();
-
-                const patch = {
-                    custName: document.getElementById('ev-name').value.trim(),
-                    custPhone: document.getElementById('ev-phone').value.trim(),
-                    custAddress: document.getElementById('ev-address').value.trim(),
-                    deliveryDate: document.getElementById('ev-delivery-date').value,
-                    fabricDesc: document.getElementById('ev-fabric-desc').value.trim(),
-                    sampleDress: document.getElementById('ev-sample-dress').value.trim(),
-                    notes: document.getElementById('ev-notes').value.trim(),
-                    items: editVoucherItems.map(i => ({ name: i.name, qty: Number(i.qty) || 1, rate: Number(i.rate) || 0 })),
-                    subtotalDue: subtotal,
-                    totalDue: netDue,
-                    paidAmount: isRecordPaid(oldV) ? netDue : (oldV.paidAmount || 0),
-                    updatedAt: nowISO
-                };
-
-                openPinModal(
-                    'EDIT_CONFIRM',
-                    `“${vId} (${patch.custName})” ভাউচারের পরিবর্তন সেভ করতে অ্যাডমিন PIN দিন:`,
-                    async () => {
-                        await applyVoucherEditAfterPin(vId, oldV, patch, netDue);
+            if (cleanEditForm) {
+                cleanEditForm.addEventListener('submit', e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (!editingVoucherId || !vouchersMap[editingVoucherId]) return;
+                    if (!editVoucherItems.length) {
+                        showToast('অন্তত একটি পোশাকের আইটেম থাকতে হবে');
+                        return;
                     }
-                );
-            });
+
+                    const vId = editingVoucherId;
+                    const oldV = vouchersMap[vId];
+                    const subtotal = editVoucherItems.reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.rate) || 0)), 0);
+                    const disc = Number(oldV.appDiscount || 0);
+                    const netDue = Math.max(0, subtotal - disc);
+                    const nowISO = new Date().toISOString();
+
+                    const patch = {
+                        custName: document.getElementById('ev-name').value.trim(),
+                        custPhone: document.getElementById('ev-phone').value.trim(),
+                        custAddress: document.getElementById('ev-address').value.trim(),
+                        deliveryDate: document.getElementById('ev-delivery-date').value,
+                        fabricDesc: document.getElementById('ev-fabric-desc').value.trim(),
+                        sampleDress: document.getElementById('ev-sample-dress').value.trim(),
+                        notes: document.getElementById('ev-notes').value.trim(),
+                        items: editVoucherItems.map(i => ({ name: i.name, qty: Number(i.qty) || 1, rate: Number(i.rate) || 0 })),
+                        subtotalDue: subtotal,
+                        totalDue: netDue,
+                        paidAmount: isRecordPaid(oldV) ? netDue : (oldV.paidAmount || 0),
+                        updatedAt: nowISO
+                    };
+
+                    openPinModal(
+                        'EDIT_CONFIRM',
+                        `“${vId} (${patch.custName})” ভাউচারের পরিবর্তন সেভ করতে অ্যাডমিন PIN দিন:`,
+                        async () => {
+                            await applyVoucherEditAfterPin(vId, oldV, patch, netDue);
+                        }
+                    );
+                });
+            }
 
             window.__deleteVoucher = function (voucherId) {
                 const v = vouchersMap[voucherId];
