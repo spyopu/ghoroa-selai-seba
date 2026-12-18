@@ -1169,116 +1169,120 @@
      MEASUREMENT FORM MODAL (কাস্টমারের কাপড়ের মাপ সংরক্ষণ)
 	====================================================================== -->
 	<div id="measurement-modal" class="fixed inset-0 bg-slate-950/65 z-50 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto no-print">
-	    <div class="bg-white border-2 border-[#1e3a5f] rounded-2xl w-full max-w-2xl p-4 sm:p-6 my-auto shadow-2xl space-y-4">
-	        <div class="flex items-start justify-between gap-2 border-b border-[#1e3a5f]/20 pb-3">
-	            <div>
-	                <h3 class="text-base sm:text-xl font-bold text-[#1e3a5f]">📏 মেজারমেন্ট ফরম (কাপড়ের মাপ)</h3>
-	                <p class="text-xs text-slate-600 mt-0.5">
-	                    ভাউচার: <span id="mm-voucher-id" class="font-mono font-bold text-indigo-800">-</span> •
-	                    কাস্টমার: <span id="mm-cust-name" class="font-bold text-slate-800">-</span> (<span id="mm-cust-phone">-</span>)
-	                </p>
-	            </div>
-	            <button type="button" id="btn-close-measurement-modal" class="border border-rose-600 text-rose-700 hover:bg-rose-50 px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">✕ বন্ধ</button>
-	        </div>
-	
-	        <form id="measurement-form" class="space-y-4">
-	            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-	                <div>
-	                    <label for="mm-garment-type" class="block text-xs font-bold mb-1 text-[#1e3a5f]">পোশাকের ধরন</label>
-	                    <input id="mm-garment-type" type="text" placeholder="যেমন: কামিজ / থ্রি-পিস / ব্লাউজ" class="w-full border rounded-xl px-3 py-2 text-sm font-semibold">
-	                </div>
-	                <div>
-	                    <label for="mm-unit" class="block text-xs font-bold mb-1 text-[#1e3a5f]">মাপের একক</label>
-	                    <select id="mm-unit" class="w-full border rounded-xl px-3 py-2 text-sm font-bold">
-	                        <option value="ইঞ্চি (Inch)">ইঞ্চি (Inch)</option>
-	                        <option value="সেমি (cm)">সেমি (cm)</option>
-	                    </select>
-	                </div>
-	            </div>
-	
-	            <!-- মূল শরীরের মাপসমূহ -->
-	            <div class="bg-[#f4f7fa] border border-[#1e3a5f]/25 rounded-xl p-3.5 space-y-3">
-	                <p class="text-xs font-bold text-[#1e3a5f] border-b border-[#1e3a5f]/15 pb-1.5">মূল মাপসমূহ</p>
-	                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
-	                    <div>
-	                        <label for="mm-length" class="block text-xs font-bold mb-1">লম্বা (Length)</label>
-	                        <input id="mm-length" type="text" placeholder="যেমন: 42" class="w-full border rounded-lg px-3 py-1.5 font-bold">
-	                    </div>
-	                    <div>
-	                        <label for="mm-chest" class="block text-xs font-bold mb-1">বুক / চেস্ট (Chest)</label>
-	                        <input id="mm-chest" type="text" placeholder="যেমন: 38" class="w-full border rounded-lg px-3 py-1.5 font-bold">
-	                    </div>
-	                    <div>
-	                        <label for="mm-waist" class="block text-xs font-bold mb-1">কোমর (Waist)</label>
-	                        <input id="mm-waist" type="text" placeholder="যেমন: 34" class="w-full border rounded-lg px-3 py-1.5 font-bold">
-	                    </div>
-	                    <div>
-	                        <label for="mm-hip" class="block text-xs font-bold mb-1">হিপ (Hip)</label>
-	                        <input id="mm-hip" type="text" placeholder="যেমন: 40" class="w-full border rounded-lg px-3 py-1.5 font-bold">
-	                    </div>
-	                    <div>
-	                        <label for="mm-shoulder" class="block text-xs font-bold mb-1">কাঁধ / শোল্ডার (Shoulder)</label>
-	                        <input id="mm-shoulder" type="text" placeholder="যেমন: 14.5" class="w-full border rounded-lg px-3 py-1.5 font-bold">
-	                    </div>
-	                    <div>
-	                        <label for="mm-armhole" class="block text-xs font-bold mb-1">আরমহোল / বগল (Armhole)</label>
-	                        <input id="mm-armhole" type="text" placeholder="যেমন: 16" class="w-full border rounded-lg px-3 py-1.5 font-bold">
-	                    </div>
-	                    <div>
-	                        <label for="mm-sleeve-len" class="block text-xs font-bold mb-1">হাতার লম্বা (Sleeve)</label>
-	                        <input id="mm-sleeve-len" type="text" placeholder="যেমন: 17 / 3/4" class="w-full border rounded-lg px-3 py-1.5 font-bold">
-	                    </div>
-	                    <div>
-	                        <label for="mm-sleeve-mohuri" class="block text-xs font-bold mb-1">হাতার মুহুরি (Mohuri)</label>
-	                        <input id="mm-sleeve-mohuri" type="text" placeholder="যেমন: 11" class="w-full border rounded-lg px-3 py-1.5 font-bold">
-	                    </div>
-	                    <div>
-	                        <label for="mm-neck-front" class="block text-xs font-bold mb-1">গলার ডিপ (সামনে/পিছনে)</label>
-	                        <input id="mm-neck-front" type="text" placeholder="যেমন: 6.5 / 4" class="w-full border rounded-lg px-3 py-1.5 font-bold">
-	                    </div>
-	                </div>
-	            </div>
-	
-	            <!-- সালোয়ার / প্লাজু / প্যান্টের মাপ (যদি প্রযোজ্য হয়) -->
-	            <div class="bg-[#f4f7fa] border border-[#1e3a5f]/25 rounded-xl p-3.5 space-y-3">
-	                <p class="text-xs font-bold text-[#1e3a5f] border-b border-[#1e3a5f]/15 pb-1.5">সালোয়ার / প্লাজু / প্যান্টের মাপ (ঐচ্ছিক)</p>
-	                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
-	                    <div>
-	                        <label for="mm-bottom-len" class="block text-xs font-bold mb-1">সালোয়ার/প্লাজোর লম্বা</label>
-	                        <input id="mm-bottom-len" type="text" placeholder="যেমন: 38" class="w-full border rounded-lg px-3 py-1.5 font-bold">
-	                    </div>
-	                    <div>
-	                        <label for="mm-thigh" class="block text-xs font-bold mb-1">রানের মাপ (Thigh)</label>
-	                        <input id="mm-thigh" type="text" placeholder="যেমন: 24" class="w-full border rounded-lg px-3 py-1.5 font-bold">
-	                    </div>
-	                    <div>
-	                        <label for="mm-bottom-mohuri" class="block text-xs font-bold mb-1">পায়ের মুহুরি</label>
-	                        <input id="mm-bottom-mohuri" type="text" placeholder="যেমন: 13" class="w-full border rounded-lg px-3 py-1.5 font-bold">
-	                    </div>
-	                </div>
-	            </div>
-	
-	            <!-- অতিরিক্ত কাটিং / ডিজাইন নোট -->
-	            <div>
-	                <label for="mm-extra-notes" class="block text-xs font-bold mb-1 text-[#1e3a5f]">কাটিং ও ডিজাইন নোট</label>
-	                <textarea id="mm-extra-notes" rows="2" placeholder="যেমন: লুজ ফিটিং, কুঁচি সালোয়ার, পাইপিং গলা, পকেট থাকবে..." class="w-full border rounded-xl px-3.5 py-2 text-sm"></textarea>
-	            </div>
-	
-	            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-	                <button type="button" id="btn-clear-measurement-form" class="border border-slate-400 bg-white hover:bg-slate-50 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
-	                    ফরম ক্লিয়ার
-	                </button>
-	                <div class="flex items-center gap-2">
-	                    <button type="button" id="btn-cancel-measurement-modal" class="border border-rose-600 bg-white text-rose-700 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
-	                        বাতিল
-	                    </button>
-	                    <button type="submit" class="bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
-	                        ✓ মাপ সেভ করুন
-	                    </button>
-	                </div>
-	            </div>
-	        </form>
-	    </div>
+		<div class="bg-white border-2 border-[#1e3a5f] rounded-2xl w-full max-w-2xl p-4 sm:p-6 my-auto shadow-2xl space-y-4">
+			<div class="flex items-start justify-between gap-2 border-b border-[#1e3a5f]/20 pb-3">
+				<div>
+					<h3 class="text-base sm:text-xl font-bold text-[#1e3a5f]">📏 মেজারমেন্ট ফরম (কাপড়ের মাপ)</h3>
+					<p class="text-xs text-slate-600 mt-0.5">
+						ভাউচার: <span id="mm-voucher-id" class="font-mono font-bold text-indigo-800">-</span> •
+						কাস্টমার: <span id="mm-cust-name" class="font-bold text-slate-800">-</span> (<span id="mm-cust-phone">-</span>)
+					</p>
+				</div>
+				<button type="button" id="btn-close-measurement-modal" class="border border-rose-600 text-rose-700 hover:bg-rose-50 px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">✕ বন্ধ</button>
+			</div>
+
+			<form id="measurement-form" class="space-y-4">
+				<!-- মূল শরীরের মাপসমূহ -->
+				<div class="bg-[#f4f7fa] border border-[#1e3a5f]/25 rounded-xl p-3.5 space-y-3">
+					<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e3a5f]/15 pb-2">
+						<p class="text-xs font-bold text-[#1e3a5f]">মূল মাপসমূহ (ইঞ্চি)</p>
+						<div class="flex items-center gap-2">
+							<label for="mm-garment-type" class="text-xs font-bold text-[#1e3a5f] whitespace-nowrap">পোশাকের ধরন:</label>
+							<select id="mm-garment-type" class="border border-[#1e3a5f]/30 rounded-lg px-2.5 py-1 text-xs font-bold bg-white text-[#1e3a5f] outline-none">
+								<option value="">নির্বাচন করুন</option>
+								<option value="থ্রি-পিস">থ্রি-পিস</option>
+								<option value="কামিজ">কামিজ</option>
+								<option value="সালোয়ার">সালোয়ার</option>
+								<option value="আনারকলি">আনারকলি</option>
+								<option value="গাউন">গাউন</option>
+								<option value="ব্লাউজ">ব্লাউজ</option>
+								<option value="পেটিকোট">পেটিকোট</option>
+								<option value="প্লাজু">প্লাজু</option>
+								<option value="শিশুদের ফ্রক">শিশুদের ফ্রক</option>
+								<option value="বড়দের ফ্রক">বড়দের ফ্রক</option>
+							</select>
+						</div>
+					</div>
+					<div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+						<div>
+							<label for="mm-length" class="block text-xs font-bold mb-1">লম্বা (Length)</label>
+							<input id="mm-length" type="text" placeholder="যেমন: 42" class="w-full border rounded-lg px-3 py-1.5 font-bold">
+						</div>
+						<div>
+							<label for="mm-chest" class="block text-xs font-bold mb-1">বুক / চেস্ট (Chest)</label>
+							<input id="mm-chest" type="text" placeholder="যেমন: 38" class="w-full border rounded-lg px-3 py-1.5 font-bold">
+						</div>
+						<div>
+							<label for="mm-waist" class="block text-xs font-bold mb-1">কোমর (Waist)</label>
+							<input id="mm-waist" type="text" placeholder="যেমন: 34" class="w-full border rounded-lg px-3 py-1.5 font-bold">
+						</div>
+						<div>
+							<label for="mm-hip" class="block text-xs font-bold mb-1">হিপ (Hip)</label>
+							<input id="mm-hip" type="text" placeholder="যেমন: 40" class="w-full border rounded-lg px-3 py-1.5 font-bold">
+						</div>
+						<div>
+							<label for="mm-shoulder" class="block text-xs font-bold mb-1">কাঁধ / শোল্ডার (Shoulder)</label>
+							<input id="mm-shoulder" type="text" placeholder="যেমন: 14.5" class="w-full border rounded-lg px-3 py-1.5 font-bold">
+						</div>
+						<div>
+							<label for="mm-armhole" class="block text-xs font-bold mb-1">আরমহোল / বগল (Armhole)</label>
+							<input id="mm-armhole" type="text" placeholder="যেমন: 16" class="w-full border rounded-lg px-3 py-1.5 font-bold">
+						</div>
+						<div>
+							<label for="mm-sleeve-len" class="block text-xs font-bold mb-1">হাতার লম্বা (Sleeve)</label>
+							<input id="mm-sleeve-len" type="text" placeholder="যেমন: 17 / 3/4" class="w-full border rounded-lg px-3 py-1.5 font-bold">
+						</div>
+						<div>
+							<label for="mm-sleeve-mohuri" class="block text-xs font-bold mb-1">হাতার মুহুরি (Mohuri)</label>
+							<input id="mm-sleeve-mohuri" type="text" placeholder="যেমন: 11" class="w-full border rounded-lg px-3 py-1.5 font-bold">
+						</div>
+						<div>
+							<label for="mm-neck-front" class="block text-xs font-bold mb-1">গলার ডিপ (সামনে/পিছনে)</label>
+							<input id="mm-neck-front" type="text" placeholder="যেমন: 6.5 / 4" class="w-full border rounded-lg px-3 py-1.5 font-bold">
+						</div>
+					</div>
+				</div>
+
+				<!-- সালোয়ার / প্লাজু / প্যান্টের মাপ (যদি প্রযোজ্য হয়) -->
+				<div class="bg-[#f4f7fa] border border-[#1e3a5f]/25 rounded-xl p-3.5 space-y-3">
+					<p class="text-xs font-bold text-[#1e3a5f] border-b border-[#1e3a5f]/15 pb-1.5">সালোয়ার / প্লাজু / প্যান্টের মাপ (ঐচ্ছিক)</p>
+					<div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+						<div>
+							<label for="mm-bottom-len" class="block text-xs font-bold mb-1">সালোয়ার/প্লাজোর লম্বা</label>
+							<input id="mm-bottom-len" type="text" placeholder="যেমন: 38" class="w-full border rounded-lg px-3 py-1.5 font-bold">
+						</div>
+						<div>
+							<label for="mm-thigh" class="block text-xs font-bold mb-1">রানের মাপ (Thigh)</label>
+							<input id="mm-thigh" type="text" placeholder="যেমন: 24" class="w-full border rounded-lg px-3 py-1.5 font-bold">
+						</div>
+						<div>
+							<label for="mm-bottom-mohuri" class="block text-xs font-bold mb-1">পায়ের মুহুরি</label>
+							<input id="mm-bottom-mohuri" type="text" placeholder="যেমন: 13" class="w-full border rounded-lg px-3 py-1.5 font-bold">
+						</div>
+					</div>
+				</div>
+
+				<!-- অতিরিক্ত কাটিং / ডিজাইন নোট -->
+				<div>
+					<label for="mm-extra-notes" class="block text-xs font-bold mb-1 text-[#1e3a5f]">কাটিং ও ডিজাইন নোট</label>
+					<textarea id="mm-extra-notes" rows="2" placeholder="যেমন: লুজ ফিটিং, কুঁচি সালোয়ার, পাইপিং গলা, পকেট থাকবে..." class="w-full border rounded-xl px-3.5 py-2 text-sm"></textarea>
+				</div>
+
+				<div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+					<button type="button" id="btn-clear-measurement-form" class="border border-slate-400 bg-white hover:bg-slate-50 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+						ফরম ক্লিয়ার
+					</button>
+					<div class="flex items-center gap-2">
+						<button type="button" id="btn-cancel-measurement-modal" class="border border-rose-600 bg-white text-rose-700 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+							বাতিল
+						</button>
+						<button type="submit" class="bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+							✓ মাপ সেভ করুন
+						</button>
+					</div>
+				</div>
+			</form>
+		</div>
 	</div>
 
 
@@ -5225,7 +5229,6 @@
 			
 			function setMeasurementFormValues(m = {}) {
 			    document.getElementById('mm-garment-type').value = m.garmentType || '';
-			    document.getElementById('mm-unit').value = m.unit || 'ইঞ্চি (Inch)';
 			    document.getElementById('mm-length').value = m.length || '';
 			    document.getElementById('mm-chest').value = m.chest || '';
 			    document.getElementById('mm-waist').value = m.waist || '';
@@ -5284,8 +5287,7 @@
 			    const nowISO = new Date().toISOString();
 			
 			    const measurementData = {
-			        garmentType: document.getElementById('mm-garment-type').value.trim(),
-			        unit: document.getElementById('mm-unit').value,
+			        garmentType: document.getElementById('mm-garment-type').value, unit: 'ইঞ্চি',
 			        length: document.getElementById('mm-length').value.trim(),
 			        chest: document.getElementById('mm-chest').value.trim(),
 			        waist: document.getElementById('mm-waist').value.trim(),
