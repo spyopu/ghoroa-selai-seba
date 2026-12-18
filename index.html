@@ -241,6 +241,11 @@
             </button>
 
             <nav class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+				<button type="button" id="btn-back-to-admin" class="hidden bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-full text-xs font-bold shadow-md cursor-pointer">
+					অ্যাডমিনে ফিরুন
+				</button>
+
+
                 <!-- Customer Location Button -->
                 <button type="button" id="btn-header-current-location" class="px-2.5 sm:px-3 py-1.5 rounded-full border-[0.5px] border-rose-400 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5" title="বর্তমান লোকেশন শনাক্ত করুন">
                     <svg class="w-3.5 h-3.5 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1704,7 +1709,7 @@
                 <button type="button" id="btn-close-voucher-modal" class="border border-rose-600 text-rose-700 hover:bg-rose-50 px-3 py-1 rounded-md text-xs font-bold cursor-pointer">✕ বন্ধ করুন</button>
             </div>
             <div class="text-center border-b-2 border-[#1e3a5f] pb-3">
-                <h2 class="text-base sm:text-xl font-bold text-[#1e3a5f]">Digital Dorji (ডিজিটাল দর্জি) <br> ডিজিটাল চুক্তিপত্র ও বকেয়া ভাউচার </h2>
+                <h2 class="text-base sm:text-xl font-bold text-[#1e3a5f]">ডিজিটাল দর্জি <br> ডিজিটাল চুক্তিপত্র ও বকেয়া ভাউচার </h2>
                 <p class="text-xs font-bold mt-0.5 text-slate-800">হোম পিক-অ্যান্ড-ড্রপ টেইলরিং সার্ভিস • কোনাপাড়া</p>
                 <p id="vm-shop-phone" class="text-xs font-bold mt-0.5 text-emerald-700">মোবাইল: 01601499664</p>
             </div>
@@ -1761,7 +1766,7 @@
                 <a id="vm-btn-sms" href="#" class="border-2 border-sky-700 bg-sky-50/60 text-sky-800 font-bold text-xs sm:text-sm py-2.5 px-2 rounded-lg text-center">SMS পাঠান</a>
                 <a id="vm-btn-wa" href="#" target="_blank" rel="noopener" class="border-2 border-emerald-700 bg-emerald-50/60 text-emerald-800 font-bold text-xs sm:text-sm py-2.5 px-2 rounded-lg text-center">WhatsApp</a>
                 <button type="button" id="vm-btn-copy-link" class="border-2 border-indigo-700 bg-indigo-50/60 text-indigo-800 font-bold text-xs sm:text-sm py-2.5 px-2 rounded-lg text-center cursor-pointer">লিংক কপি</button>
-                <button type="button" id="vm-btn-print" class="bg-[#1e3a5f] text-white font-bold text-xs sm:text-sm py-2.5 px-2 rounded-lg text-center cursor-pointer">প্রিন্ট / PDF</button>
+                <button type="button" id="vm-btn-print" class="bg-[#1e3a5f] text-white font-bold text-xs sm:text-sm py-2.5 px-2 rounded-lg text-center cursor-pointer">প্রিন্ট</button>
             </div>
         </div>
     </div>
@@ -1868,26 +1873,26 @@
             ];
 
             const GARMENT_PRESETS = [
-                { name: 'থ্রি-পিস সেট', price: 350 },
-                { name: 'কামিজ', price: 200 },
-                { name: 'সালোয়ার', price: 150 },
-                { name: 'প্লাজু', price: 150 },
-                { name: 'হিজাব', price: 80 },
+                { name: 'থ্রি-পিস সেট', price: 250 },
+                { name: 'কামিজ', price: 150 },
+                { name: 'সালোয়ার', price: 100 },
+                { name: 'প্লাজু', price: 100 },
+                { name: 'হিজাব', price: 100 },
                 { name: 'পেটিকোট', price: 100 },
-                { name: 'সুতি ফ্রক', price: 180 },
-                { name: 'ম্যাক্সি', price: 180 },
+                { name: 'সুতি ফ্রক', price: 150 },
+                { name: 'ম্যাক্সি', price: 150 },
                 { name: 'বাচ্চাদের জামা', price: 150 },
-                { name: 'অল্টারেশন', price: 50 }
+                { name: 'ফিটিং', price: 50 }
             ];
 
             const CUSTOMER_GARMENT_CHIPS = [
-                'থ্রি-পিস', 'কামিজ', 'সালোয়ার', 'প্লাজু', 'হিজাব', 'ম্যাক্সি', 'বাচ্চাদের পোশাক', 'অল্টারেশন'
+                'থ্রি-পিস', 'কামিজ', 'সালোয়ার', 'প্লাজু', 'হিজাব', 'ম্যাক্সি', 'বাচ্চাদের পোশাক', 'ফিটিং'
             ];
 
             const DEFAULT_SETTINGS = {
                 ownerName: 'মোঃ অপু আহমেদ',
                 ownerNid: 'ভেরিফাইড (সেটিংস থেকে NID বসান)',
-                ownerAddress: '৯৫/১, গ্যাস রোড, হমতপুর, পাড়াডগার, যাত্রাবাড়ী, ঢাকা',
+                ownerAddress: '৯৫/১, গ্যাস রোড, রহমতপুর, পাড়াডগার, যাত্রাবাড়ী, ঢাকা',
                 phone: '01601499664',
                 wa: '8801601499664',
                 messenger: 'https://m.me/',
@@ -4201,34 +4206,53 @@
                 });
             }
             
-            function enterAdminPanel() {
-                document.getElementById('customer-view').classList.add('hidden');
-                document.getElementById('public-bottom-nav').classList.add('hidden');
-                document.getElementById('admin-view').classList.remove('hidden');
-                switchAdminTab('tab-requests');
-                populateSettingsForm();
-                renderRequests();
-                renderVouchers();
-                renderAccounts();
-                renderNotificationBadgesAndBanners();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-            
-            document.getElementById('btn-admin-logout').addEventListener('click', () => {
-                window.__closeNotifDrawer();
-                document.getElementById('admin-view').classList.add('hidden');
-                document.getElementById('customer-view').classList.remove('hidden');
-                document.getElementById('public-bottom-nav').classList.remove('hidden');
-                switchPublicView('view-home');
-            });
-            
-            document.getElementById('btn-view-customer').addEventListener('click', () => {
-                window.__closeNotifDrawer();
-                document.getElementById('admin-view').classList.add('hidden');
-                document.getElementById('customer-view').classList.remove('hidden');
-                document.getElementById('public-bottom-nav').classList.remove('hidden');
-                switchPublicView('view-home');
-            });
+            // অ্যাডমিন প্যানেলে ঢোকার ফাংশন
+			function enterAdminPanel() {
+				window.__isAdminSession = true; // সেশন চালু রাখা হলো
+				document.getElementById('customer-view').classList.add('hidden');
+				document.getElementById('public-bottom-nav').classList.add('hidden');
+				document.getElementById('btn-back-to-admin')?.classList.add('hidden');
+				document.getElementById('admin-view').classList.remove('hidden');
+				switchAdminTab('tab-requests');
+				populateSettingsForm();
+				renderRequests();
+				renderVouchers();
+				renderAccounts();
+				renderNotificationBadgesAndBanners();
+				window.scrollTo({ top: 0, behavior: 'smooth' });
+			}
+
+			// ১. লগআউট বাটন (সেশন পুরোপুরি শেষ করবে)
+			document.getElementById('btn-admin-logout').addEventListener('click', () => {
+				window.__isAdminSession = false; // সেশন শেষ
+				window.__closeNotifDrawer();
+				document.getElementById('admin-view').classList.add('hidden');
+				document.getElementById('customer-view').classList.remove('hidden');
+				document.getElementById('public-bottom-nav').classList.remove('hidden');
+				document.getElementById('btn-back-to-admin')?.classList.add('hidden'); // ফেরার বাটন লুকাবে
+				switchPublicView('view-home');
+			});
+
+			// ২. কাস্টমার ভিউ বাটন (সেশন ঠিক থাকবে, শুধু ভিউ বদলাবে)
+			document.getElementById('btn-view-customer').addEventListener('click', () => {
+				window.__closeNotifDrawer();
+				document.getElementById('admin-view').classList.add('hidden');
+				document.getElementById('customer-view').classList.remove('hidden');
+				document.getElementById('public-bottom-nav').classList.remove('hidden');
+				// সেশন থাকলে "অ্যাডমিনে ফিরুন" বাটন দেখাবে
+				if (window.__isAdminSession) {
+					document.getElementById('btn-back-to-admin')?.classList.remove('hidden');
+				}
+				switchPublicView('view-home');
+			});
+
+			// ৩. পিন ছাড়াই আবার অ্যাডমিনে ফেরার বাটন
+			document.getElementById('btn-back-to-admin')?.addEventListener('click', () => {
+				if (window.__isAdminSession) {
+					enterAdminPanel();
+				}
+			});
+
             
             function switchAdminTab(tabId) {
                 document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
