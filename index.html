@@ -5434,9 +5434,9 @@
 				const vcCard =
 					document.getElementById('voucher-creator-card') ||
 					document.getElementById('voucher-creator-section') ||
-					vcForm?.closest('[data-voucher-creator]') ||
-					vcForm?.parentElement;
-				if (vcCard && vcCard !== document.body) {
+					vcForm?.closest('[data-voucher-creator]');
+
+				if (vcCard && vcCard !== document.body && vcCard.id !== 'pickup-form-drawer') {
 					vcCard.classList.add('hidden');
 				}
 
