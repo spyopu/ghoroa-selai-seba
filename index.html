@@ -5412,13 +5412,33 @@
 					message: `${voucherData.custName}, আপনার কাপড় সংগ্রহ সম্পন্ন ও ভাউচার (${voucherId}) তৈরি হয়েছে। মোট বকেয়া: ৳${voucherData.totalDue} (ছাড় ৳${appDiscount})।`
 				});
 
-				// 4. Reset form state
+				// 4. Reset form state & auto-hide
 				activeRequestIdForVoucher = null;
 				activeVoucherGps = null;
 				builderItems = [];
 				renderBuilderItems();
-				document.getElementById('vc-notes').value = '';
-				document.getElementById('vc-id').value = generateNextVoucherId();
+
+				const vcForm = document.getElementById('voucher-creator-form');
+				if (vcForm) vcForm.reset();
+
+				const vcIdEl = document.getElementById('vc-id');
+				if (vcIdEl && typeof generateNextVoucherId === 'function') {
+					vcIdEl.value = generateNextVoucherId();
+				}
+
+				const vcDateEl = document.getElementById('vc-delivery-date');
+				if (vcDateEl && typeof getISODateOffset === 'function') {
+					vcDateEl.value = getISODateOffset(3);
+				}
+
+				const vcCard =
+					document.getElementById('voucher-creator-card') ||
+					document.getElementById('voucher-creator-section') ||
+					vcForm?.closest('[data-voucher-creator]') ||
+					vcForm?.parentElement;
+				if (vcCard && vcCard !== document.body) {
+					vcCard.classList.add('hidden');
+				}
 
 				showToast(
 					dbSynced
@@ -5427,6 +5447,7 @@
 				);
 				openVoucherModal(voucherId);
 			});
+
 
             // Voucher Filter Tabs
             function matchesVoucherFilterCategory(v, filterKey) {
