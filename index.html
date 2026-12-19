@@ -2108,418 +2108,416 @@
 		
 		<!-- Settings -->
         <div id="tab-settings" class="admin-tab-panel hidden w-full no-print">
-    <form id="admin-settings-form" class="w-full border-2 border-[#1e3a5f] rounded-none bg-white overflow-hidden">
-        <!-- ১. Settings Hub (লিস্ট ভিউ) -->
-        <div data-settings-hub>
-            <div class="px-4 py-3.5 bg-[#1e3a5f] text-white border-b-2 border-[#1e3a5f] flex items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-base sm:text-lg font-bold tracking-wide">⚙️ সেটিংস</h2>
-                    <p class="text-[11px] sm:text-xs text-white/85">কন্টাক্ট, টেলিগ্রাম, নোটিশ ও মজুরি আলাদাভাবে ম্যানেজ করুন</p>
-                </div>
-            </div>
+			<form id="admin-settings-form" class="w-full border-2 border-[#1e3a5f] rounded-none bg-white overflow-hidden">
+				<!-- ১. Settings Hub (লিস্ট ভিউ) -->
+				<div data-settings-hub>
+					<div class="px-4 py-3.5 bg-[#1e3a5f] text-white border-b-2 border-[#1e3a5f] flex items-center justify-between gap-3">
+						<div>
+							<h2 class="text-base sm:text-lg font-bold tracking-wide">⚙️ সেটিংস</h2>
+							<p class="text-[11px] sm:text-xs text-white/85">কন্টাক্ট, টেলিগ্রাম, নোটিশ ও মজুরি আলাদাভাবে ম্যানেজ করুন</p>
+						</div>
+					</div>
 
-            <!-- সার্চ বার -->
-            <div class="px-4 py-3 bg-[#f8fafc] border-b border-[#1e3a5f]/25">
-                <input type="text" data-settings-search placeholder="সেটিংস খুঁজুন (যেমন: কন্টাক্ট, টেলিগ্রাম, নোটিশ, রেট)..." class="w-full h-10 px-3.5 text-xs sm:text-sm border border-[#1e3a5f]/35 rounded-none bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#1e3a5f]">
-            </div>
+					<!-- সার্চ বার -->
+					<div class="px-4 py-3 bg-[#f8fafc] border-b border-[#1e3a5f]/25">
+						<input type="text" data-settings-search placeholder="সেটিংস খুঁজুন (যেমন: কন্টাক্ট, টেলিগ্রাম, নোটিশ, রেট)..." class="w-full h-10 px-3.5 text-xs sm:text-sm border border-[#1e3a5f]/35 rounded-none bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#1e3a5f]">
+					</div>
 
-            <!-- আলাদা আলাদা লিস্ট আইটেম -->
-            <div data-settings-list class="divide-y divide-[#1e3a5f]/15">
-                <button type="button" data-open-settings-panel="contacts" data-search="contacts owner nid phone whatsapp messenger facebook pin যোগাযোগ" class="w-full flex items-center gap-3.5 px-4 py-3.5 text-left hover:bg-[#f1f5f9] active:bg-[#e2e8f0] transition-colors cursor-pointer">
-                    <span class="w-9 h-9 flex items-center justify-center bg-white text-[#1e3a5f] border border-[#1e3a5f]/35 text-base shrink-0 rounded-full">📞</span>
-                    <div class="min-w-0 flex-1">
-                        <div class="text-sm font-bold text-[#1e3a5f]">Contacts Settings</div>
-                        <div class="text-xs text-slate-600 truncate">স্বত্বাধিকারী, NID, ফোন, WhatsApp, সোশ্যাল লিংক ও PIN</div>
-                    </div>
-                    <span class="text-[#1e3a5f] font-bold text-sm">❯</span>
-                </button>
+					<!-- আলাদা আলাদা লিস্ট আইটেম -->
+					<div data-settings-list class="divide-y divide-[#1e3a5f]/15">
+						<button type="button" data-open-settings-panel="contacts" data-search="contacts owner nid phone whatsapp messenger facebook pin যোগাযোগ" class="w-full flex items-center gap-3.5 px-4 py-3.5 text-left hover:bg-[#f1f5f9] active:bg-[#e2e8f0] transition-colors cursor-pointer">
+							<span class="w-9 h-9 flex items-center justify-center bg-white text-[#1e3a5f] border border-[#1e3a5f]/35 text-base shrink-0 rounded-full">📞</span>
+							<div class="min-w-0 flex-1">
+								<div class="text-sm font-bold text-[#1e3a5f]">Contacts Settings</div>
+								<div class="text-xs text-slate-600 truncate">স্বত্বাধিকারী, NID, ফোন, WhatsApp, সোশ্যাল লিংক ও PIN</div>
+							</div>
+							<span class="text-[#1e3a5f] font-bold text-sm">❯</span>
+						</button>
 
-                <button type="button" data-open-settings-panel="telegram" data-search="telegram bot token chat alert টেলিগ্রাম" class="w-full flex items-center gap-3.5 px-4 py-3.5 text-left hover:bg-[#f1f5f9] active:bg-[#e2e8f0] transition-colors cursor-pointer">
-                    <span class="w-9 h-9 flex items-center justify-center bg-white text-[#0f4c81] border border-[#0f4c81]/35 text-base shrink-0 rounded-full">🔔</span>
-                    <div class="min-w-0 flex-1">
-                        <div class="text-sm font-bold text-[#1e3a5f]">Telegram Notification</div>
-                        <div class="text-xs text-slate-600 truncate">Bot Token, Chat ID, অর্ডার অ্যালার্ট ও টেস্ট মেসেজ</div>
-                    </div>
-                    <span class="text-[#1e3a5f] font-bold text-sm">❯</span>
-                </button>
+						<button type="button" data-open-settings-panel="telegram" data-search="telegram bot token chat alert টেলিগ্রাম" class="w-full flex items-center gap-3.5 px-4 py-3.5 text-left hover:bg-[#f1f5f9] active:bg-[#e2e8f0] transition-colors cursor-pointer">
+							<span class="w-9 h-9 flex items-center justify-center bg-white text-[#0f4c81] border border-[#0f4c81]/35 text-base shrink-0 rounded-full">🔔</span>
+							<div class="min-w-0 flex-1">
+								<div class="text-sm font-bold text-[#1e3a5f]">Telegram Notification</div>
+								<div class="text-xs text-slate-600 truncate">Bot Token, Chat ID, অর্ডার অ্যালার্ট ও টেস্ট মেসেজ</div>
+							</div>
+							<span class="text-[#1e3a5f] font-bold text-sm">❯</span>
+						</button>
 
-                <button type="button" data-open-settings-panel="notice" data-search="notice announcement offer ticker নোটিশ ঘোষণা" class="w-full flex items-center gap-3.5 px-4 py-3.5 text-left hover:bg-[#f1f5f9] active:bg-[#e2e8f0] transition-colors cursor-pointer">
-                    <span class="w-9 h-9 flex items-center justify-center bg-white text-[#9f1239] border border-[#9f1239]/35 text-base shrink-0 rounded-full">📢</span>
-                    <div class="min-w-0 flex-1">
-                        <div class="text-sm font-bold text-[#1e3a5f]">Notice Announcements</div>
-                        <div class="text-xs text-slate-600 truncate">হোম/অ্যাপের উপরের নোটিশ বার, ব্যাজ ও স্ক্রলিং টিকার</div>
-                    </div>
-                    <span class="text-[#1e3a5f] font-bold text-sm">❯</span>
-                </button>
+						<button type="button" data-open-settings-panel="notice" data-search="notice announcement offer ticker নোটিশ ঘোষণা" class="w-full flex items-center gap-3.5 px-4 py-3.5 text-left hover:bg-[#f1f5f9] active:bg-[#e2e8f0] transition-colors cursor-pointer">
+							<span class="w-9 h-9 flex items-center justify-center bg-white text-[#9f1239] border border-[#9f1239]/35 text-base shrink-0 rounded-full">📢</span>
+							<div class="min-w-0 flex-1">
+								<div class="text-sm font-bold text-[#1e3a5f]">Notice Announcements</div>
+								<div class="text-xs text-slate-600 truncate">হোম/অ্যাপের উপরের নোটিশ বার, ব্যাজ ও স্ক্রলিং টিকার</div>
+							</div>
+							<span class="text-[#1e3a5f] font-bold text-sm">❯</span>
+						</button>
 
-                <button type="button" data-open-settings-panel="rates" data-search="rate chart price মজুরি তালিকা থ্রি-পিস কামিজ ফ্রক" class="w-full flex items-center gap-3.5 px-4 py-3.5 text-left hover:bg-[#fff1f2] active:bg-[#ffe4e6] transition-colors cursor-pointer">
-                    <span class="w-9 h-9 flex items-center justify-center bg-white text-[#be123c] border border-[#be123c]/35 text-base shrink-0 rounded-full">💰</span>
-                    <div class="min-w-0 flex-1">
-                        <div class="text-sm font-bold text-[#1e3a5f]">Rate Chart</div>
-                        <div class="text-xs text-slate-600 truncate">মহিলা ও বাচ্চাদের পোশাকের সেলাই মজুরি আপডেট</div>
-                    </div>
-                    <span class="text-[#be123c] font-bold text-sm">❯</span>
-                </button>
-            </div>
-        </div>
+						<button type="button" data-open-settings-panel="rates" data-search="rate chart price মজুরি তালিকা থ্রি-পিস কামিজ ফ্রক" class="w-full flex items-center gap-3.5 px-4 py-3.5 text-left hover:bg-[#fff1f2] active:bg-[#ffe4e6] transition-colors cursor-pointer">
+							<span class="w-9 h-9 flex items-center justify-center bg-white text-[#be123c] border border-[#be123c]/35 text-base shrink-0 rounded-full">💰</span>
+							<div class="min-w-0 flex-1">
+								<div class="text-sm font-bold text-[#1e3a5f]">Rate Chart</div>
+								<div class="text-xs text-slate-600 truncate">মহিলা ও বাচ্চাদের পোশাকের সেলাই মজুরি আপডেট</div>
+							</div>
+							<span class="text-[#be123c] font-bold text-sm">❯</span>
+						</button>
+					</div>
+				</div>
 
-        <!-- ২. Contacts Settings Panel -->
-        <div data-settings-panel="contacts" class="hidden">
-            <div class="px-4 py-3 bg-[#1e3a5f] text-white border-b-2 border-[#1e3a5f] flex items-center justify-between">
-                <button type="button" data-back-settings-hub class="text-xs font-bold border border-white/50 px-2.5 py-1 rounded-none hover:bg-white hover:text-[#1e3a5f] cursor-pointer">← ফিরে যান</button>
-                <h3 class="text-sm font-bold">Contacts Settings</h3>
-                <span class="w-16"></span>
-            </div>
-            <div class="p-4 sm:p-5 space-y-3.5 bg-white">
-                <div>
-                    <label class="block text-xs font-bold text-[#1e3a5f] mb-1">স্বত্বাধিকারীর নাম</label>
-                    <input id="set-owner-name" type="text" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-sm font-bold focus:outline-none focus:border-[#1e3a5f]">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-[#1e3a5f] mb-1">জাতীয় পরিচয়পত্র (NID নম্বর)</label>
-                    <input id="set-owner-nid" type="text" placeholder="আপনার NID নম্বর লিখুন" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-sm font-bold focus:outline-none focus:border-[#1e3a5f]">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-[#1e3a5f] mb-1">ঠিকানা</label>
-                    <input id="set-owner-address" type="text" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-sm focus:outline-none focus:border-[#1e3a5f]">
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-[#1e3a5f] mb-1">সরাসরি কল নম্বর (১১ ডিজিট)</label>
-                        <input id="set-phone" type="text" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-sm font-bold focus:outline-none focus:border-[#1e3a5f]">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-[#1e3a5f] mb-1">WhatsApp নম্বর</label>
-                        <input id="set-wa" type="text" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-sm font-bold focus:outline-none focus:border-[#1e3a5f]">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-[#1e3a5f] mb-1">Messenger পেজ লিংক</label>
-                    <input id="set-messenger" type="url" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-sm focus:outline-none focus:border-[#1e3a5f]">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-[#1e3a5f] mb-1">Facebook পেজ লিংক</label>
-                    <input id="set-fb" type="url" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-sm focus:outline-none focus:border-[#1e3a5f]">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-[#1e3a5f] mb-1">অ্যাডমিন PIN</label>
-                    <input id="set-pin" type="text" inputmode="numeric" maxlength="6" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-sm font-bold focus:outline-none focus:border-[#1e3a5f]">
-                </div>
-                <button type="submit" class="w-full bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold py-2.5 border border-black rounded-none text-sm cursor-pointer">সেটিংস সেভ করুন</button>
-            </div>
-        </div>
+				<!-- ২. Contacts Settings Panel -->
+				<div data-settings-panel="contacts" class="hidden">
+					<div class="px-4 py-3 bg-[#1e3a5f] text-white border-b-2 border-[#1e3a5f] flex items-center justify-between">
+						<button type="button" data-back-settings-hub class="text-xs font-bold border border-white/50 px-2.5 py-1 rounded-none hover:bg-white hover:text-[#1e3a5f] cursor-pointer">← ফিরে যান</button>
+						<h3 class="text-sm font-bold">Contacts Settings</h3>
+						<span class="w-16"></span>
+					</div>
+					<div class="p-4 sm:p-5 space-y-3.5 bg-white">
+						<div>
+							<label class="block text-xs font-bold text-[#1e3a5f] mb-1">স্বত্বাধিকারীর নাম</label>
+							<input id="set-owner-name" type="text" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-sm font-bold focus:outline-none focus:border-[#1e3a5f]">
+						</div>
+						<div>
+							<label class="block text-xs font-bold text-[#1e3a5f] mb-1">জাতীয় পরিচয়পত্র (NID নম্বর)</label>
+							<input id="set-owner-nid" type="text" placeholder="আপনার NID নম্বর লিখুন" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-sm font-bold focus:outline-none focus:border-[#1e3a5f]">
+						</div>
+						<div>
+							<label class="block text-xs font-bold text-[#1e3a5f] mb-1">ঠিকানা</label>
+							<input id="set-owner-address" type="text" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-sm focus:outline-none focus:border-[#1e3a5f]">
+						</div>
+						<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+							<div>
+								<label class="block text-xs font-bold text-[#1e3a5f] mb-1">সরাসরি কল নম্বর (১১ ডিজিট)</label>
+								<input id="set-phone" type="text" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-sm font-bold focus:outline-none focus:border-[#1e3a5f]">
+							</div>
+							<div>
+								<label class="block text-xs font-bold text-[#1e3a5f] mb-1">WhatsApp নম্বর</label>
+								<input id="set-wa" type="text" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-sm font-bold focus:outline-none focus:border-[#1e3a5f]">
+							</div>
+						</div>
+						<div>
+							<label class="block text-xs font-bold text-[#1e3a5f] mb-1">Messenger পেজ লিংক</label>
+							<input id="set-messenger" type="url" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-sm focus:outline-none focus:border-[#1e3a5f]">
+						</div>
+						<div>
+							<label class="block text-xs font-bold text-[#1e3a5f] mb-1">Facebook পেজ লিংক</label>
+							<input id="set-fb" type="url" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-sm focus:outline-none focus:border-[#1e3a5f]">
+						</div>
+						<div>
+							<label class="block text-xs font-bold text-[#1e3a5f] mb-1">অ্যাডমিন PIN</label>
+							<input id="set-pin" type="text" inputmode="numeric" maxlength="6" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-sm font-bold focus:outline-none focus:border-[#1e3a5f]">
+						</div>
+						<button type="submit" class="w-full bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold py-2.5 border border-black rounded-none text-sm cursor-pointer">সেটিংস সেভ করুন</button>
+					</div>
+				</div>
 
-        <!-- ৩. Telegram Notification Panel -->
-        <div data-settings-panel="telegram" class="hidden">
-            <div class="px-4 py-3 bg-[#1e3a5f] text-white border-b-2 border-[#1e3a5f] flex items-center justify-between">
-                <button type="button" data-back-settings-hub class="text-xs font-bold border border-white/50 px-2.5 py-1 rounded-none hover:bg-white hover:text-[#1e3a5f] cursor-pointer">← ফিরে যান</button>
-                <h3 class="text-sm font-bold">Telegram Notification</h3>
-                <span class="w-16"></span>
-            </div>
-            <div class="p-4 sm:p-5 space-y-3.5 bg-white">
-                <div class="flex items-center justify-between border border-[#1e3a5f]/25 bg-[#f8fafc] px-3 py-2.5">
-                    <span class="text-xs sm:text-sm font-bold text-[#1e3a5f]">Telegram অর্ডার অ্যালার্ট</span>
-                    <label class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f4c81] cursor-pointer">
-                        <input id="set-tg-enabled" type="checkbox" checked class="w-4 h-4 accent-[#1e3a5f]">
-                        <span>চালু রাখুন</span>
-                    </label>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-[#1e3a5f] mb-1">Telegram Bot Token</label>
-                    <input id="set-tg-token" type="text" placeholder="Bot Token" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-xs font-mono focus:outline-none focus:border-[#1e3a5f]">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-[#1e3a5f] mb-1">Telegram Chat ID</label>
-                    <div class="flex gap-2">
-                        <input id="set-tg-chat-id" type="text" placeholder="Chat ID" class="flex-1 border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-xs font-mono focus:outline-none focus:border-[#1e3a5f]">
-                        <button type="button" id="btn-test-telegram" class="border border-[#1e3a5f] bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold px-3.5 py-2 rounded-none text-xs cursor-pointer shrink-0">টেস্ট মেসেজ</button>
-                    </div>
-                </div>
-                <button type="submit" class="w-full bg-[#be123c] hover:bg-[#9f1239] text-white font-bold py-2.5 border border-black rounded-none text-sm cursor-pointer">সেটিংস সেভ করুন</button>
-            </div>
-        </div>
+				<!-- ৩. Telegram Notification Panel -->
+				<div data-settings-panel="telegram" class="hidden">
+					<div class="px-4 py-3 bg-[#1e3a5f] text-white border-b-2 border-[#1e3a5f] flex items-center justify-between">
+						<button type="button" data-back-settings-hub class="text-xs font-bold border border-white/50 px-2.5 py-1 rounded-none hover:bg-white hover:text-[#1e3a5f] cursor-pointer">← ফিরে যান</button>
+						<h3 class="text-sm font-bold">Telegram Notification</h3>
+						<span class="w-16"></span>
+					</div>
+					<div class="p-4 sm:p-5 space-y-3.5 bg-white">
+						<div class="flex items-center justify-between border border-[#1e3a5f]/25 bg-[#f8fafc] px-3 py-2.5">
+							<span class="text-xs sm:text-sm font-bold text-[#1e3a5f]">Telegram অর্ডার অ্যালার্ট</span>
+							<label class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f4c81] cursor-pointer">
+								<input id="set-tg-enabled" type="checkbox" checked class="w-4 h-4 accent-[#1e3a5f]">
+								<span>চালু রাখুন</span>
+							</label>
+						</div>
+						<div>
+							<label class="block text-xs font-bold text-[#1e3a5f] mb-1">Telegram Bot Token</label>
+							<input id="set-tg-token" type="text" placeholder="Bot Token" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-xs font-mono focus:outline-none focus:border-[#1e3a5f]">
+						</div>
+						<div>
+							<label class="block text-xs font-bold text-[#1e3a5f] mb-1">Telegram Chat ID</label>
+							<div class="flex gap-2">
+								<input id="set-tg-chat-id" type="text" placeholder="Chat ID" class="flex-1 border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-xs font-mono focus:outline-none focus:border-[#1e3a5f]">
+								<button type="button" id="btn-test-telegram" class="border border-[#1e3a5f] bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold px-3.5 py-2 rounded-none text-xs cursor-pointer shrink-0">টেস্ট মেসেজ</button>
+							</div>
+						</div>
+						<button type="submit" class="w-full bg-[#be123c] hover:bg-[#9f1239] text-white font-bold py-2.5 border border-black rounded-none text-sm cursor-pointer">সেটিংস সেভ করুন</button>
+					</div>
+				</div>
 
-        <!-- ৪. Notice Announcements Panel -->
-        <div data-settings-panel="notice" class="hidden">
-            <div class="px-4 py-3 bg-[#1e3a5f] text-white border-b-2 border-[#1e3a5f] flex items-center justify-between">
-                <button type="button" data-back-settings-hub class="text-xs font-bold border border-white/50 px-2.5 py-1 rounded-none hover:bg-white hover:text-[#1e3a5f] cursor-pointer">← ফিরে যান</button>
-                <h3 class="text-sm font-bold">Notice Announcements</h3>
-                <span class="w-16"></span>
-            </div>
-            <div class="p-4 sm:p-5 space-y-3.5 bg-white">
-                <div class="flex items-center justify-between gap-2 border border-[#1e3a5f]/25 bg-[#f8fafc] px-3 py-2.5">
-                    <span class="text-xs sm:text-sm font-bold text-[#1e3a5f]">নোটিশ বার সেটিংস</span>
-                    <label class="inline-flex items-center gap-1.5 text-xs font-bold text-[#be123c] cursor-pointer">
-                        <input id="set-notice-enabled" type="checkbox" checked class="w-4 h-4 accent-[#be123c]">
-                        <span>নোটিশ চালু</span>
-                    </label>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-xs font-bold text-[#1e3a5f] mb-1" for="set-notice-badge">ব্যাজ লেবেল</label>
-                        <input id="set-notice-badge" type="text" placeholder="যেমন: নোটিশ / অফার" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-1.5 text-xs sm:text-sm font-bold focus:outline-none focus:border-[#1e3a5f]">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-[#1e3a5f] mb-1" for="set-notice-type">স্টাইল / ধরন</label>
-                        <select id="set-notice-type" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-1.5 text-xs sm:text-sm font-bold bg-white focus:outline-none focus:border-[#1e3a5f]">
-                            <option value="INFO">সাধারণ নোটিশ (Navy)</option>
-                            <option value="OFFER">অফার / আপডেট (Emerald)</option>
-                            <option value="URGENT">জরুরি ঘোষণা (Rose)</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-[#1e3a5f] mb-1" for="set-notice-text">নোটিশের বার্তা</label>
-                    <input id="set-notice-text" type="text" placeholder="যেমন: ৮+ বছরের অভিজ্ঞতায় বাসায় বসে নিজেরাই সেলাই করি।" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-[#1e3a5f]">
-                </div>
-                <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
-                    <input id="set-notice-scroll" type="checkbox" class="w-4 h-4 accent-[#1e3a5f]">
-                    <span>লম্বা বার্তা হলে স্ক্রলিং টিকার চালু করুন</span>
-                </label>
-                <button type="submit" class="w-full bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold py-2.5 border border-black rounded-none text-sm cursor-pointer">সেটিংস সেভ করুন</button>
-            </div>
-        </div>
+				<!-- ৪. Notice Announcements Panel -->
+				<div data-settings-panel="notice" class="hidden">
+					<div class="px-4 py-3 bg-[#1e3a5f] text-white border-b-2 border-[#1e3a5f] flex items-center justify-between">
+						<button type="button" data-back-settings-hub class="text-xs font-bold border border-white/50 px-2.5 py-1 rounded-none hover:bg-white hover:text-[#1e3a5f] cursor-pointer">← ফিরে যান</button>
+						<h3 class="text-sm font-bold">Notice Announcements</h3>
+						<span class="w-16"></span>
+					</div>
+					<div class="p-4 sm:p-5 space-y-3.5 bg-white">
+						<div class="flex items-center justify-between gap-2 border border-[#1e3a5f]/25 bg-[#f8fafc] px-3 py-2.5">
+							<span class="text-xs sm:text-sm font-bold text-[#1e3a5f]">নোটিশ বার সেটিংস</span>
+							<label class="inline-flex items-center gap-1.5 text-xs font-bold text-[#be123c] cursor-pointer">
+								<input id="set-notice-enabled" type="checkbox" checked class="w-4 h-4 accent-[#be123c]">
+								<span>নোটিশ চালু</span>
+							</label>
+						</div>
+						<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+							<div>
+								<label class="block text-xs font-bold text-[#1e3a5f] mb-1" for="set-notice-badge">ব্যাজ লেবেল</label>
+								<input id="set-notice-badge" type="text" placeholder="যেমন: নোটিশ / অফার" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-1.5 text-xs sm:text-sm font-bold focus:outline-none focus:border-[#1e3a5f]">
+							</div>
+							<div>
+								<label class="block text-xs font-bold text-[#1e3a5f] mb-1" for="set-notice-type">স্টাইল / ধরন</label>
+								<select id="set-notice-type" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-1.5 text-xs sm:text-sm font-bold bg-white focus:outline-none focus:border-[#1e3a5f]">
+									<option value="INFO">সাধারণ নোটিশ (Navy)</option>
+									<option value="OFFER">অফার / আপডেট (Emerald)</option>
+									<option value="URGENT">জরুরি ঘোষণা (Rose)</option>
+								</select>
+							</div>
+						</div>
+						<div>
+							<label class="block text-xs font-bold text-[#1e3a5f] mb-1" for="set-notice-text">নোটিশের বার্তা</label>
+							<input id="set-notice-text" type="text" placeholder="যেমন: ৮+ বছরের অভিজ্ঞতায় বাসায় বসে নিজেরাই সেলাই করি।" class="w-full border border-[#1e3a5f]/35 rounded-none px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-[#1e3a5f]">
+						</div>
+						<label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+							<input id="set-notice-scroll" type="checkbox" class="w-4 h-4 accent-[#1e3a5f]">
+							<span>লম্বা বার্তা হলে স্ক্রলিং টিকার চালু করুন</span>
+						</label>
+						<button type="submit" class="w-full bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold py-2.5 border border-black rounded-none text-sm cursor-pointer">সেটিংস সেভ করুন</button>
+					</div>
+				</div>
 
-        <!-- ৫. Rate Chart Panel -->
-        <div data-settings-panel="rates" class="hidden">
-            <div class="px-4 py-3 bg-[#1e3a5f] text-white border-b-2 border-[#1e3a5f] flex items-center justify-between">
-                <button type="button" data-back-settings-hub class="text-xs font-bold border border-white/50 px-2.5 py-1 rounded-none hover:bg-white hover:text-[#1e3a5f] cursor-pointer">← ফিরে যান</button>
-                <h3 class="text-sm font-bold">Rate Chart (মজুরি তালিকা)</h3>
-                <span class="w-16"></span>
-            </div>
-            <div class="p-4 sm:p-5 space-y-3 bg-white">
-                <div data-rate-chart-rows class="divide-y divide-[#1e3a5f]/15 border border-[#1e3a5f]/30"></div>
-                <div class="flex gap-2">
-                    <button type="button" data-reset-rate-chart class="flex-1 h-10 bg-white text-[#1e3a5f] font-bold border border-[#1e3a5f] rounded-none text-xs cursor-pointer hover:bg-[#f1f5f9]">ডিফল্ট রেট</button>
-                    <button type="button" data-save-rate-chart class="flex-1 h-10 bg-[#be123c] text-white font-bold border border-black rounded-none text-xs cursor-pointer hover:bg-[#9f1239]">রেট সংরক্ষণ</button>
-                </div>
-            </div>
-        </div>
-    </form>
-</div>
+				<!-- ৫. Rate Chart Panel -->
+				<div data-settings-panel="rates" class="hidden">
+					<div class="px-4 py-3 bg-[#1e3a5f] text-white border-b-2 border-[#1e3a5f] flex items-center justify-between">
+						<button type="button" data-back-settings-hub class="text-xs font-bold border border-white/50 px-2.5 py-1 rounded-none hover:bg-white hover:text-[#1e3a5f] cursor-pointer">← ফিরে যান</button>
+						<h3 class="text-sm font-bold">Rate Chart (মজুরি তালিকা)</h3>
+						<span class="w-16"></span>
+					</div>
+					<div class="p-4 sm:p-5 space-y-3 bg-white">
+						<div data-rate-chart-rows class="divide-y divide-[#1e3a5f]/15 border border-[#1e3a5f]/30"></div>
+						<div class="flex gap-2">
+							<button type="button" data-reset-rate-chart class="flex-1 h-10 bg-white text-[#1e3a5f] font-bold border border-[#1e3a5f] rounded-none text-xs cursor-pointer hover:bg-[#f1f5f9]">ডিফল্ট রেট</button>
+							<button type="button" data-save-rate-chart class="flex-1 h-10 bg-[#be123c] text-white font-bold border border-black rounded-none text-xs cursor-pointer hover:bg-[#9f1239]">রেট সংরক্ষণ</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
 
-<script>
-(() => {
-    const tab = document.getElementById('tab-settings');
-    if (!tab) return;
+		<script>
+		(() => {
+			const tab = document.getElementById('tab-settings');
+			if (!tab) return;
 
-    const hub = tab.querySelector('[data-settings-hub]');
-    const panels = tab.querySelectorAll('[data-settings-panel]');
-    const search = tab.querySelector('[data-settings-search]');
-    const rateRowsEl = tab.querySelector('[data-rate-chart-rows]');
-    const form = document.getElementById('admin-settings-form');
+			const hub = tab.querySelector('[data-settings-hub]');
+			const panels = tab.querySelectorAll('[data-settings-panel]');
+			const search = tab.querySelector('[data-settings-search]');
+			const rateRowsEl = tab.querySelector('[data-rate-chart-rows]');
+			const form = document.getElementById('admin-settings-form');
 
-    const SETTINGS_KEY = 'dd_tailor_admin_settings_v1';
-    const RATE_KEY = 'dd_tailor_rate_chart_v1';
+			const SETTINGS_KEY = 'dd_tailor_admin_settings_v1';
+			const RATE_KEY = 'dd_tailor_rate_chart_v1';
 
-    const DEFAULT_RATES = {
-        women: [
-            { id: 'three_piece', name: 'থ্রি-পিস (সাধারণ)', price: '৳ ১৫০' },
-            { id: 'kameez', name: 'কামিজ (সাধারণ)', price: '৳ ১০০' },
-            { id: 'salwar', name: 'সালোয়ার (সাধারণ)', price: '৳ ৮০' },
-            { id: 'palazzo', name: 'প্লাজু (সাধারণ)', price: '৳ ৮০' },
-            { id: 'hijab', name: 'হিজাব (সাধারণ)', price: '৳ ১০০' },
-            { id: 'maxi', name: 'ম্যাক্সি (সাধারণ)', price: '৳ ১২০' },
-            { id: 'anarkali', name: 'আনারকলি (সাধারণ)', price: '৳ ১৫০' }
-        ],
-        kids: [
-            { id: 'baby_frock', name: 'বেবি ফ্রক (বয়স ভেদে)', price: '৳ ১০০ – ২০০' },
-            { id: 'fitting', name: 'ফিটিং (কাজ ভেদে)', price: '৳ ৫০ – ১০০' }
-        ],
-        note: '* ডিজাইন, লেইস বা এক্সট্রা কাজের ওপর ভিত্তি করে মজুরি কিছুটা কম-বেশি হতে পারে। কাপড় সংগ্রহের সময়ই চূড়ান্ত মজুরি জানিয়ে দেওয়া হয়।'
-    };
+			const DEFAULT_RATES = {
+				women: [
+					{ id: 'three_piece', name: 'থ্রি-পিস (সাধারণ)', price: '৳ ১৫০' },
+					{ id: 'kameez', name: 'কামিজ (সাধারণ)', price: '৳ ১০০' },
+					{ id: 'salwar', name: 'সালোয়ার (সাধারণ)', price: '৳ ৮০' },
+					{ id: 'palazzo', name: 'প্লাজু (সাধারণ)', price: '৳ ৮০' },
+					{ id: 'hijab', name: 'হিজাব (সাধারণ)', price: '৳ ১০০' },
+					{ id: 'maxi', name: 'ম্যাক্সি (সাধারণ)', price: '৳ ১২০' },
+					{ id: 'anarkali', name: 'আনারকলি (সাধারণ)', price: '৳ ১৫০' }
+				],
+				kids: [
+					{ id: 'baby_frock', name: 'বেবি ফ্রক (বয়স ভেদে)', price: '৳ ১০০ – ২০০' },
+					{ id: 'fitting', name: 'ফিটিং (কাজ ভেদে)', price: '৳ ৫০ – ১০০' }
+				],
+				note: '* ডিজাইন, লেইস বা এক্সট্রা কাজের ওপর ভিত্তি করে মজুরি কিছুটা কম-বেশি হতে পারে। কাপড় সংগ্রহের সময়ই চূড়ান্ত মজুরি জানিয়ে দেওয়া হয়।'
+			};
 
-    const cloneDefaultRates = () => ({
-        women: DEFAULT_RATES.women.map((x) => ({ ...x })),
-        kids: DEFAULT_RATES.kids.map((x) => ({ ...x })),
-        note: DEFAULT_RATES.note
-    });
+			const cloneDefaultRates = () => ({
+				women: DEFAULT_RATES.women.map((x) => ({ ...x })),
+				kids: DEFAULT_RATES.kids.map((x) => ({ ...x })),
+				note: DEFAULT_RATES.note
+			});
 
-    const loadRates = () => {
-        try {
-            const raw = JSON.parse(localStorage.getItem(RATE_KEY) || 'null');
-            if (raw && Array.isArray(raw.women) && Array.isArray(raw.kids)) {
-                return {
-                    women: raw.women,
-                    kids: raw.kids,
-                    note: typeof raw.note === 'string' ? raw.note : DEFAULT_RATES.note
-                };
-            }
-            return cloneDefaultRates();
-        } catch {
-            return cloneDefaultRates();
-        }
-    };
+			const loadRates = () => {
+				try {
+					const raw = JSON.parse(localStorage.getItem(RATE_KEY) || 'null');
+					if (raw && Array.isArray(raw.women) && Array.isArray(raw.kids)) {
+						return {
+							women: raw.women,
+							kids: raw.kids,
+							note: typeof raw.note === 'string' ? raw.note : DEFAULT_RATES.note
+						};
+					}
+					return cloneDefaultRates();
+				} catch {
+					return cloneDefaultRates();
+				}
+			};
 
-    let rates = loadRates();
+			let rates = loadRates();
 
-    const showHub = () => {
-        panels.forEach((p) => p.classList.add('hidden'));
-        hub.classList.remove('hidden');
-    };
+			const showHub = () => {
+				panels.forEach((p) => p.classList.add('hidden'));
+				hub.classList.remove('hidden');
+			};
 
-    const renderClientRateDrawer = () => {
-        const clientPanel = document.querySelector('[data-drawer-panel="drawer-rates"]');
-        if (!clientPanel) return;
+			const renderClientRateDrawer = () => {
+				const clientPanel = document.querySelector('[data-drawer-panel="drawer-rates"]');
+				if (!clientPanel) return;
 
-        const renderRows = (items) => items.map((item) => `
-            <div class="flex justify-between items-center py-2 px-2.5">
-                <span class="text-slate-700 font-medium">${item.name}</span>
-                <span class="font-bold text-[#1e3a5f]">${item.price}</span>
-            </div>
-        `).join('');
+				const renderRows = (items) => items.map((item) => `
+					<div class="flex justify-between items-center py-2 px-2.5">
+						<span class="text-slate-700 font-medium">${item.name}</span>
+						<span class="font-bold text-[#1e3a5f]">${item.price}</span>
+					</div>
+				`).join('');
 
-        clientPanel.innerHTML = `
-            <div>
-                <h4 class="text-xs font-bold text-white bg-[#1e3a5f] border border-[#1e3a5f] px-3 py-1.5 rounded-none mb-2">মহিলাদের পোশাক</h4>
-                <div class="divide-y divide-slate-200 text-xs sm:text-sm border border-black/15">${renderRows(rates.women)}</div>
-            </div>
-            <div>
-                <h4 class="text-xs font-bold text-white bg-[#1e3a5f] border border-[#1e3a5f] px-3 py-1.5 rounded-none mb-2">বাচ্চাদের পোশাক</h4>
-                <div class="divide-y divide-slate-200 text-xs sm:text-sm border border-black/15">${renderRows(rates.kids)}</div>
-            </div>
-            <p class="text-[11px] text-[#be123c] font-medium bg-rose-50/70 p-2 rounded-none border border-black/15 leading-relaxed">
-                ${rates.note}
-            </p>
-        `;
-    };
+				clientPanel.innerHTML = `
+					<div>
+						<h4 class="text-xs font-bold text-white bg-[#1e3a5f] border border-[#1e3a5f] px-3 py-1.5 rounded-none mb-2">মহিলাদের পোশাক</h4>
+						<div class="divide-y divide-slate-200 text-xs sm:text-sm border border-black/15">${renderRows(rates.women)}</div>
+					</div>
+					<div>
+						<h4 class="text-xs font-bold text-white bg-[#1e3a5f] border border-[#1e3a5f] px-3 py-1.5 rounded-none mb-2">বাচ্চাদের পোশাক</h4>
+						<div class="divide-y divide-slate-200 text-xs sm:text-sm border border-black/15">${renderRows(rates.kids)}</div>
+					</div>
+					<p class="text-[11px] text-[#be123c] font-medium bg-rose-50/70 p-2 rounded-none border border-black/15 leading-relaxed">
+						${rates.note}
+					</p>
+				`;
+			};
 
-    const renderRateEditor = () => {
-        if (!rateRowsEl) return;
+			const renderRateEditor = () => {
+				if (!rateRowsEl) return;
 
-        const sectionHtml = (title, group, items) => `
-            <div class="bg-[#1e3a5f] text-white px-3 py-1.5 text-[11px] font-bold tracking-wide">${title}</div>
-            ${items.map((item, idx) => `
-                <div class="flex items-center justify-between gap-2 px-3 py-2 bg-white text-xs sm:text-sm">
-                    <span class="text-slate-800 font-medium truncate">${item.name}</span>
-                    <input type="text" data-rate-group="${group}" data-rate-index="${idx}" value="${item.price}" class="w-28 h-8 px-2 border border-[#1e3a5f]/35 rounded-none text-right font-bold text-[#1e3a5f] focus:outline-none focus:border-[#be123c]">
-                </div>
-            `).join('')}
-        `;
+				const sectionHtml = (title, group, items) => `
+					<div class="bg-[#1e3a5f] text-white px-3 py-1.5 text-[11px] font-bold tracking-wide">${title}</div>
+					${items.map((item, idx) => `
+						<div class="flex items-center justify-between gap-2 px-3 py-2 bg-white text-xs sm:text-sm">
+							<span class="text-slate-800 font-medium truncate">${item.name}</span>
+							<input type="text" data-rate-group="${group}" data-rate-index="${idx}" value="${item.price}" class="w-28 h-8 px-2 border border-[#1e3a5f]/35 rounded-none text-right font-bold text-[#1e3a5f] focus:outline-none focus:border-[#be123c]">
+						</div>
+					`).join('')}
+				`;
 
-        rateRowsEl.innerHTML =
-            sectionHtml('মহিলাদের পোশাক', 'women', rates.women) +
-            sectionHtml('বাচ্চাদের পোশাক', 'kids', rates.kids);
-    };
+				rateRowsEl.innerHTML =
+					sectionHtml('মহিলাদের পোশাক', 'women', rates.women) +
+					sectionHtml('বাচ্চাদের পোশাক', 'kids', rates.kids);
+			};
 
-    const hydrateSettingsForm = () => {
-        try {
-            const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
-            if (!saved) return;
-            const setVal = (id, v) => {
-                const el = document.getElementById(id);
-                if (el && v !== undefined) el.value = v;
-            };
-            const setChk = (id, v) => {
-                const el = document.getElementById(id);
-                if (el && typeof v === 'boolean') el.checked = v;
-            };
+			const hydrateSettingsForm = () => {
+				try {
+					const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
+					if (!saved) return;
+					const setVal = (id, v) => {
+						const el = document.getElementById(id);
+						if (el && v !== undefined) el.value = v;
+					};
+					const setChk = (id, v) => {
+						const el = document.getElementById(id);
+						if (el && typeof v === 'boolean') el.checked = v;
+					};
 
-            setVal('set-owner-name', saved.ownerName);
-            setVal('set-owner-nid', saved.ownerNid);
-            setVal('set-owner-address', saved.ownerAddress);
-            setVal('set-phone', saved.phone);
-            setVal('set-wa', saved.whatsapp);
-            setVal('set-messenger', saved.messenger);
-            setVal('set-fb', saved.facebook);
-            setVal('set-pin', saved.pin);
+					setVal('set-owner-name', saved.ownerName);
+					setVal('set-owner-nid', saved.ownerNid);
+					setVal('set-owner-address', saved.ownerAddress);
+					setVal('set-phone', saved.phone);
+					setVal('set-wa', saved.whatsapp);
+					setVal('set-messenger', saved.messenger);
+					setVal('set-fb', saved.facebook);
+					setVal('set-pin', saved.pin);
 
-            setChk('set-tg-enabled', saved.telegram?.enabled);
-            setVal('set-tg-token', saved.telegram?.token);
-            setVal('set-tg-chat-id', saved.telegram?.chatId);
+					setChk('set-tg-enabled', saved.telegram?.enabled);
+					setVal('set-tg-token', saved.telegram?.token);
+					setVal('set-tg-chat-id', saved.telegram?.chatId);
 
-            setChk('set-notice-enabled', saved.notice?.enabled);
-            setVal('set-notice-badge', saved.notice?.badge);
-            setVal('set-notice-type', saved.notice?.type);
-            setVal('set-notice-text', saved.notice?.text);
-            setChk('set-notice-scroll', saved.notice?.scroll);
-        } catch {
-            // ignore storage errors
-        }
-    };
+					setChk('set-notice-enabled', saved.notice?.enabled);
+					setVal('set-notice-badge', saved.notice?.badge);
+					setVal('set-notice-type', saved.notice?.type);
+					setVal('set-notice-text', saved.notice?.text);
+					setChk('set-notice-scroll', saved.notice?.scroll);
+				} catch {
+					// ignore storage errors
+				}
+			};
 
-    const saveState = () => {
-        const payload = {
-            ownerName: document.getElementById('set-owner-name')?.value.trim() || '',
-            ownerNid: document.getElementById('set-owner-nid')?.value.trim() || '',
-            ownerAddress: document.getElementById('set-owner-address')?.value.trim() || '',
-            phone: document.getElementById('set-phone')?.value.trim() || '',
-            whatsapp: document.getElementById('set-wa')?.value.trim() || '',
-            messenger: document.getElementById('set-messenger')?.value.trim() || '',
-            facebook: document.getElementById('set-fb')?.value.trim() || '',
-            pin: document.getElementById('set-pin')?.value.trim() || '',
-            telegram: {
-                enabled: Boolean(document.getElementById('set-tg-enabled')?.checked),
-                token: document.getElementById('set-tg-token')?.value.trim() || '',
-                chatId: document.getElementById('set-tg-chat-id')?.value.trim() || ''
-            },
-            notice: {
-                enabled: Boolean(document.getElementById('set-notice-enabled')?.checked),
-                badge: document.getElementById('set-notice-badge')?.value.trim() || '',
-                type: document.getElementById('set-notice-type')?.value || 'INFO',
-                text: document.getElementById('set-notice-text')?.value.trim() || '',
-                scroll: Boolean(document.getElementById('set-notice-scroll')?.checked)
-            }
-        };
+			const saveState = () => {
+				const payload = {
+					ownerName: document.getElementById('set-owner-name')?.value.trim() || '',
+					ownerNid: document.getElementById('set-owner-nid')?.value.trim() || '',
+					ownerAddress: document.getElementById('set-owner-address')?.value.trim() || '',
+					phone: document.getElementById('set-phone')?.value.trim() || '',
+					whatsapp: document.getElementById('set-wa')?.value.trim() || '',
+					messenger: document.getElementById('set-messenger')?.value.trim() || '',
+					facebook: document.getElementById('set-fb')?.value.trim() || '',
+					pin: document.getElementById('set-pin')?.value.trim() || '',
+					telegram: {
+						enabled: Boolean(document.getElementById('set-tg-enabled')?.checked),
+						token: document.getElementById('set-tg-token')?.value.trim() || '',
+						chatId: document.getElementById('set-tg-chat-id')?.value.trim() || ''
+					},
+					notice: {
+						enabled: Boolean(document.getElementById('set-notice-enabled')?.checked),
+						badge: document.getElementById('set-notice-badge')?.value.trim() || '',
+						type: document.getElementById('set-notice-type')?.value || 'INFO',
+						text: document.getElementById('set-notice-text')?.value.trim() || '',
+						scroll: Boolean(document.getElementById('set-notice-scroll')?.checked)
+					}
+				};
 
-        localStorage.setItem(SETTINGS_KEY, JSON.stringify(payload));
-        localStorage.setItem(RATE_KEY, JSON.stringify(rates));
-        renderClientRateDrawer();
-        window.dispatchEvent(new CustomEvent('dd:settings-saved', { detail: { settings: payload, rates } }));
-    };
+				localStorage.setItem(SETTINGS_KEY, JSON.stringify(payload));
+				localStorage.setItem(RATE_KEY, JSON.stringify(rates));
+				renderClientRateDrawer();
+				window.dispatchEvent(new CustomEvent('dd:settings-saved', { detail: { settings: payload, rates } }));
+			};
 
-    tab.querySelectorAll('[data-open-settings-panel]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const target = btn.getAttribute('data-open-settings-panel');
-            hub.classList.add('hidden');
-            panels.forEach((p) => p.classList.toggle('hidden', p.getAttribute('data-settings-panel') !== target));
-        });
-    });
+			tab.querySelectorAll('[data-open-settings-panel]').forEach((btn) => {
+				btn.addEventListener('click', () => {
+					const target = btn.getAttribute('data-open-settings-panel');
+					hub.classList.add('hidden');
+					panels.forEach((p) => p.classList.toggle('hidden', p.getAttribute('data-settings-panel') !== target));
+				});
+			});
 
-    tab.querySelectorAll('[data-back-settings-hub]').forEach((btn) => btn.addEventListener('click', showHub));
+			tab.querySelectorAll('[data-back-settings-hub]').forEach((btn) => btn.addEventListener('click', showHub));
 
-    search?.addEventListener('input', (e) => {
-        const q = e.target.value.trim().toLowerCase();
-        tab.querySelectorAll('[data-settings-list] [data-search]').forEach((row) => {
-            const hay = (row.textContent + ' ' + row.getAttribute('data-search')).toLowerCase();
-            row.classList.toggle('hidden', Boolean(q) && !hay.includes(q));
-        });
-    });
+			search?.addEventListener('input', (e) => {
+				const q = e.target.value.trim().toLowerCase();
+				tab.querySelectorAll('[data-settings-list] [data-search]').forEach((row) => {
+					const hay = (row.textContent + ' ' + row.getAttribute('data-search')).toLowerCase();
+					row.classList.toggle('hidden', Boolean(q) && !hay.includes(q));
+				});
+			});
 
-    tab.querySelector('[data-save-rate-chart]')?.addEventListener('click', () => {
-        rateRowsEl?.querySelectorAll('[data-rate-group][data-rate-index]').forEach((inp) => {
-            const group = inp.getAttribute('data-rate-group');
-            const idx = Number(inp.getAttribute('data-rate-index'));
-            if (rates[group] && rates[group][idx]) {
-                rates[group][idx].price = inp.value.trim() || rates[group][idx].price;
-            }
-        });
-        saveState();
-        alert('মজুরি তালিকা সংরক্ষণ হয়েছে');
-        showHub();
-    });
+			tab.querySelector('[data-save-rate-chart]')?.addEventListener('click', () => {
+				rateRowsEl?.querySelectorAll('[data-rate-group][data-rate-index]').forEach((inp) => {
+					const group = inp.getAttribute('data-rate-group');
+					const idx = Number(inp.getAttribute('data-rate-index'));
+					if (rates[group] && rates[group][idx]) {
+						rates[group][idx].price = inp.value.trim() || rates[group][idx].price;
+					}
+				});
+				saveState();
+				alert('মজুরি তালিকা সংরক্ষণ হয়েছে');
+				showHub();
+			});
 
-    tab.querySelector('[data-reset-rate-chart]')?.addEventListener('click', () => {
-        rates = cloneDefaultRates();
-        localStorage.setItem(RATE_KEY, JSON.stringify(rates));
-        renderRateEditor();
-        renderClientRateDrawer();
-    });
+			tab.querySelector('[data-reset-rate-chart]')?.addEventListener('click', () => {
+				rates = cloneDefaultRates();
+				localStorage.setItem(RATE_KEY, JSON.stringify(rates));
+				renderRateEditor();
+				renderClientRateDrawer();
+			});
 
-    form?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        saveState();
-        alert('সেটিংস সেভ হয়েছে');
-        showHub();
-    });
+			form?.addEventListener('submit', (e) => {
+				e.preventDefault();
+				saveState();
+				alert('সেটিংস সেভ হয়েছে');
+				showHub();
+			});
 
-    hydrateSettingsForm();
-    renderRateEditor();
-    renderClientRateDrawer();
-})();
-</script>
-
-
+			hydrateSettingsForm();
+			renderRateEditor();
+			renderClientRateDrawer();
+		})();
+		</script>
     </section>
 
     <!-- =====================================================================
