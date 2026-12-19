@@ -482,10 +482,12 @@
 				if (!el) return;
 
 				const lines = [
+					'৮+ বছরের কাজের অভিজ্ঞতা — নিখুঁত কাটিং ও ফিটিং',
 					'ফ্রি হোম পিক-আপ — বাসা থেকেই কাপড় সংগ্রহ',
 					'কোনো অগ্রিম পেমেন্ট নেই — বুঝে পেয়ে টাকা দিন',
 					'যত্নশীল ফিটিং ও সময়মতো ডেলিভারি নিশ্চিত'
 				];
+
 
 				const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 				if (prefersReduced) {
@@ -547,7 +549,7 @@
 				<!-- কলাপসিবল ড্রয়ার ট্যাব (মোবাইলে ২×২ গ্রিড, শার্প রেক্ট্যাঙ্গেল, চিকন কালো বর্ডার) -->
 				<div id="dd-tab-bar" class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist" aria-label="তথ্যসমূহ">
 					<button type="button" data-drawer-target="drawer-faq" aria-expanded="false" class="dd-drawer-btn w-full min-w-0 h-10 sm:h-11 px-3 rounded-none border border-black bg-white text-[#1e3a5f] hover:bg-[#1e3a5f] hover:text-white active:bg-[#152943] active:text-white active:scale-[0.98] text-xs sm:text-sm font-bold cursor-pointer transition-all duration-150 inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
-						<span class="truncate">✨ প্রশ্নোত্তর</span>
+						<span class="truncate">✨ সাধারণ জিজ্ঞাসা</span>
 					</button>
 					<button type="button" data-drawer-target="drawer-rates" aria-expanded="false" class="dd-drawer-btn w-full min-w-0 h-10 sm:h-11 px-3 rounded-none border border-black bg-white text-[#1e3a5f] hover:bg-[#1e3a5f] hover:text-white active:bg-[#152943] active:text-white active:scale-[0.98] text-xs sm:text-sm font-bold cursor-pointer transition-all duration-150 inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
 						<span class="truncate">💰 মজুরি তালিকা</span>
@@ -555,8 +557,8 @@
 					<button type="button" id="btn-toggle-service-area" data-drawer-target="drawer-area" aria-expanded="false" class="dd-drawer-btn w-full min-w-0 h-10 sm:h-11 px-3 rounded-none border border-black bg-white text-[#1e3a5f] hover:bg-[#1e3a5f] hover:text-white active:bg-[#152943] active:text-white active:scale-[0.98] text-xs sm:text-sm font-bold cursor-pointer transition-all duration-150 inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
 						<span class="truncate">📍 সার্ভিস এরিয়া</span>
 					</button>
-					<button type="button" id="btn-toggle-review-drawer" data-drawer-target="drawer-reviews" aria-expanded="false" class="dd-drawer-btn w-full min-w-0 h-10 sm:h-11 px-3 rounded-none border border-black bg-rose-50/70 text-[#be123c] hover:bg-[#be123c] hover:text-white active:bg-[#9f1239] active:text-white active:scale-[0.98] text-xs sm:text-sm font-bold cursor-pointer transition-all duration-150 inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
-						<span class="truncate">⭐ রিভিউ (<span id="home-review-count-badge">0</span>)</span>
+					<button type="button" id="btn-toggle-review-drawer" data-drawer-target="drawer-reviews" aria-expanded="false" class="dd-drawer-btn w-full min-w-0 h-10 sm:h-11 px-3 rounded-none border border-black bg-white text-[#1e3a5f] hover:bg-[#1e3a5f] hover:text-white active:bg-[#152943] active:text-white active:scale-[0.98] text-xs sm:text-sm font-bold cursor-pointer transition-all duration-150 inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+						<span class="truncate">⭐ কাস্টমার রিভিউ (<span id="home-review-count-badge">0</span>)</span>
 					</button>
 				</div>
 
@@ -571,48 +573,57 @@
 						<!-- ১. Q&A -->
 						<div data-drawer-panel="drawer-faq" class="hidden space-y-2">
 							<details name="dd-qa" class="group/item border border-black/25 rounded-none bg-[#f8fafc] overflow-hidden">
-								<summary class="flex items-center justify-between px-3 py-2 text-xs font-bold text-[#1e3a5f] cursor-pointer list-none">
+								<summary class="flex items-center justify-between px-3 py-2 text-xs sm:text-sm font-bold text-[#1e3a5f] cursor-pointer list-none">
 									<span>১. মাপ কীভাবে নেওয়া হয় এবং ফিনিশিং কেমন হবে?</span>
-									<span class="text-[10px] transition-transform duration-200 group-open/item:rotate-180">▼</span>
+									<span class="text-[11px] transition-transform duration-200 group-open/item:rotate-180">▼</span>
 								</summary>
-								<p class="px-3 pb-2.5 text-[11px] sm:text-xs text-slate-600 leading-relaxed border-t border-black/15 pt-2">
-									আপনার বাসা থেকে নতুন কাপড়ের সাথে পুরনো ফিটিং জামা মাপের জন্য সংগ্রহ করা হয়। অভিজ্ঞ কারিগরের মাধ্যমে পুরনো জামার হুবহু মাপ অথবা আপনার দেওয়া নতুন মাপ অনুযায়ী নিখুঁত কাটিং ও যত্নশীল সেলাই নিশ্চিত করা হয়।
+								<p class="px-3 pb-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-black/15 pt-2">
+									আপনার বাসা থেকে নতুন কাপড়ের সাথে পুরনো ফিটিং জামা মাপের জন্য সংগ্রহ করা হয়। ৮+ বছরের অভিজ্ঞতায় বাসায় বসে নিজেরাই পুরনো জামার হুবহু মাপ অথবা আপনার দেওয়া নতুন মাপ অনুযায়ী নিখুঁত কাটিং ও যত্নশীল সেলাই নিশ্চিত করি।
 								</p>
 							</details>
 							<details name="dd-qa" class="group/item border border-black/25 rounded-none bg-[#f8fafc] overflow-hidden">
-								<summary class="flex items-center justify-between px-3 py-2 text-xs font-bold text-[#1e3a5f] cursor-pointer list-none">
+								<summary class="flex items-center justify-between px-3 py-2 text-xs sm:text-sm font-bold text-[#1e3a5f] cursor-pointer list-none">
 									<span>২. সেলাইয়ের মজুরি ও পেমেন্ট পদ্ধতি কী?</span>
-									<span class="text-[10px] transition-transform duration-200 group-open/item:rotate-180">▼</span>
+									<span class="text-[11px] transition-transform duration-200 group-open/item:rotate-180">▼</span>
 								</summary>
-								<p class="px-3 pb-2.5 text-[11px] sm:text-xs text-slate-600 leading-relaxed border-t border-black/15 pt-2">
+								<p class="px-3 pb-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-black/15 pt-2">
 									সাধারণ দোকানের তুলনায় আমাদের মজুরি সাশ্রয়ী ও ন্যায্য। কোনো অগ্রিম পেমেন্টের প্রয়োজন নেই—সেলাই শেষে কাপড় বাসায় ডেলিভারি বুঝে পাওয়ার পর নগদ বা মোবাইল ব্যাংকিংয়ে পেমেন্ট করতে পারবেন।
 								</p>
 							</details>
 							<details name="dd-qa" class="group/item border border-black/25 rounded-none bg-[#f8fafc] overflow-hidden">
-								<summary class="flex items-center justify-between px-3 py-2 text-xs font-bold text-[#1e3a5f] cursor-pointer list-none">
+								<summary class="flex items-center justify-between px-3 py-2 text-xs sm:text-sm font-bold text-[#1e3a5f] cursor-pointer list-none">
 									<span>৩. কাপড় কত দিনে ডেলিভারি পাব?</span>
-									<span class="text-[10px] transition-transform duration-200 group-open/item:rotate-180">▼</span>
+									<span class="text-[11px] transition-transform duration-200 group-open/item:rotate-180">▼</span>
 								</summary>
-								<p class="px-3 pb-2.5 text-[11px] sm:text-xs text-slate-600 leading-relaxed border-t border-black/15 pt-2">
+								<p class="px-3 pb-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-black/15 pt-2">
 									অর্ডারের ধরন ও কাজের চাপ অনুযায়ী নির্ধারিত সময়ের মধ্যেই সেলাই শেষ করে আপনার বাসায় পৌঁছে দেওয়া হয়। জরুরি অর্ডার থাকলে ফরম পূরণের সময় বা কলে জানালে সেভাবে ব্যবস্থা করা হয়।
 								</p>
 							</details>
 							<details name="dd-qa" class="group/item border border-black/25 rounded-none bg-[#f8fafc] overflow-hidden">
-								<summary class="flex items-center justify-between px-3 py-2 text-xs font-bold text-[#1e3a5f] cursor-pointer list-none">
+								<summary class="flex items-center justify-between px-3 py-2 text-xs sm:text-sm font-bold text-[#1e3a5f] cursor-pointer list-none">
 									<span>৪. আমার দামি কাপড় ও পুরনো জামার নিরাপত্তা কেমন?</span>
-									<span class="text-[10px] transition-transform duration-200 group-open/item:rotate-180">▼</span>
+									<span class="text-[11px] transition-transform duration-200 group-open/item:rotate-180">▼</span>
 								</summary>
-								<p class="px-3 pb-2.5 text-[11px] sm:text-xs text-slate-600 leading-relaxed border-t border-black/15 pt-2">
+								<p class="px-3 pb-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-black/15 pt-2">
 									কাপড় সংগ্রহের সাথে সাথেই আপনাকে ডিজিটাল ভাউচার দেওয়া হয়, যেখানে সব কাপড়ের হিসাব লেখা থাকে। আপনার নতুন কাপড় ও পুরনো মাপের জামা সম্পূর্ণ যত্ন ও নিরাপত্তার সাথে সংরক্ষণ করে কাজ শেষে একসাথে ফেরত দেওয়া হয়।
 								</p>
 							</details>
 							<details name="dd-qa" class="group/item border border-black/25 rounded-none bg-[#f8fafc] overflow-hidden">
-								<summary class="flex items-center justify-between px-3 py-2 text-xs font-bold text-[#1e3a5f] cursor-pointer list-none">
+								<summary class="flex items-center justify-between px-3 py-2 text-xs sm:text-sm font-bold text-[#1e3a5f] cursor-pointer list-none">
 									<span>৫. অর্ডারের আপডেট বা অবস্থান কীভাবে জানব?</span>
-									<span class="text-[10px] transition-transform duration-200 group-open/item:rotate-180">▼</span>
+									<span class="text-[11px] transition-transform duration-200 group-open/item:rotate-180">▼</span>
 								</summary>
-								<p class="px-3 pb-2.5 text-[11px] sm:text-xs text-slate-600 leading-relaxed border-t border-black/15 pt-2">
+								<p class="px-3 pb-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-black/15 pt-2">
 									আপনার ডিজিটাল ভাউচার নম্বর বা মোবাইল নম্বর দিয়ে আমাদের ওয়েবসাইটের <strong>"অর্ডার ট্র্যাক"</strong> অপশন থেকে সহজেই জানতে পারবেন আপনার কাপড় কাটিং, সেলাই নাকি ডেলিভারির পর্যায়ে আছে।
+								</p>
+							</details>
+							<details name="dd-qa" class="group/item border border-black/25 rounded-none bg-[#f8fafc] overflow-hidden">
+								<summary class="flex items-center justify-between px-3 py-2 text-xs sm:text-sm font-bold text-[#1e3a5f] cursor-pointer list-none">
+									<span>৬. আপনাদের কাজের অভিজ্ঞতা কত দিনের?</span>
+									<span class="text-[11px] transition-transform duration-200 group-open/item:rotate-180">▼</span>
+								</summary>
+								<p class="px-3 pb-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-black/15 pt-2">
+									আমাদের রয়েছে <strong>৮+ বছরের অভিজ্ঞতা</strong>। বাইরে কোনো কারিগরের হাতে না দিয়ে আমরা বাসায় বসে নিজেরাই প্রতিটি জামা যত্নসহকারে কাটিং, সেলাই ও ফিনিশিং করি।
 								</p>
 							</details>
 						</div>
@@ -622,23 +633,27 @@
 							<div>
 								<h4 class="text-xs font-bold text-white bg-[#1e3a5f] border border-[#1e3a5f] px-3 py-1.5 rounded-none mb-2">মহিলাদের পোশাক</h4>
 								<div class="divide-y divide-slate-200 text-xs sm:text-sm border border-black/15">
-									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">থ্রি-পিস (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ৩৫০</span></div>
-									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">ব্লাউজ (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ২০০</span></div>
-									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">পেটিকোট</span><span class="font-bold text-[#1e3a5f]">৳ ১২০</span></div>
-									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">ম্যাক্সি / গাউন</span><span class="font-bold text-[#1e3a5f]">৳ ২৫০</span></div>
+									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">থ্রি-পিস (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ১৫০</span></div>
+									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">কামিজ (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ১০০</span></div>
+									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">সালোয়ার (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ৮০</span></div>
+									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">প্লাজু (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ৮০</span></div>
+									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">হিজাব (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ১০০</span></div>
+									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">ম্যাক্সি (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ১২০</span></div>
+									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">আনারকলি (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ১৫০</span></div>
 								</div>
 							</div>
 							<div>
-								<h4 class="text-xs font-bold text-white bg-[#be123c] border border-[#be123c] px-3 py-1.5 rounded-none mb-2">বাচ্চাদের পোশাক</h4>
+								<h4 class="text-xs font-bold text-white bg-[#1e3a5f] border border-[#1e3a5f] px-3 py-1.5 rounded-none mb-2">বাচ্চাদের পোশাক</h4>
 								<div class="divide-y divide-slate-200 text-xs sm:text-sm border border-black/15">
-									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">বেবি ফ্রক (বয়স ভেদে)</span><span class="font-bold text-[#1e3a5f]">৳ ১৫০ – ২৫০</span></div>
-									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">শার্ট ও প্যান্ট সেট</span><span class="font-bold text-[#1e3a5f]">৳ ৩০০</span></div>
+									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">বেবি ফ্রক (বয়স ভেদে)</span><span class="font-bold text-[#1e3a5f]">৳ ১০০ – ২০০</span></div>
+									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">ফিটিং (কাজ ভেদে)</span><span class="font-bold text-[#1e3a5f]">৳ ৫০ – ১০০</span></div>
 								</div>
 							</div>
-							<p class="text-[11px] text-slate-500 bg-slate-50 p-2 rounded-none border border-black/15 leading-relaxed">
-								* ডিজাইন, লেইস বা এক্সট্রা কাজের ওপর ভিত্তি করে মজুরি কিছুটা কম-বেশি হতে পারে। কাপড় সংগ্রহের সময়ই চূড়ান্ত মজুরি জানিয়ে দেওয়া হয়।
+							<p class="text-[11px] text-[#be123c] font-medium bg-rose-50/70 p-2 rounded-none border border-black/15 leading-relaxed">
+								* ডিজাইন, লেইস বা এক্সট্রা কাজের ওপর ভিত্তি করে মজুরি কিছুটা কম-বেশি হতে পারে।
 							</p>
 						</div>
+
 
 						<!-- ৩. সার্ভিস এরিয়া -->
 						<div id="dd-service-area-panel" data-drawer-panel="drawer-area" class="hidden">
@@ -740,16 +755,16 @@
 					const panels = Array.from(document.querySelectorAll('[data-drawer-panel]'));
 
 					const titles = {
-						'drawer-faq': '✨ কেন আমাদের থেকে সেবা নিবেন? (সাধারণ প্রশ্নোত্তর)',
+						'drawer-faq': '✨ আপনার মনের সাধারণ প্রশ্নোত্তর',
 						'drawer-rates': '💰 সেলাইয়ের মজুরি তালিকা',
 						'drawer-area': '📍 আমাদের হোম পিক-অ্যান্ড-ড্রপ সার্ভিস এরিয়া',
 						'drawer-reviews': '⭐ কাস্টমার রিভিউ'
 					};
 
 					const ACTIVE_NAVY = ['bg-[#1e3a5f]', 'text-white', 'shadow-sm'];
-					const ACTIVE_ROSE = ['bg-[#be123c]', 'text-white', 'shadow-sm'];
+					const ACTIVE_ROSE = ['bg-[#1e3a5f]', 'text-white', 'shadow-sm'];
 					const IDLE_NAVY = ['bg-white', 'text-[#1e3a5f]', 'hover:bg-[#1e3a5f]', 'hover:text-white'];
-					const IDLE_ROSE = ['bg-rose-50/70', 'text-[#be123c]', 'hover:bg-[#be123c]', 'hover:text-white'];
+					const IDLE_ROSE = ['bg-white', 'text-[#1e3a5f]', 'hover:bg-[#1e3a5f]', 'hover:text-white'];
 
 
 					let activeDrawerId = null;
