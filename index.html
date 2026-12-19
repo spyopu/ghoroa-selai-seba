@@ -5297,113 +5297,136 @@
             document.getElementById('vc-delivery-date')?.addEventListener('change', syncVoucherChipsHighlight);
 
             // Save Voucher
-            document.getElementById('voucher-creator-form').addEventListener('submit', async e => {
-                e.preventDefault();
-                if (!builderItems.length) {
-                    showToast('অন্তত একটি পোশাকের আইটেম যোগ করুন');
-                    return;
-                }
-                const voucherId = document.getElementById('vc-id').value.trim() || generateNextVoucherId();
-                const totals = computeBuilderTotals();
-                const linkedReq = activeRequestIdForVoucher ? requestsMap[activeRequestIdForVoucher] : null;
-                const orderSource = linkedReq ? (linkedReq.orderSource || 'BROWSER_WEB') : getCurrentOrderSource();
-                const appDiscount = totals.discount;
-                const nowISO = new Date().toISOString();
+			document.getElementById('voucher-creator-form').addEventListener('submit', async e => {
+				e.preventDefault();
+				if (!builderItems.length) {
+					showToast('অন্তত একটি পোশাকের আইটেম যোগ করুন');
+					return;
+				}
 
-                const voucherData = {
-                    voucherId,
-                    custName: document.getElementById('vc-name').value.trim(),
-                    custPhone: document.getElementById('vc-phone').value.trim(),
-                    custAddress: document.getElementById('vc-address').value.trim(),
-                    items: builderItems.map(i => ({ name: i.name, qty: Number(i.qty) || 1, rate: Number(i.rate) || 0 })),
-                    subtotalDue: totals.subtotal,
-                    appDiscount,
-                    orderSource,
-                    totalDue: totals.netDue,
-                    paymentStatus: 'DUE',
-                    fabricDesc: document.getElementById('vc-fabric-desc').value.trim(),
-                    sampleDress: document.getElementById('vc-sample-dress').value.trim(),
-                    notes: document.getElementById('vc-notes').value.trim(),
-                    deliveryDate: document.getElementById('vc-delivery-date').value,
-                    gpsLat: activeVoucherGps ? activeVoucherGps.gpsLat : null,
-                    gpsLng: activeVoucherGps ? activeVoucherGps.gpsLng : null,
-                    gpsUrl: activeVoucherGps ? activeVoucherGps.gpsUrl : '',
-                    stage: 'PICKUP',
-                    lastNote: 'কাপড় সংগ্রহ ও ভাউচার তৈরি সম্পন্ন হয়েছে।',
-                    timelineLogs: [
-                        {
-                            stageKey: 'REQUEST',
-                            step: 1,
-                            label: 'পিক-আপ রিকোয়েস্ট পাঠানো হয়েছে',
-                            note: 'কাস্টমারের রিকোয়েস্ট গ্রহণ করা হয়েছে।',
-                            at: formatBanglaDateTime(nowISO)
-                        },
-                        {
-                            stageKey: 'ACCEPT',
-                            step: 2,
-                            label: 'রিকোয়েস্ট গ্রহণ ও সময় ঠিক হয়েছে',
-                            note: 'পিক-আপ সময় নির্ধারণ সম্পন্ন।',
-                            at: formatBanglaDateTime(nowISO)
-                        },
-                        {
-                            stageKey: 'PICKUP',
-                            step: 3,
-                            label: 'কাপড় সংগ্রহ করা হয়েছে',
-                            note: 'কাপড় সংগ্রহ ও ডিজিটাল ভাউচার তৈরি সম্পন্ন হয়েছে।',
-                            at: formatBanglaDateTime(nowISO)
-                        }
-                    ],
-                    sourceReqId: activeRequestIdForVoucher || null,
-                    createdAt: nowISO,
-                    updatedAt: nowISO
-                };
+				const rawVoucherId = document.getElementById('vc-id').value.trim() || generateNextVoucherId();
+				const voucherId = rawVoucherId.replace(/[.#$/\[\]]/g, '_');
+				const totals = computeBuilderTotals();
+				const linkedReqId = activeRequestIdForVoucher || null;
+				const linkedReq = linkedReqId ? requestsMap[linkedReqId] : null;
+				const orderSource = linkedReq ? (linkedReq.orderSource || 'BROWSER_WEB') : getCurrentOrderSource();
+				const appDiscount = Number(totals.discount) || 0;
+				const nowISO = new Date().toISOString();
 
-                vouchersMap[voucherId] = voucherData;
-                writeCache(CACHE.VOUCHERS, vouchersMap);
+				const voucherData = {
+					voucherId,
+					custName: document.getElementById('vc-name').value.trim(),
+					custPhone: document.getElementById('vc-phone').value.trim(),
+					custAddress: document.getElementById('vc-address').value.trim(),
+					items: builderItems.map(i => ({
+						name: i.name,
+						qty: Number(i.qty) || 1,
+						rate: Number(i.rate) || 0
+					})),
+					subtotalDue: Number(totals.subtotal) || 0,
+					appDiscount,
+					orderSource,
+					totalDue: Number(totals.netDue) || 0,
+					paymentStatus: 'DUE',
+					fabricDesc: document.getElementById('vc-fabric-desc').value.trim(),
+					sampleDress: document.getElementById('vc-sample-dress').value.trim(),
+					notes: document.getElementById('vc-notes').value.trim(),
+					deliveryDate: document.getElementById('vc-delivery-date').value,
+					gpsLat: activeVoucherGps ? activeVoucherGps.gpsLat : null,
+					gpsLng: activeVoucherGps ? activeVoucherGps.gpsLng : null,
+					gpsUrl: activeVoucherGps ? activeVoucherGps.gpsUrl : '',
+					stage: 'PICKUP',
+					lastNote: 'কাপড় সংগ্রহ ও ভাউচার তৈরি সম্পন্ন হয়েছে।',
+					timelineLogs: [
+						{
+							stageKey: 'REQUEST',
+							step: 1,
+							label: 'পিক-আপ রিকোয়েস্ট পাঠানো হয়েছে',
+							note: 'কাস্টমারের রিকোয়েস্ট গ্রহণ করা হয়েছে।',
+							at: formatBanglaDateTime(nowISO)
+						},
+						{
+							stageKey: 'ACCEPT',
+							step: 2,
+							label: 'রিকোয়েস্ট গ্রহণ ও সময় ঠিক হয়েছে',
+							note: 'পিক-আপ সময় নির্ধারণ সম্পন্ন।',
+							at: formatBanglaDateTime(nowISO)
+						},
+						{
+							stageKey: 'PICKUP',
+							step: 3,
+							label: 'কাপড় সংগ্রহ করা হয়েছে',
+							note: 'কাপড় সংগ্রহ ও ডিজিটাল ভাউচার তৈরি সম্পন্ন হয়েছে।',
+							at: formatBanglaDateTime(nowISO)
+						}
+					],
+					sourceReqId: linkedReqId,
+					createdAt: nowISO,
+					updatedAt: nowISO
+				};
 
-                if (activeRequestIdForVoucher && requestsMap[activeRequestIdForVoucher]) {
-                    requestsMap[activeRequestIdForVoucher].voucherCreated = true;
-                    requestsMap[activeRequestIdForVoucher].voucherId = voucherId;
-                    requestsMap[activeRequestIdForVoucher].stage = 'PICKUP';
-                    writeCache(CACHE.REQUESTS, requestsMap);
-                }
+				// 1. Local state & cache update
+				vouchersMap[voucherId] = voucherData;
+				writeCache(CACHE.VOUCHERS, vouchersMap);
 
-                renderVouchers();
-                renderRequests();
-                renderAccounts();
-                refreshHomeLiveStatus();
+				if (linkedReqId && requestsMap[linkedReqId]) {
+					requestsMap[linkedReqId].voucherCreated = true;
+					requestsMap[linkedReqId].voucherId = voucherId;
+					requestsMap[linkedReqId].stage = 'PICKUP';
+					writeCache(CACHE.REQUESTS, requestsMap);
+				}
 
-                if (firebaseReady && db) {
-                    try {
-                        await db.ref(`${ROOT_PATH}/vouchers/${voucherId}`).set(voucherData);
-                        if (activeRequestIdForVoucher) {
-                            await db.ref(`${ROOT_PATH}/requests/${activeRequestIdForVoucher}`).update({
-                                voucherCreated: true,
-                                voucherId,
-                                stage: 'PICKUP'
-                            });
-                        }
-                    } catch (err) {}
-                }
+				renderVouchers();
+				renderRequests();
+				renderAccounts();
+				refreshHomeLiveStatus();
 
-                await pushNotificationAlert({
-                    audience: 'customer',
-                    category: 'VOUCHER',
-                    refId: voucherId,
-                    phone: voucherData.custPhone,
-                    title: `ভাউচার তৈরি হয়েছে (${voucherId})`,
-                    message: `${voucherData.custName}, আপনার কাপড় সংগ্রহ সম্পন্ন ও ভাউচার (${voucherId}) তৈরি হয়েছে। মোট বকেয়া: ৳${voucherData.totalDue} (ছাড় ৳${appDiscount})।`
-                });
+				// 2. Firebase Realtime Database sync
+				let dbSynced = false;
+				const rootPath = (typeof ROOT_PATH !== 'undefined' && ROOT_PATH) ? ROOT_PATH : 'tailoring_konapara';
+				if (typeof firebaseReady !== 'undefined' && firebaseReady && typeof db !== 'undefined' && db) {
+					try {
+						await db.ref(`${rootPath}/vouchers/${voucherId}`).set(voucherData);
+						if (linkedReqId && requestsMap[linkedReqId]) {
+							await db.ref(`${rootPath}/requests/${linkedReqId}`).update({
+								voucherCreated: true,
+								voucherId,
+								stage: 'PICKUP'
+							});
+						}
+						dbSynced = true;
+					} catch (err) {
+						console.error('VOUCHER_SAVE_ERR:', err);
+					}
+				} else {
+					console.warn('VOUCHER_SAVE_SKIPPED_DB: firebaseReady or db not ready');
+				}
 
-                activeRequestIdForVoucher = null;
-                activeVoucherGps = null;
-                builderItems = [];
-                renderBuilderItems();
-                document.getElementById('vc-notes').value = '';
-                document.getElementById('vc-id').value = generateNextVoucherId();
-                showToast(`ভাউচার ${voucherId} সেভ হয়েছে!`);
-                openVoucherModal(voucherId);
-            });
+				// 3. Notification alert
+				await pushNotificationAlert({
+					audience: 'customer',
+					category: 'VOUCHER',
+					refId: voucherId,
+					phone: voucherData.custPhone,
+					title: `ভাউচার তৈরি হয়েছে (${voucherId})`,
+					message: `${voucherData.custName}, আপনার কাপড় সংগ্রহ সম্পন্ন ও ভাউচার (${voucherId}) তৈরি হয়েছে। মোট বকেয়া: ৳${voucherData.totalDue} (ছাড় ৳${appDiscount})।`
+				});
+
+				// 4. Reset form state
+				activeRequestIdForVoucher = null;
+				activeVoucherGps = null;
+				builderItems = [];
+				renderBuilderItems();
+				document.getElementById('vc-notes').value = '';
+				document.getElementById('vc-id').value = generateNextVoucherId();
+
+				showToast(
+					dbSynced
+						? `ভাউচার ${voucherId} সেভ ও সিঙ্ক হয়েছে!`
+						: `ভাউচার ${voucherId} লোকালি সেভ হয়েছে (DB সিঙ্ক হয়নি—Console দেখুন)`
+				);
+				openVoucherModal(voucherId);
+			});
 
             // Voucher Filter Tabs
             function matchesVoucherFilterCategory(v, filterKey) {
@@ -6501,7 +6524,7 @@
 
                 db.ref(`${ROOT_PATH}/reviews`).on('value', snap => {
                     const remoteReviews = snap.exists() && snap.val() ? snap.val() : {};
-                    reviewsMap = Object.assign({}, DEFAULT_REVIEWS, remoteReviews);
+                    reviewsMap = Object.assign({}, typeof DEFAULT_REVIEWS !== 'undefined' ? DEFAULT_REVIEWS : {}, remoteReviews);
                     renderReviewsUI();
                 });
 
