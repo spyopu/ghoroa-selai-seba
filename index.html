@@ -1212,6 +1212,98 @@
                 </form>
             </div>
 
+            <!-- Collapsible Customer Review Drawer -->
+            <div id="review-drawer" class="hidden border-2 border-[#1e3a5f] rounded-2xl p-4 sm:p-6 bg-white shadow-sm space-y-5 text-left">
+                <div class="flex items-start justify-between gap-2 border-b border-[#1e3a5f]/20 pb-3">
+                    <div class="flex-1 min-w-0">
+                        <h2 class="text-base sm:text-xl font-bold text-[#1e3a5f] flex items-center gap-2">
+                            <span class="text-amber-500">★</span>
+                            <span>কাস্টমার রিভিউ ও রেটিং</span>
+                        </h2>
+                        <p class="text-xs text-slate-600">আমাদের সেলাই ও হোম ডেলিভারি সার্ভিস সম্পর্কে কাস্টমারদের মতামত ও আপনার রিভিউ</p>
+                    </div>
+                    <button type="button" id="btn-close-review-drawer" class="shrink-0 border border-rose-600 text-rose-700 hover:bg-rose-50 px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">✕ বন্ধ</button>
+                </div>
+
+                <!-- Average Rating Summary Box -->
+                <div class="bg-[#f4f7fa] border border-[#1e3a5f]/20 rounded-xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 rounded-2xl bg-[#1e3a5f] text-white flex flex-col items-center justify-center shrink-0">
+                            <span id="review-avg-score" class="text-xl font-extrabold leading-none">5.0</span>
+                            <span class="text-[10px] text-amber-300 font-bold mt-0.5">★★★★★</span>
+                        </div>
+                        <div>
+                            <p id="review-summary-heading" class="text-sm sm:text-base font-bold text-[#1e3a5f]">চমৎকার কাস্টমার রেটিং</p>
+                            <p id="review-total-label" class="text-xs text-slate-600 font-medium">মোট ০টি রিভিউ</p>
+                        </div>
+                    </div>
+                    <div id="review-star-breakdown" class="flex flex-wrap gap-1.5 text-[11px] font-bold"></div>
+                </div>
+
+                <!-- Latest 2 Reviews List -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-xs sm:text-sm font-bold text-[#1e3a5f]">সাম্প্রতিক ২টি কাস্টমার রিভিউ</h3>
+                        <span id="review-showing-count-label" class="text-[11px] font-semibold text-slate-500"></span>
+                    </div>
+                    <div id="customer-reviews-list" class="space-y-2.5">
+                        <p class="text-xs text-slate-500 text-center py-4">রিভিউ লোড হচ্ছে...</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons Below Latest 2 Reviews -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" id="btn-toggle-write-review-form" class="w-full bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl cursor-pointer transition inline-flex items-center justify-center gap-1.5">
+                        <span>✍️</span>
+                        <span>নতুন রিভিউ লিখুন</span>
+                    </button>
+                    <button type="button" id="btn-open-all-reviews-modal" class="w-full bg-white border-2 border-[#1e3a5f] hover:bg-[#f4f7fa] text-[#1e3a5f] font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl cursor-pointer transition inline-flex items-center justify-center gap-1.5">
+                        <span>📋</span>
+                        <span>সব রিভিউ দেখুন (<span id="review-all-btn-count">0</span>)</span>
+                    </button>
+                </div>
+
+                <!-- Collapsible Submit New Review Form -->
+                <form id="customer-review-form" class="hidden border border-[#1e3a5f]/25 rounded-xl p-3.5 sm:p-4 bg-[#f4f7fa]/60 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-[#1e3a5f]">আপনার মতামত / রিভিউ দিন</p>
+                        <button type="button" id="btn-cancel-write-review-form" class="text-xs font-bold text-rose-700 hover:underline cursor-pointer">বন্ধ করুন</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="rev-name" class="block text-xs font-bold mb-1">আপনার নাম *</label>
+                            <input id="rev-name" type="text" required placeholder="যেমন: নুসরাত জাহান" class="w-full border rounded-xl px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label for="rev-area" class="block text-xs font-bold mb-1">এলাকা *</label>
+                            <input id="rev-area" type="text" required placeholder="যেমন: কোনাপাড়া" class="w-full border rounded-xl px-3 py-2 text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold mb-1">রেটিং নির্বাচন করুন *</label>
+                        <div id="rev-star-picker" class="flex items-center gap-1.5">
+                            <button type="button" data-star="1" class="rev-star-btn w-9 h-9 rounded-lg border border-amber-400 bg-amber-50 text-amber-500 text-lg font-bold cursor-pointer transition">★</button>
+                            <button type="button" data-star="2" class="rev-star-btn w-9 h-9 rounded-lg border border-amber-400 bg-amber-50 text-amber-500 text-lg font-bold cursor-pointer transition">★</button>
+                            <button type="button" data-star="3" class="rev-star-btn w-9 h-9 rounded-lg border border-amber-400 bg-amber-50 text-amber-500 text-lg font-bold cursor-pointer transition">★</button>
+                            <button type="button" data-star="4" class="rev-star-btn w-9 h-9 rounded-lg border border-amber-400 bg-amber-50 text-amber-500 text-lg font-bold cursor-pointer transition">★</button>
+                            <button type="button" data-star="5" class="rev-star-btn w-9 h-9 rounded-lg border border-amber-500 bg-amber-400 text-white text-lg font-bold cursor-pointer transition">★</button>
+                            <span id="rev-star-text" class="ml-2 text-xs font-bold text-[#1e3a5f]">৫ স্টার (অসাধারণ)</span>
+                        </div>
+                        <input id="rev-rating-val" type="hidden" value="5">
+                    </div>
+
+                    <div>
+                        <label for="rev-comment" class="block text-xs font-bold mb-1">আপনার অভিজ্ঞতা লিখুন *</label>
+                        <textarea id="rev-comment" rows="2" required placeholder="সেলাইয়ের মান, মাপ, ডেলিভারি বা আচরণ সম্পর্কে লিখুন..." class="w-full border rounded-xl px-3 py-2 text-sm"></textarea>
+                    </div>
+
+                    <button type="submit" id="btn-submit-review" class="w-full bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl cursor-pointer transition">
+                        রিভিউ জমা দিন
+                    </button>
+                </form>
+            </div>
+
         </section>
 
         <!-- =================================================================
@@ -6649,19 +6741,5 @@
         };
     })();
 </script>
-
-<script>
-(function () {
-    'use strict';
-    window.addEventListener('error', function (e) {
-        if (e && e.message && e.message.indexOf('ResizeObserver') !== -1) return;
-        console.warn('[Digital Dorji Guard]', e && e.message ? e.message : e);
-    });
-    window.addEventListener('unhandledrejection', function (e) {
-        console.warn('[Digital Dorji Promise Guard]', e && e.reason ? e.reason : e);
-    });
-})();
-</script>
-
 </body>
 </html>
