@@ -679,480 +679,480 @@
 						</div>
 
 						<!-- ৪. রিভিউ (লেখা + লিস্ট) -->
-<div data-drawer-panel="drawer-reviews" class="hidden space-y-3">
-	<div class="flex items-center justify-between gap-2 flex-wrap">
-		<div class="text-xs sm:text-sm text-slate-700">
-			<span id="review-summary-heading" class="font-bold text-[#1e3a5f]">চমৎকার কাস্টমার রেটিং</span>
-			<span class="mx-1">•</span>
-			<strong id="review-avg-score" class="text-amber-600">5.0</strong>/5
-			<span id="review-total-label" class="text-slate-500 text-xs">(এখনো কোনো রিভিউ নেই)</span>
-		</div>
-		<button type="button" id="btn-toggle-write-review-form" class="px-3 py-1.5 rounded-none border border-black bg-[#1e3a5f] hover:bg-[#be123c] active:scale-[0.98] text-white text-xs font-bold cursor-pointer transition">
-			✍️ রিভিউ লিখুন
-		</button>
-	</div>
+						<div data-drawer-panel="drawer-reviews" class="hidden space-y-3">
+							<div class="flex items-center justify-between gap-2 flex-wrap">
+								<div class="text-xs sm:text-sm text-slate-700">
+									<span id="review-summary-heading" class="font-bold text-[#1e3a5f]">চমৎকার কাস্টমার রেটিং</span>
+									<span class="mx-1">•</span>
+									<strong id="review-avg-score" class="text-amber-600">5.0</strong>/5
+									<span id="review-total-label" class="text-slate-500 text-xs">(এখনো কোনো রিভিউ নেই)</span>
+								</div>
+								<button type="button" id="btn-toggle-write-review-form" class="px-3 py-1.5 rounded-none border border-black bg-[#1e3a5f] hover:bg-[#be123c] active:scale-[0.98] text-white text-xs font-bold cursor-pointer transition">
+									✍️ রিভিউ লিখুন
+								</button>
+							</div>
 
-	<div id="review-star-breakdown" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+							<div id="review-star-breakdown" class="flex flex-wrap gap-1.5 text-[11px]"></div>
 
-	<form id="customer-review-form" class="hidden border border-black rounded-none p-3.5 bg-[#f4f7fa] space-y-3">
-		<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-			<div>
-				<label for="rev-name" class="block text-xs font-bold text-[#1e3a5f] mb-1">আপনার নাম</label>
-				<input id="rev-name" type="text" required placeholder="যেমন: তাসনিম আক্তার" class="w-full px-3 py-2 text-xs sm:text-sm rounded-none border border-black bg-white">
-			</div>
-			<div>
-				<label for="rev-area" class="block text-xs font-bold text-[#1e3a5f] mb-1">এলাকা</label>
-				<input id="rev-area" type="text" required placeholder="যেমন: কোনাপাড়া" class="w-full px-3 py-2 text-xs sm:text-sm rounded-none border border-black bg-white">
-			</div>
-		</div>
+							<form id="customer-review-form" class="hidden border border-black rounded-none p-3.5 bg-[#f4f7fa] space-y-3">
+								<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+									<div>
+										<label for="rev-name" class="block text-xs font-bold text-[#1e3a5f] mb-1">আপনার নাম</label>
+										<input id="rev-name" type="text" required placeholder="যেমন: তাসনিম আক্তার" class="w-full px-3 py-2 text-xs sm:text-sm rounded-none border border-black bg-white">
+									</div>
+									<div>
+										<label for="rev-area" class="block text-xs font-bold text-[#1e3a5f] mb-1">এলাকা</label>
+										<input id="rev-area" type="text" required placeholder="যেমন: কোনাপাড়া" class="w-full px-3 py-2 text-xs sm:text-sm rounded-none border border-black bg-white">
+									</div>
+								</div>
 
-		<div>
-			<div class="flex items-center justify-between gap-2 mb-1">
-				<span class="text-xs font-bold text-[#1e3a5f]">রেটিং দিন</span>
-				<span id="rev-star-text" class="text-xs font-semibold text-amber-700">৫ স্টার (অসাধারণ)</span>
-			</div>
-			<div id="rev-star-picker" class="flex items-center gap-1.5">
-				<button type="button" data-star="1" class="rev-star-btn w-9 h-9 rounded-none border border-black bg-amber-400 text-white text-lg font-bold cursor-pointer transition">★</button>
-				<button type="button" data-star="2" class="rev-star-btn w-9 h-9 rounded-none border border-black bg-amber-400 text-white text-lg font-bold cursor-pointer transition">★</button>
-				<button type="button" data-star="3" class="rev-star-btn w-9 h-9 rounded-none border border-black bg-amber-400 text-white text-lg font-bold cursor-pointer transition">★</button>
-				<button type="button" data-star="4" class="rev-star-btn w-9 h-9 rounded-none border border-black bg-amber-400 text-white text-lg font-bold cursor-pointer transition">★</button>
-				<button type="button" data-star="5" class="rev-star-btn w-9 h-9 rounded-none border border-black bg-amber-400 text-white text-lg font-bold cursor-pointer transition">★</button>
-			</div>
-			<input id="rev-rating-val" type="hidden" value="5">
-		</div>
+								<div>
+									<div class="flex items-center justify-between gap-2 mb-1">
+										<span class="text-xs font-bold text-[#1e3a5f]">রেটিং দিন</span>
+										<span id="rev-star-text" class="text-xs font-semibold text-amber-700">৫ স্টার (অসাধারণ)</span>
+									</div>
+									<div id="rev-star-picker" class="flex items-center gap-1.5">
+										<button type="button" data-star="1" class="rev-star-btn w-9 h-9 rounded-none border border-black bg-amber-400 text-white text-lg font-bold cursor-pointer transition">★</button>
+										<button type="button" data-star="2" class="rev-star-btn w-9 h-9 rounded-none border border-black bg-amber-400 text-white text-lg font-bold cursor-pointer transition">★</button>
+										<button type="button" data-star="3" class="rev-star-btn w-9 h-9 rounded-none border border-black bg-amber-400 text-white text-lg font-bold cursor-pointer transition">★</button>
+										<button type="button" data-star="4" class="rev-star-btn w-9 h-9 rounded-none border border-black bg-amber-400 text-white text-lg font-bold cursor-pointer transition">★</button>
+										<button type="button" data-star="5" class="rev-star-btn w-9 h-9 rounded-none border border-black bg-amber-400 text-white text-lg font-bold cursor-pointer transition">★</button>
+									</div>
+									<input id="rev-rating-val" type="hidden" value="5">
+								</div>
 
-		<div>
-			<label for="rev-comment" class="block text-xs font-bold text-[#1e3a5f] mb-1">আপনার মতামত</label>
-			<textarea id="rev-comment" rows="3" required placeholder="সেলাই, ফিটিং বা ডেলিভারি সম্পর্কে আপনার অভিজ্ঞতা লিখুন..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-none border border-black bg-white"></textarea>
-		</div>
+								<div>
+									<label for="rev-comment" class="block text-xs font-bold text-[#1e3a5f] mb-1">আপনার মতামত</label>
+									<textarea id="rev-comment" rows="3" required placeholder="সেলাই, ফিটিং বা ডেলিভারি সম্পর্কে আপনার অভিজ্ঞতা লিখুন..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-none border border-black bg-white"></textarea>
+								</div>
 
-		<div class="flex items-center justify-end gap-2">
-			<button type="button" id="btn-cancel-write-review-form" class="px-3 py-1.5 rounded-none border border-black bg-white text-slate-700 hover:bg-slate-100 text-xs font-bold cursor-pointer transition">বাতিল</button>
-			<button type="submit" id="btn-submit-review" class="px-4 py-1.5 rounded-none border border-black bg-[#1e3a5f] hover:bg-[#152943] active:scale-[0.98] text-white text-xs font-bold cursor-pointer transition">রিভিউ জমা দিন</button>
-		</div>
-	</form>
+								<div class="flex items-center justify-end gap-2">
+									<button type="button" id="btn-cancel-write-review-form" class="px-3 py-1.5 rounded-none border border-black bg-white text-slate-700 hover:bg-slate-100 text-xs font-bold cursor-pointer transition">বাতিল</button>
+									<button type="submit" id="btn-submit-review" class="px-4 py-1.5 rounded-none border border-black bg-[#1e3a5f] hover:bg-[#152943] active:scale-[0.98] text-white text-xs font-bold cursor-pointer transition">রিভিউ জমা দিন</button>
+								</div>
+							</form>
 
-	<div id="reviews-list" class="space-y-2"></div>
-	<div id="customer-reviews-list" class="hidden"></div>
+							<div id="reviews-list" class="space-y-2"></div>
+							<div id="customer-reviews-list" class="hidden"></div>
 
-	<div class="flex items-center justify-between gap-2 pt-1 text-xs">
-		<span id="review-showing-count-label" class="text-slate-500"></span>
-		<button type="button" id="btn-open-all-reviews-modal" class="font-bold text-[#1e3a5f] hover:underline cursor-pointer">
-			সব রিভিউ দেখুন (<span id="review-all-btn-count">0</span>)
-		</button>
-	</div>
-</div>
+							<div class="flex items-center justify-between gap-2 pt-1 text-xs">
+								<span id="review-showing-count-label" class="text-slate-500"></span>
+								<button type="button" id="btn-open-all-reviews-modal" class="font-bold text-[#1e3a5f] hover:underline cursor-pointer">
+									সব রিভিউ দেখুন (<span id="review-all-btn-count">0</span>)
+								</button>
+							</div>
+						</div>
 
-<script>
-(() => {
-	'use strict';
+						<script>
+						(() => {
+							'use strict';
 
-	// 1. Single-Drawer Controller
-	const tabBar = document.getElementById('dd-tab-bar');
-	const host = document.getElementById('dd-drawer-host');
-	const titleEl = document.getElementById('dd-drawer-title');
-	const closeBtn = document.getElementById('dd-drawer-close');
-	const buttons = Array.from(document.querySelectorAll('.dd-drawer-btn'));
-	const panels = Array.from(document.querySelectorAll('[data-drawer-panel]'));
+							// 1. Single-Drawer Controller
+							const tabBar = document.getElementById('dd-tab-bar');
+							const host = document.getElementById('dd-drawer-host');
+							const titleEl = document.getElementById('dd-drawer-title');
+							const closeBtn = document.getElementById('dd-drawer-close');
+							const buttons = Array.from(document.querySelectorAll('.dd-drawer-btn'));
+							const panels = Array.from(document.querySelectorAll('[data-drawer-panel]'));
 
-	const titles = {
-		'drawer-faq': '✨ আপনার মনের সাধারণ প্রশ্নোত্তর',
-		'drawer-rates': '💰 সেলাইয়ের মজুরি তালিকা',
-		'drawer-area': '📍 আমাদের হোম পিক-অ্যান্ড-ড্রপ সার্ভিস এরিয়া',
-		'drawer-reviews': '⭐ কাস্টমার রিভিউ'
-	};
+							const titles = {
+								'drawer-faq': '✨ আপনার মনের সাধারণ প্রশ্নোত্তর',
+								'drawer-rates': '💰 সেলাইয়ের মজুরি তালিকা',
+								'drawer-area': '📍 আমাদের হোম পিক-অ্যান্ড-ড্রপ সার্ভিস এরিয়া',
+								'drawer-reviews': '⭐ কাস্টমার রিভিউ'
+							};
 
-	const ACTIVE_CLASSES = ['bg-[#1e3a5f]', 'text-white', 'shadow-sm'];
-	const IDLE_CLASSES = ['bg-white', 'text-[#1e3a5f]', 'hover:bg-[#1e3a5f]', 'hover:text-white'];
+							const ACTIVE_CLASSES = ['bg-[#1e3a5f]', 'text-white', 'shadow-sm'];
+							const IDLE_CLASSES = ['bg-white', 'text-[#1e3a5f]', 'hover:bg-[#1e3a5f]', 'hover:text-white'];
 
-	let activeDrawerId = null;
+							let activeDrawerId = null;
 
-	const syncDrawerHeight = () => {
-		if (!activeDrawerId || !host) return;
-		host.style.maxHeight = host.scrollHeight + 64 + 'px';
-	};
+							const syncDrawerHeight = () => {
+								if (!activeDrawerId || !host) return;
+								host.style.maxHeight = host.scrollHeight + 64 + 'px';
+							};
 
-	const applyTabState = (btn, isActive) => {
-		btn.setAttribute('aria-expanded', String(isActive));
-		btn.classList.remove(...ACTIVE_CLASSES, ...IDLE_CLASSES, 'ring-2', 'ring-[#1e3a5f]');
-		btn.classList.add('border', 'border-black', 'rounded-none');
-		btn.classList.add(...(isActive ? ACTIVE_CLASSES : IDLE_CLASSES));
-	};
+							const applyTabState = (btn, isActive) => {
+								btn.setAttribute('aria-expanded', String(isActive));
+								btn.classList.remove(...ACTIVE_CLASSES, ...IDLE_CLASSES, 'ring-2', 'ring-[#1e3a5f]');
+								btn.classList.add('border', 'border-black', 'rounded-none');
+								btn.classList.add(...(isActive ? ACTIVE_CLASSES : IDLE_CLASSES));
+							};
 
-	const closeDrawer = () => {
-		activeDrawerId = null;
-		if (!host) return;
-		host.classList.remove('opacity-100');
-		host.classList.add('opacity-0');
-		host.style.maxHeight = '0px';
-		buttons.forEach((btn) => applyTabState(btn, false));
-	};
+							const closeDrawer = () => {
+								activeDrawerId = null;
+								if (!host) return;
+								host.classList.remove('opacity-100');
+								host.classList.add('opacity-0');
+								host.style.maxHeight = '0px';
+								buttons.forEach((btn) => applyTabState(btn, false));
+							};
 
-	const openDrawer = (targetId) => {
-		if (!targetId || !host) return;
-		if (activeDrawerId === targetId) {
-			closeDrawer();
-			return;
-		}
-		activeDrawerId = targetId;
-		if (titleEl) titleEl.textContent = titles[targetId] || 'বিস্তারিত';
+							const openDrawer = (targetId) => {
+								if (!targetId || !host) return;
+								if (activeDrawerId === targetId) {
+									closeDrawer();
+									return;
+								}
+								activeDrawerId = targetId;
+								if (titleEl) titleEl.textContent = titles[targetId] || 'বিস্তারিত';
 
-		panels.forEach((panel) => {
-			const match = panel.getAttribute('data-drawer-panel') === targetId;
-			panel.classList.toggle('hidden', !match);
-			panel.style.display = match ? 'block' : 'none';
-		});
+								panels.forEach((panel) => {
+									const match = panel.getAttribute('data-drawer-panel') === targetId;
+									panel.classList.toggle('hidden', !match);
+									panel.style.display = match ? 'block' : 'none';
+								});
 
-		buttons.forEach((btn) => applyTabState(btn, btn.getAttribute('data-drawer-target') === targetId));
+								buttons.forEach((btn) => applyTabState(btn, btn.getAttribute('data-drawer-target') === targetId));
 
-		host.classList.remove('opacity-0');
-		host.classList.add('opacity-100');
-		requestAnimationFrame(syncDrawerHeight);
-	};
+								host.classList.remove('opacity-0');
+								host.classList.add('opacity-100');
+								requestAnimationFrame(syncDrawerHeight);
+							};
 
-	tabBar?.addEventListener('click', (e) => {
-		const btn = e.target.closest('.dd-drawer-btn');
-		if (!btn) return;
-		e.preventDefault();
-		e.stopPropagation();
-		if (typeof switchPublicView === 'function') switchPublicView('view-home');
-		openDrawer(btn.getAttribute('data-drawer-target'));
-	});
+							tabBar?.addEventListener('click', (e) => {
+								const btn = e.target.closest('.dd-drawer-btn');
+								if (!btn) return;
+								e.preventDefault();
+								e.stopPropagation();
+								if (typeof switchPublicView === 'function') switchPublicView('view-home');
+								openDrawer(btn.getAttribute('data-drawer-target'));
+							});
 
-	closeBtn?.addEventListener('click', closeDrawer);
-	host?.addEventListener('toggle', syncDrawerHeight, true);
-	window.addEventListener('resize', syncDrawerHeight);
+							closeBtn?.addEventListener('click', closeDrawer);
+							host?.addEventListener('toggle', syncDrawerHeight, true);
+							window.addEventListener('resize', syncDrawerHeight);
 
-	// 2. Customer Reviews System + Firebase Realtime Sync
-	const REVIEW_CACHE_KEY = 'tk_reviews_v1';
-	const FALLBACK_FIREBASE_CONFIG = {
-		apiKey: "AIzaSyD8kXy2rl9ptiPN4xEMg5h3o4RY_sPH79w",
-		authDomain: "rajuk-bed98.firebaseapp.com",
-		databaseURL: "https://rajuk-bed98-default-rtdb.firebaseio.com",
-		projectId: "rajuk-bed98",
-		storageBucket: "rajuk-bed98.firebasestorage.app",
-		messagingSenderId: "367893646589",
-		appId: "1:367893646589:web:6c91f066dfb5143e204294",
-		measurementId: "G-3873Z45LGG"
-	};
+							// 2. Customer Reviews System + Firebase Realtime Sync
+							const REVIEW_CACHE_KEY = 'tk_reviews_v1';
+							const FALLBACK_FIREBASE_CONFIG = {
+								apiKey: "AIzaSyD8kXy2rl9ptiPN4xEMg5h3o4RY_sPH79w",
+								authDomain: "rajuk-bed98.firebaseapp.com",
+								databaseURL: "https://rajuk-bed98-default-rtdb.firebaseio.com",
+								projectId: "rajuk-bed98",
+								storageBucket: "rajuk-bed98.firebasestorage.app",
+								messagingSenderId: "367893646589",
+								appId: "1:367893646589:web:6c91f066dfb5143e204294",
+								measurementId: "G-3873Z45LGG"
+							};
 
-	const readCachedReviews = () => {
-		try {
-			const raw = localStorage.getItem(REVIEW_CACHE_KEY);
-			const parsed = raw ? JSON.parse(raw) : {};
-			return (parsed && typeof parsed === 'object') ? parsed : {};
-		} catch (_) {
-			return {};
-		}
-	};
+							const readCachedReviews = () => {
+								try {
+									const raw = localStorage.getItem(REVIEW_CACHE_KEY);
+									const parsed = raw ? JSON.parse(raw) : {};
+									return (parsed && typeof parsed === 'object') ? parsed : {};
+								} catch (_) {
+									return {};
+								}
+							};
 
-	const writeCachedReviews = (obj) => {
-		try {
-			localStorage.setItem(REVIEW_CACHE_KEY, JSON.stringify(obj || {}));
-		} catch (_) {}
-	};
+							const writeCachedReviews = (obj) => {
+								try {
+									localStorage.setItem(REVIEW_CACHE_KEY, JSON.stringify(obj || {}));
+								} catch (_) {}
+							};
 
-	let reviewsMap = readCachedReviews();
-	let reviewsRefBound = null;
+							let reviewsMap = readCachedReviews();
+							let reviewsRefBound = null;
 
-	const STAR_LABELS = {
-		1: '১ স্টার (মোটামুটি)',
-		2: '২ স্টার (ভালো)',
-		3: '৩ স্টার (খুবই ভালো)',
-		4: '৪ স্টার (চমৎকার)',
-		5: '৫ স্টার (অসাধারণ)'
-	};
+							const STAR_LABELS = {
+								1: '১ স্টার (মোটামুটি)',
+								2: '২ স্টার (ভালো)',
+								3: '৩ স্টার (খুবই ভালো)',
+								4: '৪ স্টার (চমৎকার)',
+								5: '৫ স্টার (অসাধারণ)'
+							};
 
-	const escapeHTML = (val) => String(val ?? '')
-		.replace(/&/g, '&amp;')
-		.replace(/</g, '&lt;')
-		.replace(/>/g, '&gt;')
-		.replace(/"/g, '&quot;')
-		.replace(/'/g, '&#39;');
+							const escapeHTML = (val) => String(val ?? '')
+								.replace(/&/g, '&amp;')
+								.replace(/</g, '&lt;')
+								.replace(/>/g, '&gt;')
+								.replace(/"/g, '&quot;')
+								.replace(/'/g, '&#39;');
 
-	const formatDateTime = (isoStr) => {
-		if (typeof formatBanglaDateTime === 'function') {
-			try { return formatBanglaDateTime(isoStr); } catch (_) {}
-		}
-		if (!isoStr) return '';
-		const d = new Date(isoStr);
-		return Number.isNaN(d.getTime()) ? '' : d.toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' });
-	};
+							const formatDateTime = (isoStr) => {
+								if (typeof formatBanglaDateTime === 'function') {
+									try { return formatBanglaDateTime(isoStr); } catch (_) {}
+								}
+								if (!isoStr) return '';
+								const d = new Date(isoStr);
+								return Number.isNaN(d.getTime()) ? '' : d.toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' });
+							};
 
-	const renderStars = (count) => {
-		const n = Math.max(1, Math.min(5, Number(count) || 5));
-		return '★'.repeat(n) + '☆'.repeat(5 - n);
-	};
+							const renderStars = (count) => {
+								const n = Math.max(1, Math.min(5, Number(count) || 5));
+								return '★'.repeat(n) + '☆'.repeat(5 - n);
+							};
 
-	const getReviewsDb = () => {
-		try {
-			if (typeof firebase === 'undefined' || typeof firebase.database !== 'function') return null;
-			if (!firebase.apps || !firebase.apps.length) {
-				firebase.initializeApp(FALLBACK_FIREBASE_CONFIG);
-			}
-			return firebase.database();
-		} catch (err) {
-			console.error('Reviews Firebase init failed:', err);
-			return null;
-		}
-	};
+							const getReviewsDb = () => {
+								try {
+									if (typeof firebase === 'undefined' || typeof firebase.database !== 'function') return null;
+									if (!firebase.apps || !firebase.apps.length) {
+										firebase.initializeApp(FALLBACK_FIREBASE_CONFIG);
+									}
+									return firebase.database();
+								} catch (err) {
+									console.error('Reviews Firebase init failed:', err);
+									return null;
+								}
+							};
 
-	const getReviewsPath = () => {
-		const root = (typeof ROOT_PATH !== 'undefined' && ROOT_PATH)
-			? String(ROOT_PATH).replace(/\/+$/, '')
-			: 'tailoring_konapara';
-		return `${root}/reviews`;
-	};
+							const getReviewsPath = () => {
+								const root = (typeof ROOT_PATH !== 'undefined' && ROOT_PATH)
+									? String(ROOT_PATH).replace(/\/+$/, '')
+									: 'tailoring_konapara';
+								return `${root}/reviews`;
+							};
 
-	const getSortedReviews = () => Object.values(reviewsMap || {})
-		.filter((r) => r && (r.comment || r.name))
-		.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+							const getSortedReviews = () => Object.values(reviewsMap || {})
+								.filter((r) => r && (r.comment || r.name))
+								.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
 
-	const renderReviewCard = (rev) => {
-		const rating = Math.max(1, Math.min(5, Number(rev.rating) || 5));
-		return `
-			<div class="border border-black/25 rounded-none p-3.5 bg-[#f4f7fa]/50 space-y-1.5">
-				<div class="flex items-start justify-between gap-2">
-					<div>
-						<p class="text-xs sm:text-sm font-bold text-[#1e3a5f]">${escapeHTML(rev.name || 'কাস্টমার')} <span class="text-xs font-semibold text-slate-500">• ${escapeHTML(rev.area || 'কোনাপাড়া')}</span></p>
-						<p class="text-[11px] text-slate-500">${escapeHTML(formatDateTime(rev.createdAt))}</p>
-					</div>
-					<span class="text-amber-500 text-sm font-bold tracking-tight shrink-0" aria-label="${rating} স্টার">${renderStars(rating)}</span>
-				</div>
-				<p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${escapeHTML(rev.comment || '')}</p>
-			</div>
-		`;
-	};
+							const renderReviewCard = (rev) => {
+								const rating = Math.max(1, Math.min(5, Number(rev.rating) || 5));
+								return `
+									<div class="border border-black/25 rounded-none p-3.5 bg-[#f4f7fa]/50 space-y-1.5">
+										<div class="flex items-start justify-between gap-2">
+											<div>
+												<p class="text-xs sm:text-sm font-bold text-[#1e3a5f]">${escapeHTML(rev.name || 'কাস্টমার')} <span class="text-xs font-semibold text-slate-500">• ${escapeHTML(rev.area || 'কোনাপাড়া')}</span></p>
+												<p class="text-[11px] text-slate-500">${escapeHTML(formatDateTime(rev.createdAt))}</p>
+											</div>
+											<span class="text-amber-500 text-sm font-bold tracking-tight shrink-0" aria-label="${rating} স্টার">${renderStars(rating)}</span>
+										</div>
+										<p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${escapeHTML(rev.comment || '')}</p>
+									</div>
+								`;
+							};
 
-	const renderReviewsUI = () => {
-		const list = getSortedReviews();
-		const total = list.length;
+							const renderReviewsUI = () => {
+								const list = getSortedReviews();
+								const total = list.length;
 
-		const homeBadge = document.getElementById('home-review-count-badge');
-		if (homeBadge) homeBadge.textContent = String(total);
+								const homeBadge = document.getElementById('home-review-count-badge');
+								if (homeBadge) homeBadge.textContent = String(total);
 
-		const allBtnCount = document.getElementById('review-all-btn-count');
-		if (allBtnCount) allBtnCount.textContent = String(total);
+								const allBtnCount = document.getElementById('review-all-btn-count');
+								if (allBtnCount) allBtnCount.textContent = String(total);
 
-		const avgEl = document.getElementById('review-avg-score');
-		const totalEl = document.getElementById('review-total-label');
-		const headingEl = document.getElementById('review-summary-heading');
-		const breakdownEl = document.getElementById('review-star-breakdown');
+								const avgEl = document.getElementById('review-avg-score');
+								const totalEl = document.getElementById('review-total-label');
+								const headingEl = document.getElementById('review-summary-heading');
+								const breakdownEl = document.getElementById('review-star-breakdown');
 
-		if (total > 0) {
-			const avg = (list.reduce((acc, r) => acc + (Number(r.rating) || 5), 0) / total).toFixed(1);
-			if (avgEl) avgEl.textContent = avg;
-			if (totalEl) totalEl.textContent = `(মোট ${total}টি ভেরিফায়েড রিভিউ)`;
-			if (headingEl) headingEl.textContent = Number(avg) >= 4.5 ? 'চমৎকার কাস্টমার রেটিং' : 'ভালো কাস্টমার রেটিং';
-			if (breakdownEl) {
-				breakdownEl.innerHTML = [5, 4, 3, 2, 1]
-					.map((star) => ({ star, cnt: list.filter((r) => Number(r.rating) === star).length }))
-					.filter((c) => c.cnt > 0)
-					.map((c) => `<span class="px-2 py-0.5 rounded-none bg-white border border-black/30 text-amber-800">${c.star}★ (${c.cnt})</span>`)
-					.join('');
-			}
-		} else {
-			if (avgEl) avgEl.textContent = '5.0';
-			if (totalEl) totalEl.textContent = '(এখনো কোনো রিভিউ নেই)';
-			if (breakdownEl) breakdownEl.innerHTML = '';
-		}
+								if (total > 0) {
+									const avg = (list.reduce((acc, r) => acc + (Number(r.rating) || 5), 0) / total).toFixed(1);
+									if (avgEl) avgEl.textContent = avg;
+									if (totalEl) totalEl.textContent = `(মোট ${total}টি ভেরিফায়েড রিভিউ)`;
+									if (headingEl) headingEl.textContent = Number(avg) >= 4.5 ? 'চমৎকার কাস্টমার রেটিং' : 'ভালো কাস্টমার রেটিং';
+									if (breakdownEl) {
+										breakdownEl.innerHTML = [5, 4, 3, 2, 1]
+											.map((star) => ({ star, cnt: list.filter((r) => Number(r.rating) === star).length }))
+											.filter((c) => c.cnt > 0)
+											.map((c) => `<span class="px-2 py-0.5 rounded-none bg-white border border-black/30 text-amber-800">${c.star}★ (${c.cnt})</span>`)
+											.join('');
+									}
+								} else {
+									if (avgEl) avgEl.textContent = '5.0';
+									if (totalEl) totalEl.textContent = '(এখনো কোনো রিভিউ নেই)';
+									if (breakdownEl) breakdownEl.innerHTML = '';
+								}
 
-		const emptyHTML = '<p class="text-xs text-slate-500 text-center py-4">প্রথম রিভিউটি আপনিই লিখুন!</p>';
-		const drawerListEl = document.getElementById('reviews-list');
-		if (drawerListEl) {
-			drawerListEl.innerHTML = total ? list.slice(0, 3).map(renderReviewCard).join('') : emptyHTML;
-		}
+								const emptyHTML = '<p class="text-xs text-slate-500 text-center py-4">প্রথম রিভিউটি আপনিই লিখুন!</p>';
+								const drawerListEl = document.getElementById('reviews-list');
+								if (drawerListEl) {
+									drawerListEl.innerHTML = total ? list.slice(0, 3).map(renderReviewCard).join('') : emptyHTML;
+								}
 
-		const showingCountEl = document.getElementById('review-showing-count-label');
-		if (showingCountEl) {
-			showingCountEl.textContent = total > 3 ? `সর্বশেষ ৩টি দেখানো হচ্ছে (মোট ${total}টি)` : (total ? `মোট ${total}টি রিভিউ` : '');
-		}
+								const showingCountEl = document.getElementById('review-showing-count-label');
+								if (showingCountEl) {
+									showingCountEl.textContent = total > 3 ? `সর্বশেষ ৩টি দেখানো হচ্ছে (মোট ${total}টি)` : (total ? `মোট ${total}টি রিভিউ` : '');
+								}
 
-		const modalListEl = document.getElementById('all-reviews-modal-list');
-		const modalCountEl = document.getElementById('all-reviews-modal-count');
-		if (modalCountEl) modalCountEl.textContent = String(total);
-		if (modalListEl) {
-			modalListEl.innerHTML = total ? list.map(renderReviewCard).join('') : '<p class="text-xs text-slate-500 text-center py-6">এখনো কোনো কাস্টমার রিভিউ নেই।</p>';
-		}
+								const modalListEl = document.getElementById('all-reviews-modal-list');
+								const modalCountEl = document.getElementById('all-reviews-modal-count');
+								if (modalCountEl) modalCountEl.textContent = String(total);
+								if (modalListEl) {
+									modalListEl.innerHTML = total ? list.map(renderReviewCard).join('') : '<p class="text-xs text-slate-500 text-center py-6">এখনো কোনো কাস্টমার রিভিউ নেই।</p>';
+								}
 
-		if (activeDrawerId === 'drawer-reviews') requestAnimationFrame(syncDrawerHeight);
-	};
+								if (activeDrawerId === 'drawer-reviews') requestAnimationFrame(syncDrawerHeight);
+							};
 
-	const bindReviewsRealtimeSync = () => {
-		const database = getReviewsDb();
-		if (!database) {
-			renderReviewsUI();
-			return;
-		}
-		const path = getReviewsPath();
-		if (reviewsRefBound === path) return;
-		reviewsRefBound = path;
+							const bindReviewsRealtimeSync = () => {
+								const database = getReviewsDb();
+								if (!database) {
+									renderReviewsUI();
+									return;
+								}
+								const path = getReviewsPath();
+								if (reviewsRefBound === path) return;
+								reviewsRefBound = path;
 
-		database.ref(path).on('value', (snapshot) => {
-			const val = snapshot.val();
-			reviewsMap = (val && typeof val === 'object') ? val : {};
-			writeCachedReviews(reviewsMap);
-			renderReviewsUI();
-		}, (err) => {
-			console.error('Reviews read failed:', err);
-			renderReviewsUI();
-		});
-	};
+								database.ref(path).on('value', (snapshot) => {
+									const val = snapshot.val();
+									reviewsMap = (val && typeof val === 'object') ? val : {};
+									writeCachedReviews(reviewsMap);
+									renderReviewsUI();
+								}, (err) => {
+									console.error('Reviews read failed:', err);
+									renderReviewsUI();
+								});
+							};
 
-	const setStarRating = (val) => {
-		const n = Math.max(1, Math.min(5, Number(val) || 5));
-		const input = document.getElementById('rev-rating-val');
-		const textEl = document.getElementById('rev-star-text');
-		if (input) input.value = String(n);
-		if (textEl) textEl.textContent = STAR_LABELS[n] || `${n} স্টার`;
-		document.querySelectorAll('#rev-star-picker .rev-star-btn').forEach((btn) => {
-			const active = Number(btn.getAttribute('data-star')) <= n;
-			btn.className = active
-				? 'rev-star-btn w-9 h-9 rounded-none border border-black bg-amber-400 text-white text-lg font-bold cursor-pointer transition'
-				: 'rev-star-btn w-9 h-9 rounded-none border border-black/40 bg-white text-amber-400 text-lg font-bold cursor-pointer transition';
-		});
-	};
+							const setStarRating = (val) => {
+								const n = Math.max(1, Math.min(5, Number(val) || 5));
+								const input = document.getElementById('rev-rating-val');
+								const textEl = document.getElementById('rev-star-text');
+								if (input) input.value = String(n);
+								if (textEl) textEl.textContent = STAR_LABELS[n] || `${n} স্টার`;
+								document.querySelectorAll('#rev-star-picker .rev-star-btn').forEach((btn) => {
+									const active = Number(btn.getAttribute('data-star')) <= n;
+									btn.className = active
+										? 'rev-star-btn w-9 h-9 rounded-none border border-black bg-amber-400 text-white text-lg font-bold cursor-pointer transition'
+										: 'rev-star-btn w-9 h-9 rounded-none border border-black/40 bg-white text-amber-400 text-lg font-bold cursor-pointer transition';
+								});
+							};
 
-	document.querySelectorAll('#rev-star-picker .rev-star-btn').forEach((btn) => {
-		btn.addEventListener('click', () => setStarRating(btn.getAttribute('data-star')));
-	});
+							document.querySelectorAll('#rev-star-picker .rev-star-btn').forEach((btn) => {
+								btn.addEventListener('click', () => setStarRating(btn.getAttribute('data-star')));
+							});
 
-	const writeReviewForm = document.getElementById('customer-review-form');
-	const toggleWriteForm = (forceOpen) => {
-		if (!writeReviewForm) return;
-		const willOpen = typeof forceOpen === 'boolean' ? forceOpen : writeReviewForm.classList.contains('hidden');
-		writeReviewForm.classList.toggle('hidden', !willOpen);
-		if (willOpen) {
-			const nameInput = document.getElementById('rev-name');
-			if (nameInput && !nameInput.value.trim() && typeof savedCustomerProfile !== 'undefined' && savedCustomerProfile?.name) {
-				nameInput.value = savedCustomerProfile.name;
-			}
-		}
-		requestAnimationFrame(syncDrawerHeight);
-	};
+							const writeReviewForm = document.getElementById('customer-review-form');
+							const toggleWriteForm = (forceOpen) => {
+								if (!writeReviewForm) return;
+								const willOpen = typeof forceOpen === 'boolean' ? forceOpen : writeReviewForm.classList.contains('hidden');
+								writeReviewForm.classList.toggle('hidden', !willOpen);
+								if (willOpen) {
+									const nameInput = document.getElementById('rev-name');
+									if (nameInput && !nameInput.value.trim() && typeof savedCustomerProfile !== 'undefined' && savedCustomerProfile?.name) {
+										nameInput.value = savedCustomerProfile.name;
+									}
+								}
+								requestAnimationFrame(syncDrawerHeight);
+							};
 
-	document.getElementById('btn-toggle-write-review-form')?.addEventListener('click', () => toggleWriteForm());
-	document.getElementById('btn-cancel-write-review-form')?.addEventListener('click', () => toggleWriteForm(false));
+							document.getElementById('btn-toggle-write-review-form')?.addEventListener('click', () => toggleWriteForm());
+							document.getElementById('btn-cancel-write-review-form')?.addEventListener('click', () => toggleWriteForm(false));
 
-	// All Reviews Modal
-	const existingModal = document.getElementById('all-reviews-modal');
-	const allReviewsModal = existingModal || document.createElement('div');
-	if (!existingModal) {
-		allReviewsModal.id = 'all-reviews-modal';
-		allReviewsModal.className = 'fixed inset-0 bg-slate-950/65 z-50 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto no-print';
-		allReviewsModal.innerHTML = `
-			<div class="bg-white border border-black rounded-none w-full max-w-2xl p-4 sm:p-6 my-auto shadow-2xl space-y-4">
-				<div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-3">
-					<div>
-						<h3 class="text-base sm:text-xl font-bold text-[#1e3a5f]">সকল কাস্টমার রিভিউ (<span id="all-reviews-modal-count">0</span>)</h3>
-						<p class="text-xs text-slate-600">কাস্টমারদের সব রিভিউ নিচে ক্রমানুসারে দেখানো হলো</p>
-					</div>
-					<button type="button" id="btn-close-all-reviews-modal" class="border border-black text-rose-700 hover:bg-rose-600 hover:text-white rounded-none px-3 py-1 text-xs font-bold cursor-pointer transition">✕ বন্ধ</button>
-				</div>
-				<div id="all-reviews-modal-list" class="max-h-[65vh] overflow-y-auto space-y-2.5 pr-1"></div>
-			</div>
-		`;
-		document.body.appendChild(allReviewsModal);
-	}
+							// All Reviews Modal
+							const existingModal = document.getElementById('all-reviews-modal');
+							const allReviewsModal = existingModal || document.createElement('div');
+							if (!existingModal) {
+								allReviewsModal.id = 'all-reviews-modal';
+								allReviewsModal.className = 'fixed inset-0 bg-slate-950/65 z-50 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto no-print';
+								allReviewsModal.innerHTML = `
+									<div class="bg-white border border-black rounded-none w-full max-w-2xl p-4 sm:p-6 my-auto shadow-2xl space-y-4">
+										<div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-3">
+											<div>
+												<h3 class="text-base sm:text-xl font-bold text-[#1e3a5f]">সকল কাস্টমার রিভিউ (<span id="all-reviews-modal-count">0</span>)</h3>
+												<p class="text-xs text-slate-600">কাস্টমারদের সব রিভিউ নিচে ক্রমানুসারে দেখানো হলো</p>
+											</div>
+											<button type="button" id="btn-close-all-reviews-modal" class="border border-black text-rose-700 hover:bg-rose-600 hover:text-white rounded-none px-3 py-1 text-xs font-bold cursor-pointer transition">✕ বন্ধ</button>
+										</div>
+										<div id="all-reviews-modal-list" class="max-h-[65vh] overflow-y-auto space-y-2.5 pr-1"></div>
+									</div>
+								`;
+								document.body.appendChild(allReviewsModal);
+							}
 
-	document.getElementById('btn-open-all-reviews-modal')?.addEventListener('click', () => {
-		renderReviewsUI();
-		allReviewsModal.classList.remove('hidden');
-		allReviewsModal.classList.add('flex');
-	});
+							document.getElementById('btn-open-all-reviews-modal')?.addEventListener('click', () => {
+								renderReviewsUI();
+								allReviewsModal.classList.remove('hidden');
+								allReviewsModal.classList.add('flex');
+							});
 
-	const closeReviewsModal = () => {
-		allReviewsModal.classList.add('hidden');
-		allReviewsModal.classList.remove('flex');
-	};
-	document.getElementById('btn-close-all-reviews-modal')?.addEventListener('click', closeReviewsModal);
-	allReviewsModal.addEventListener('click', (e) => {
-		if (e.target === allReviewsModal) closeReviewsModal();
-	});
+							const closeReviewsModal = () => {
+								allReviewsModal.classList.add('hidden');
+								allReviewsModal.classList.remove('flex');
+							};
+							document.getElementById('btn-close-all-reviews-modal')?.addEventListener('click', closeReviewsModal);
+							allReviewsModal.addEventListener('click', (e) => {
+								if (e.target === allReviewsModal) closeReviewsModal();
+							});
 
-	writeReviewForm?.addEventListener('submit', async (e) => {
-		e.preventDefault();
-		const submitBtn = document.getElementById('btn-submit-review');
-		const name = document.getElementById('rev-name')?.value.trim() || '';
-		const area = document.getElementById('rev-area')?.value.trim() || '';
-		const rating = Math.max(1, Math.min(5, Number(document.getElementById('rev-rating-val')?.value) || 5));
-		const comment = document.getElementById('rev-comment')?.value.trim() || '';
+							writeReviewForm?.addEventListener('submit', async (e) => {
+								e.preventDefault();
+								const submitBtn = document.getElementById('btn-submit-review');
+								const name = document.getElementById('rev-name')?.value.trim() || '';
+								const area = document.getElementById('rev-area')?.value.trim() || '';
+								const rating = Math.max(1, Math.min(5, Number(document.getElementById('rev-rating-val')?.value) || 5));
+								const comment = document.getElementById('rev-comment')?.value.trim() || '';
 
-		if (!name || !area || !comment) {
-			if (typeof showToast === 'function') showToast('নাম, এলাকা এবং রিভিউ মন্তব্য পূরণ করুন।');
-			return;
-		}
+								if (!name || !area || !comment) {
+									if (typeof showToast === 'function') showToast('নাম, এলাকা এবং রিভিউ মন্তব্য পূরণ করুন।');
+									return;
+								}
 
-		if (submitBtn) {
-			submitBtn.disabled = true;
-			submitBtn.textContent = 'জমা হচ্ছে...';
-		}
+								if (submitBtn) {
+									submitBtn.disabled = true;
+									submitBtn.textContent = 'জমা হচ্ছে...';
+								}
 
-		const revId = 'REV-' + Date.now();
-		const reviewObj = { id: revId, name, area, rating, comment, createdAt: new Date().toISOString() };
+								const revId = 'REV-' + Date.now();
+								const reviewObj = { id: revId, name, area, rating, comment, createdAt: new Date().toISOString() };
 
-		reviewsMap[revId] = reviewObj;
-		writeCachedReviews(reviewsMap);
-		renderReviewsUI();
+								reviewsMap[revId] = reviewObj;
+								writeCachedReviews(reviewsMap);
+								renderReviewsUI();
 
-		const database = getReviewsDb();
-		let dbSaved = false;
-		if (database) {
-			try {
-				await database.ref(`${getReviewsPath()}/${revId}`).set(reviewObj);
-				dbSaved = true;
-			} catch (err) {
-				console.error('Review write failed:', err);
-				if (typeof showToast === 'function') {
-					showToast('DB-তে রিভিউ সেভ হয়নি—Firebase Rules বা কানেকশন চেক করুন।');
-				}
-			}
-		}
+								const database = getReviewsDb();
+								let dbSaved = false;
+								if (database) {
+									try {
+										await database.ref(`${getReviewsPath()}/${revId}`).set(reviewObj);
+										dbSaved = true;
+									} catch (err) {
+										console.error('Review write failed:', err);
+										if (typeof showToast === 'function') {
+											showToast('DB-তে রিভিউ সেভ হয়নি—Firebase Rules বা কানেকশন চেক করুন।');
+										}
+									}
+								}
 
-		if (typeof pushNotificationAlert === 'function') {
-			try {
-				await pushNotificationAlert({
-					audience: 'admin',
-					category: 'REVIEW',
-					refId: revId,
-					phone: '',
-					title: `⭐ নতুন কাস্টমার রিভিউ (${rating}★)`,
-					message: `${name} (${area}) — "${comment.slice(0, 80)}${comment.length > 80 ? '...' : ''}"`
-				});
-			} catch (_) {}
-		}
+								if (typeof pushNotificationAlert === 'function') {
+									try {
+										await pushNotificationAlert({
+											audience: 'admin',
+											category: 'REVIEW',
+											refId: revId,
+											phone: '',
+											title: `⭐ নতুন কাস্টমার রিভিউ (${rating}★)`,
+											message: `${name} (${area}) — "${comment.slice(0, 80)}${comment.length > 80 ? '...' : ''}"`
+										});
+									} catch (_) {}
+								}
 
-		const commentInput = document.getElementById('rev-comment');
-		if (commentInput) commentInput.value = '';
-		setStarRating(5);
-		toggleWriteForm(false);
+								const commentInput = document.getElementById('rev-comment');
+								if (commentInput) commentInput.value = '';
+								setStarRating(5);
+								toggleWriteForm(false);
 
-		if (submitBtn) {
-			submitBtn.disabled = false;
-			submitBtn.textContent = 'রিভিউ জমা দিন';
-		}
-		if (typeof showToast === 'function') {
-			showToast(dbSaved
-				? 'ধন্যবাদ! আপনার রিভিউটি সফলভাবে যোগ করা হয়েছে।'
-				: 'রিভিউ লোকালি সেভ হয়েছে, কিন্তু DB সিঙ্ক হয়নি।');
-		}
-	});
+								if (submitBtn) {
+									submitBtn.disabled = false;
+									submitBtn.textContent = 'রিভিউ জমা দিন';
+								}
+								if (typeof showToast === 'function') {
+									showToast(dbSaved
+										? 'ধন্যবাদ! আপনার রিভিউটি সফলভাবে যোগ করা হয়েছে।'
+										: 'রিভিউ লোকালি সেভ হয়েছে, কিন্তু DB সিঙ্ক হয়নি।');
+								}
+							});
 
-	window.bindReviewsRealtimeSync = bindReviewsRealtimeSync;
-	window.renderReviewsUI = renderReviewsUI;
+							window.bindReviewsRealtimeSync = bindReviewsRealtimeSync;
+							window.renderReviewsUI = renderReviewsUI;
 
-	const initReviews = () => {
-		renderReviewsUI();
-		bindReviewsRealtimeSync();
-	};
+							const initReviews = () => {
+								renderReviewsUI();
+								bindReviewsRealtimeSync();
+							};
 
-	if (document.readyState === 'loading') {
-		document.addEventListener('DOMContentLoaded', initReviews, { once: true });
-	} else {
-		initReviews();
-	}
-})();
-</script>
+							if (document.readyState === 'loading') {
+								document.addEventListener('DOMContentLoaded', initReviews, { once: true });
+							} else {
+								initReviews();
+							}
+						})();
+						</script>
 
 
             <!-- Collapsible Pick-up Form Drawer -->
@@ -6195,5 +6195,236 @@
             };
         })();
     </script>
+	<script>
+(function () {
+    'use strict';
+
+    const ROOT = 'tailoring_konapara';
+    const LS_REQ = 'tk_requests_v6';
+    const LS_VOU = 'tk_vouchers_v6';
+    const LS_EXP = 'tk_expenses_v6';
+    const LS_CUST = 'tk_customers_v6';
+
+    const digits = (v) => String(v || '').replace(/[^\d]/g, '');
+    const nowIso = () => new Date().toISOString();
+
+    function getDb() {
+        try {
+            if (typeof firebase === 'undefined' || typeof firebase.database !== 'function') return null;
+            if (!firebase.apps.length && typeof firebaseConfig !== 'undefined') {
+                firebase.initializeApp(firebaseConfig);
+            }
+            return firebase.database();
+        } catch (err) {
+            console.error('[DB Init Error]', err);
+            return null;
+        }
+    }
+
+    function readMap(key) {
+        try {
+            const raw = JSON.parse(localStorage.getItem(key) || '{}');
+            return raw && typeof raw === 'object' ? raw : {};
+        } catch (_) {
+            return {};
+        }
+    }
+
+    function writeMap(key, map) {
+        try {
+            localStorage.setItem(key, JSON.stringify(map || {}));
+        } catch (err) {
+            console.error('[LS Write Error]', key, err);
+        }
+    }
+
+    function cleanPatch(obj) {
+        const out = {};
+        Object.keys(obj || {}).forEach((k) => {
+            if (obj[k] !== undefined) out[k] = obj[k];
+        });
+        return out;
+    }
+
+    function findMatchingKeys(map, id, phone) {
+        const p = digits(phone);
+        const keys = new Set();
+        if (id && map[id]) keys.add(id);
+        Object.keys(map || {}).forEach((k) => {
+            const row = map[k] || {};
+            if (id && (row.id === id || row.requestId === id || row.voucherId === id)) keys.add(k);
+            if (p && digits(row.phone) === p) keys.add(k);
+        });
+        return Array.from(keys);
+    }
+
+    function rerenderAll() {
+        if (typeof renderRequests === 'function') renderRequests();
+        if (typeof renderVouchers === 'function') renderVouchers();
+        if (typeof renderAccounts === 'function') renderAccounts();
+        if (typeof refreshHomeLiveStatus === 'function') refreshHomeLiveStatus();
+    }
+
+    // কাস্টমার আপডেট (Local + Firebase customers + requests + vouchers)
+    window.updateCustomerRecord = async function (payload) {
+        const patch = cleanPatch(payload);
+        const phoneKey = digits(patch.phone);
+        const targetId =
+            patch.id ||
+            patch.customerId ||
+            patch.requestId ||
+            patch.voucherId ||
+            (phoneKey ? 'CUST_' + phoneKey : 'CUST_' + Date.now());
+
+        const stamp = nowIso();
+        const db = getDb();
+
+        // 1. Local maps update
+        const custMap = readMap(LS_CUST);
+        const custKeys = findMatchingKeys(custMap, targetId, phoneKey);
+        const primaryCustKey = custKeys[0] || targetId;
+        custMap[primaryCustKey] = Object.assign({}, custMap[primaryCustKey] || {}, patch, {
+            id: primaryCustKey,
+            updatedAt: stamp
+        });
+        writeMap(LS_CUST, custMap);
+
+        const reqMap = readMap(LS_REQ);
+        findMatchingKeys(reqMap, targetId, phoneKey).forEach((k) => {
+            reqMap[k] = Object.assign({}, reqMap[k] || {}, {
+                name: patch.name !== undefined ? patch.name : reqMap[k].name,
+                phone: patch.phone !== undefined ? patch.phone : reqMap[k].phone,
+                address: patch.address !== undefined ? patch.address : reqMap[k].address,
+                notes: patch.notes !== undefined ? patch.notes : reqMap[k].notes,
+                updatedAt: stamp
+            });
+        });
+        writeMap(LS_REQ, reqMap);
+
+        const vouMap = readMap(LS_VOU);
+        findMatchingKeys(vouMap, targetId, phoneKey).forEach((k) => {
+            vouMap[k] = Object.assign({}, vouMap[k] || {}, {
+                customerName: patch.name !== undefined ? patch.name : vouMap[k].customerName,
+                name: patch.name !== undefined ? patch.name : vouMap[k].name,
+                phone: patch.phone !== undefined ? patch.phone : vouMap[k].phone,
+                address: patch.address !== undefined ? patch.address : vouMap[k].address,
+                updatedAt: stamp
+            });
+        });
+        writeMap(LS_VOU, vouMap);
+
+        rerenderAll();
+
+        // 2. Firebase Realtime DB multi-path update
+        if (!db) {
+            if (typeof showToast === 'function') showToast('অফলাইনে কাস্টমার আপডেট হয়েছে');
+            return { ok: true, offline: true, id: primaryCustKey };
+        }
+
+        const updates = {};
+        updates[`${ROOT}/customers/${primaryCustKey}`] = Object.assign({}, custMap[primaryCustKey]);
+
+        const [reqSnap, vouSnap] = await Promise.all([
+            db.ref(`${ROOT}/requests`).once('value').catch(() => null),
+            db.ref(`${ROOT}/vouchers`).once('value').catch(() => null)
+        ]);
+
+        if (reqSnap && reqSnap.exists()) {
+            reqSnap.forEach((child) => {
+                const v = child.val() || {};
+                const match =
+                    child.key === targetId ||
+                    v.customerId === primaryCustKey ||
+                    (phoneKey && digits(v.phone) === phoneKey);
+                if (match) {
+                    if (patch.name !== undefined) updates[`${ROOT}/requests/${child.key}/name`] = patch.name;
+                    if (patch.phone !== undefined) updates[`${ROOT}/requests/${child.key}/phone`] = patch.phone;
+                    if (patch.address !== undefined) updates[`${ROOT}/requests/${child.key}/address`] = patch.address;
+                    if (patch.notes !== undefined) updates[`${ROOT}/requests/${child.key}/notes`] = patch.notes;
+                    updates[`${ROOT}/requests/${child.key}/customerId`] = primaryCustKey;
+                    updates[`${ROOT}/requests/${child.key}/updatedAt`] = stamp;
+                }
+            });
+        }
+
+        if (vouSnap && vouSnap.exists()) {
+            vouSnap.forEach((child) => {
+                const v = child.val() || {};
+                const match =
+                    child.key === targetId ||
+                    v.customerId === primaryCustKey ||
+                    (phoneKey && digits(v.phone) === phoneKey);
+                if (match) {
+                    if (patch.name !== undefined) {
+                        updates[`${ROOT}/vouchers/${child.key}/customerName`] = patch.name;
+                        updates[`${ROOT}/vouchers/${child.key}/name`] = patch.name;
+                    }
+                    if (patch.phone !== undefined) updates[`${ROOT}/vouchers/${child.key}/phone`] = patch.phone;
+                    if (patch.address !== undefined) updates[`${ROOT}/vouchers/${child.key}/address`] = patch.address;
+                    updates[`${ROOT}/vouchers/${child.key}/customerId`] = primaryCustKey;
+                    updates[`${ROOT}/vouchers/${child.key}/updatedAt`] = stamp;
+                }
+            });
+        }
+
+        try {
+            await db.ref().update(updates);
+            if (typeof showToast === 'function') showToast('কাস্টমার DB-তে আপডেট হয়েছে');
+            return { ok: true, id: primaryCustKey };
+        } catch (err) {
+            console.error('[Customer DB Update Failed]', err);
+            if (typeof showToast === 'function') showToast('DB Rules বা নেটওয়ার্ক চেক করুন');
+            return { ok: false, error: err };
+        }
+    };
+
+    // ফর্ম সাবমিট হলে (যদি data-customer-edit-form থাকে) স্বয়ংক্রিয়ভাবে হ্যান্ডেল করবে
+    document.addEventListener('submit', async (e) => {
+        const form = e.target && e.target.closest('form[data-customer-edit-form]');
+        if (!form) return;
+        e.preventDefault();
+
+        const fd = new FormData(form);
+        const data = Object.fromEntries(fd.entries());
+        await window.updateCustomerRecord({
+            id: data.id || form.dataset.customerId || '',
+            name: (data.name || '').trim(),
+            phone: (data.phone || '').trim(),
+            address: (data.address || '').trim(),
+            notes: (data.notes || '').trim()
+        });
+    });
+
+    // Realtime listeners
+    function attachListeners() {
+        const db = getDb();
+        if (!db) return;
+
+        db.ref(`${ROOT}/customers`).on('value', (snap) => {
+            writeMap(LS_CUST, snap.val() || {});
+            rerenderAll();
+        });
+        db.ref(`${ROOT}/requests`).on('value', (snap) => {
+            writeMap(LS_REQ, snap.val() || {});
+            rerenderAll();
+        });
+        db.ref(`${ROOT}/vouchers`).on('value', (snap) => {
+            writeMap(LS_VOU, snap.val() || {});
+            rerenderAll();
+        });
+        db.ref(`${ROOT}/expenses`).on('value', (snap) => {
+            writeMap(LS_EXP, snap.val() || {});
+            if (typeof renderAccounts === 'function') renderAccounts();
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attachListeners, { once: true });
+    } else {
+        attachListeners();
+    }
+})();
+</script>
+
 </body>
 </html>
