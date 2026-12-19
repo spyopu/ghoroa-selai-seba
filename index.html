@@ -633,10 +633,10 @@
 							<div>
 								<h4 class="text-xs font-bold text-white bg-[#1e3a5f] border border-[#1e3a5f] px-3 py-1.5 rounded-none mb-2">👗 মহিলাদের পোশাক</h4>
 								<div class="divide-y divide-slate-200 text-xs sm:text-sm border border-black/15">
-									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">👚 থ্রি-পিস (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ১৫০</span></div>
+									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">👚 থ্রি-পিস (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ২০০</span></div>
 									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">👘 কামিজ (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ১০০</span></div>
-									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">👖 সালোয়ার (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ৮০</span></div>
-									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">👖 প্লাজু (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ৮০</span></div>
+									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">👖 সালোয়ার (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ১০০</span></div>
+									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">👖 প্লাজু (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ১০০</span></div>
 									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">🧕 হিজাব (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ১০০</span></div>
 									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">👗 ম্যাক্সি (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ১২০</span></div>
 									<div class="flex justify-between items-center py-2 px-2.5"><span class="text-slate-700 font-medium">👗 আনারকলি (সাধারণ)</span><span class="font-bold text-[#1e3a5f]">৳ ১৫০</span></div>
@@ -2299,225 +2299,264 @@
 		</div>
 
 		<script>
-		(() => {
-			const tab = document.getElementById('tab-settings');
-			if (!tab) return;
+			(() => {
+				const tab = document.getElementById('tab-settings');
+				if (!tab) return;
 
-			const hub = tab.querySelector('[data-settings-hub]');
-			const panels = tab.querySelectorAll('[data-settings-panel]');
-			const search = tab.querySelector('[data-settings-search]');
-			const rateRowsEl = tab.querySelector('[data-rate-chart-rows]');
-			const form = document.getElementById('admin-settings-form');
+				const hub = tab.querySelector('[data-settings-hub]');
+				const panels = tab.querySelectorAll('[data-settings-panel]');
+				const search = tab.querySelector('[data-settings-search]');
+				const rateRowsEl = tab.querySelector('[data-rate-chart-rows]');
+				const form = document.getElementById('admin-settings-form');
 
-			const SETTINGS_KEY = 'dd_tailor_admin_settings_v1';
-			const RATE_KEY = 'dd_tailor_rate_chart_v1';
+				const SETTINGS_KEY = 'dd_tailor_admin_settings_v1';
+				const RATE_KEY = 'dd_tailor_rate_chart_v1';
 
-			const DEFAULT_RATES = {
-				women: [
-					{ id: 'three_piece', name: 'থ্রি-পিস (সাধারণ)', price: '৳ ১৫০' },
-					{ id: 'kameez', name: 'কামিজ (সাধারণ)', price: '৳ ১০০' },
-					{ id: 'salwar', name: 'সালোয়ার (সাধারণ)', price: '৳ ৮০' },
-					{ id: 'palazzo', name: 'প্লাজু (সাধারণ)', price: '৳ ৮০' },
-					{ id: 'hijab', name: 'হিজাব (সাধারণ)', price: '৳ ১০০' },
-					{ id: 'maxi', name: 'ম্যাক্সি (সাধারণ)', price: '৳ ১২০' },
-					{ id: 'anarkali', name: 'আনারকলি (সাধারণ)', price: '৳ ১৫০' }
-				],
-				kids: [
-					{ id: 'baby_frock', name: 'বেবি ফ্রক (বয়স ভেদে)', price: '৳ ১০০ – ২০০' },
-					{ id: 'fitting', name: 'ফিটিং (কাজ ভেদে)', price: '৳ ৫০ – ১০০' }
-				],
-				note: '* ডিজাইন, লেইস বা এক্সট্রা কাজের ওপর ভিত্তি করে মজুরি কিছুটা কম-বেশি হতে পারে। কাপড় সংগ্রহের সময়ই চূড়ান্ত মজুরি জানিয়ে দেওয়া হয়।'
-			};
+				const DEFAULT_RATES = {
+					women: [
+						{ id: 'three_piece', emoji: '👚', name: 'থ্রি-পিস (সাধারণ)', price: '৳ ২০০' },
+						{ id: 'kameez', emoji: '👘', name: 'কামিজ (সাধারণ)', price: '৳ ১০০' },
+						{ id: 'salwar', emoji: '👖', name: 'সালোয়ার (সাধারণ)', price: '৳ ১০০' },
+						{ id: 'palazzo', emoji: '👖', name: 'প্লাজু (সাধারণ)', price: '৳ ১০০' },
+						{ id: 'hijab', emoji: '🧕', name: 'হিজাব (সাধারণ)', price: '৳ ১০০' },
+						{ id: 'maxi', emoji: '👗', name: 'ম্যাক্সি (সাধারণ)', price: '৳ ১২০' },
+						{ id: 'anarkali', emoji: '👗', name: 'আনারকলি (সাধারণ)', price: '৳ ১৫০' }
+					],
+					kids: [
+						{ id: 'baby_frock', emoji: '🎀', name: 'বেবি ফ্রক (বয়স ভেদে)', price: '৳ ১০০ – ২০০' },
+						{ id: 'fitting', emoji: '✂️', name: 'ফিটিং (কাজ ভেদে)', price: '৳ ৫০ – ১০০' }
+					],
+					note: '* ডিজাইন, লেইস বা এক্সট্রা কাজের ওপর ভিত্তি করে মজুরি কিছুটা কম-বেশি হতে পারে। কাপড় সংগ্রহের সময়ই চূড়ান্ত মজুরি জানিয়ে দেওয়া হয়।'
+				};
 
-			const cloneDefaultRates = () => ({
-				women: DEFAULT_RATES.women.map((x) => ({ ...x })),
-				kids: DEFAULT_RATES.kids.map((x) => ({ ...x })),
-				note: DEFAULT_RATES.note
-			});
-
-			const loadRates = () => {
-				try {
-					const raw = JSON.parse(localStorage.getItem(RATE_KEY) || 'null');
-					if (raw && Array.isArray(raw.women) && Array.isArray(raw.kids)) {
-						return {
-							women: raw.women,
-							kids: raw.kids,
-							note: typeof raw.note === 'string' ? raw.note : DEFAULT_RATES.note
-						};
-					}
-					return cloneDefaultRates();
-				} catch {
-					return cloneDefaultRates();
-				}
-			};
-
-			let rates = loadRates();
-
-			const showHub = () => {
-				panels.forEach((p) => p.classList.add('hidden'));
-				hub.classList.remove('hidden');
-			};
-
-			const renderClientRateDrawer = () => {
-				const clientPanel = document.querySelector('[data-drawer-panel="drawer-rates"]');
-				if (!clientPanel) return;
-
-				const renderRows = (items) => items.map((item) => `
-					<div class="flex justify-between items-center py-2 px-2.5">
-						<span class="text-slate-700 font-medium">${item.name}</span>
-						<span class="font-bold text-[#1e3a5f]">${item.price}</span>
-					</div>
-				`).join('');
-
-				clientPanel.innerHTML = `
-					<div>
-						<h4 class="text-xs font-bold text-white bg-[#1e3a5f] border border-[#1e3a5f] px-3 py-1.5 rounded-none mb-2">মহিলাদের পোশাক</h4>
-						<div class="divide-y divide-slate-200 text-xs sm:text-sm border border-black/15">${renderRows(rates.women)}</div>
-					</div>
-					<div>
-						<h4 class="text-xs font-bold text-white bg-[#1e3a5f] border border-[#1e3a5f] px-3 py-1.5 rounded-none mb-2">বাচ্চাদের পোশাক</h4>
-						<div class="divide-y divide-slate-200 text-xs sm:text-sm border border-black/15">${renderRows(rates.kids)}</div>
-					</div>
-					<p class="text-[11px] text-[#be123c] font-medium bg-rose-50/70 p-2 rounded-none border border-black/15 leading-relaxed">
-						${rates.note}
-					</p>
-				`;
-			};
-
-			const renderRateEditor = () => {
-				if (!rateRowsEl) return;
-
-				const sectionHtml = (title, group, items) => `
-					<div class="bg-[#1e3a5f] text-white px-3 py-1.5 text-[11px] font-bold tracking-wide">${title}</div>
-					${items.map((item, idx) => `
-						<div class="flex items-center justify-between gap-2 px-3 py-2 bg-white text-xs sm:text-sm">
-							<span class="text-slate-800 font-medium truncate">${item.name}</span>
-							<input type="text" data-rate-group="${group}" data-rate-index="${idx}" value="${item.price}" class="w-28 h-8 px-2 border border-[#1e3a5f]/35 rounded-none text-right font-bold text-[#1e3a5f] focus:outline-none focus:border-[#be123c]">
-						</div>
-					`).join('')}
-				`;
-
-				rateRowsEl.innerHTML =
-					sectionHtml('মহিলাদের পোশাক', 'women', rates.women) +
-					sectionHtml('বাচ্চাদের পোশাক', 'kids', rates.kids);
-			};
-
-			const hydrateSettingsForm = () => {
-				try {
-					const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
-					if (!saved) return;
-					const setVal = (id, v) => {
-						const el = document.getElementById(id);
-						if (el && v !== undefined) el.value = v;
-					};
-					const setChk = (id, v) => {
-						const el = document.getElementById(id);
-						if (el && typeof v === 'boolean') el.checked = v;
-					};
-
-					setVal('set-owner-name', saved.ownerName);
-					setVal('set-owner-nid', saved.ownerNid);
-					setVal('set-owner-address', saved.ownerAddress);
-					setVal('set-phone', saved.phone);
-					setVal('set-wa', saved.whatsapp);
-					setVal('set-messenger', saved.messenger);
-					setVal('set-fb', saved.facebook);
-					setVal('set-pin', saved.pin);
-
-					setChk('set-tg-enabled', saved.telegram?.enabled);
-					setVal('set-tg-token', saved.telegram?.token);
-					setVal('set-tg-chat-id', saved.telegram?.chatId);
-
-					setChk('set-notice-enabled', saved.notice?.enabled);
-					setVal('set-notice-badge', saved.notice?.badge);
-					setVal('set-notice-type', saved.notice?.type);
-					setVal('set-notice-text', saved.notice?.text);
-					setChk('set-notice-scroll', saved.notice?.scroll);
-				} catch {
-					// ignore storage errors
-				}
-			};
-
-			const saveState = () => {
-				const payload = {
-					ownerName: document.getElementById('set-owner-name')?.value.trim() || '',
-					ownerNid: document.getElementById('set-owner-nid')?.value.trim() || '',
-					ownerAddress: document.getElementById('set-owner-address')?.value.trim() || '',
-					phone: document.getElementById('set-phone')?.value.trim() || '',
-					whatsapp: document.getElementById('set-wa')?.value.trim() || '',
-					messenger: document.getElementById('set-messenger')?.value.trim() || '',
-					facebook: document.getElementById('set-fb')?.value.trim() || '',
-					pin: document.getElementById('set-pin')?.value.trim() || '',
-					telegram: {
-						enabled: Boolean(document.getElementById('set-tg-enabled')?.checked),
-						token: document.getElementById('set-tg-token')?.value.trim() || '',
-						chatId: document.getElementById('set-tg-chat-id')?.value.trim() || ''
+				const DEFAULT_EMOJI_MAP = {
+					women: {
+						three_piece: '👚',
+						kameez: '👘',
+						salwar: '👖',
+						palazzo: '👖',
+						hijab: '🧕',
+						maxi: '👗',
+						anarkali: '👗'
 					},
-					notice: {
-						enabled: Boolean(document.getElementById('set-notice-enabled')?.checked),
-						badge: document.getElementById('set-notice-badge')?.value.trim() || '',
-						type: document.getElementById('set-notice-type')?.value || 'INFO',
-						text: document.getElementById('set-notice-text')?.value.trim() || '',
-						scroll: Boolean(document.getElementById('set-notice-scroll')?.checked)
+					kids: {
+						baby_frock: '🎀',
+						fitting: '✂️'
 					}
 				};
 
-				localStorage.setItem(SETTINGS_KEY, JSON.stringify(payload));
-				localStorage.setItem(RATE_KEY, JSON.stringify(rates));
-				renderClientRateDrawer();
-				window.dispatchEvent(new CustomEvent('dd:settings-saved', { detail: { settings: payload, rates } }));
-			};
+				const getItemEmoji = (group, item) =>
+					item?.emoji || DEFAULT_EMOJI_MAP[group]?.[item?.id] || '';
 
-			tab.querySelectorAll('[data-open-settings-panel]').forEach((btn) => {
-				btn.addEventListener('click', () => {
-					const target = btn.getAttribute('data-open-settings-panel');
-					hub.classList.add('hidden');
-					panels.forEach((p) => p.classList.toggle('hidden', p.getAttribute('data-settings-panel') !== target));
+				const escapeHtml = (val = '') =>
+					String(val)
+						.replace(/&/g, '&amp;')
+						.replace(/</g, '&lt;')
+						.replace(/>/g, '&gt;')
+						.replace(/"/g, '&quot;');
+
+				const cloneDefaultRates = () => ({
+					women: DEFAULT_RATES.women.map((x) => ({ ...x })),
+					kids: DEFAULT_RATES.kids.map((x) => ({ ...x })),
+					note: DEFAULT_RATES.note
 				});
-			});
 
-			tab.querySelectorAll('[data-back-settings-hub]').forEach((btn) => btn.addEventListener('click', showHub));
-
-			search?.addEventListener('input', (e) => {
-				const q = e.target.value.trim().toLowerCase();
-				tab.querySelectorAll('[data-settings-list] [data-search]').forEach((row) => {
-					const hay = (row.textContent + ' ' + row.getAttribute('data-search')).toLowerCase();
-					row.classList.toggle('hidden', Boolean(q) && !hay.includes(q));
-				});
-			});
-
-			tab.querySelector('[data-save-rate-chart]')?.addEventListener('click', () => {
-				rateRowsEl?.querySelectorAll('[data-rate-group][data-rate-index]').forEach((inp) => {
-					const group = inp.getAttribute('data-rate-group');
-					const idx = Number(inp.getAttribute('data-rate-index'));
-					if (rates[group] && rates[group][idx]) {
-						rates[group][idx].price = inp.value.trim() || rates[group][idx].price;
+				const loadRates = () => {
+					try {
+						const raw = JSON.parse(localStorage.getItem(RATE_KEY) || 'null');
+						if (raw && Array.isArray(raw.women) && Array.isArray(raw.kids)) {
+							return {
+								women: raw.women.map((item) => ({
+									...item,
+									emoji: getItemEmoji('women', item)
+								})),
+								kids: raw.kids.map((item) => ({
+									...item,
+									emoji: getItemEmoji('kids', item)
+								})),
+								note: typeof raw.note === 'string' ? raw.note : DEFAULT_RATES.note
+							};
+						}
+						return cloneDefaultRates();
+					} catch {
+						return cloneDefaultRates();
 					}
-				});
-				saveState();
-				alert('মজুরি তালিকা সংরক্ষণ হয়েছে');
-				showHub();
-			});
+				};
 
-			tab.querySelector('[data-reset-rate-chart]')?.addEventListener('click', () => {
-				rates = cloneDefaultRates();
-				localStorage.setItem(RATE_KEY, JSON.stringify(rates));
+				let rates = loadRates();
+
+				const showHub = () => {
+					panels.forEach((p) => p.classList.add('hidden'));
+					hub.classList.remove('hidden');
+				};
+
+				const renderClientRateDrawer = () => {
+					const clientPanel = document.querySelector('[data-drawer-panel="drawer-rates"]');
+					if (!clientPanel) return;
+
+					const renderRows = (items, group) => items.map((item) => {
+						const emoji = getItemEmoji(group, item);
+						return `
+							<div class="flex justify-between items-center py-2 px-2.5">
+								<span class="text-slate-700 font-medium">${emoji ? `<span class="emoji mr-1">${escapeHtml(emoji)}</span>` : ''}${escapeHtml(item.name)}</span>
+								<span class="font-bold text-[#1e3a5f]">${escapeHtml(item.price)}</span>
+							</div>
+						`;
+					}).join('');
+
+					clientPanel.innerHTML = `
+						<div>
+							<h4 class="text-xs font-bold text-white bg-[#1e3a5f] border border-[#1e3a5f] px-3 py-1.5 rounded-none mb-2"><span class="emoji mr-1">👗</span>মহিলাদের পোশাক</h4>
+							<div class="divide-y divide-slate-200 text-xs sm:text-sm border border-black/15">${renderRows(rates.women, 'women')}</div>
+						</div>
+						<div>
+							<h4 class="text-xs font-bold text-white bg-[#1e3a5f] border border-[#1e3a5f] px-3 py-1.5 rounded-none mb-2"><span class="emoji mr-1">👶</span>বাচ্চাদের পোশাক</h4>
+							<div class="divide-y divide-slate-200 text-xs sm:text-sm border border-black/15">${renderRows(rates.kids, 'kids')}</div>
+						</div>
+						<p class="text-[11px] text-[#be123c] font-medium bg-rose-50/70 p-2 rounded-none border border-black/15 leading-relaxed">
+							${escapeHtml(rates.note)}
+						</p>
+					`;
+				};
+
+				const renderRateEditor = () => {
+					if (!rateRowsEl) return;
+
+					const sectionHtml = (title, headerEmoji, group, items) => `
+						<div class="bg-[#1e3a5f] text-white px-3 py-1.5 text-[11px] font-bold tracking-wide"><span class="emoji mr-1">${headerEmoji}</span>${escapeHtml(title)}</div>
+						${items.map((item, idx) => {
+							const emoji = getItemEmoji(group, item);
+							return `
+								<div class="flex items-center justify-between gap-2 px-3 py-2 bg-white text-xs sm:text-sm">
+									<span class="text-slate-800 font-medium truncate">${emoji ? `<span class="emoji mr-1">${escapeHtml(emoji)}</span>` : ''}${escapeHtml(item.name)}</span>
+									<input type="text" data-rate-group="${group}" data-rate-index="${idx}" value="${escapeHtml(item.price)}" class="w-28 h-8 px-2 border border-[#1e3a5f]/35 rounded-none text-right font-bold text-[#1e3a5f] focus:outline-none focus:border-[#be123c]">
+								</div>
+							`;
+						}).join('')}
+					`;
+
+					rateRowsEl.innerHTML =
+						sectionHtml('মহিলাদের পোশাক', '👗', 'women', rates.women) +
+						sectionHtml('বাচ্চাদের পোশাক', '👶', 'kids', rates.kids);
+				};
+
+				const hydrateSettingsForm = () => {
+					try {
+						const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
+						if (!saved) return;
+						const setVal = (id, v) => {
+							const el = document.getElementById(id);
+							if (el && v !== undefined) el.value = v;
+						};
+						const setChk = (id, v) => {
+							const el = document.getElementById(id);
+							if (el && typeof v === 'boolean') el.checked = v;
+						};
+
+						setVal('set-owner-name', saved.ownerName);
+						setVal('set-owner-nid', saved.ownerNid);
+						setVal('set-owner-address', saved.ownerAddress);
+						setVal('set-phone', saved.phone);
+						setVal('set-wa', saved.whatsapp);
+						setVal('set-messenger', saved.messenger);
+						setVal('set-fb', saved.facebook);
+						setVal('set-pin', saved.pin);
+
+						setChk('set-tg-enabled', saved.telegram?.enabled);
+						setVal('set-tg-token', saved.telegram?.token);
+						setVal('set-tg-chat-id', saved.telegram?.chatId);
+
+						setChk('set-notice-enabled', saved.notice?.enabled);
+						setVal('set-notice-badge', saved.notice?.badge);
+						setVal('set-notice-type', saved.notice?.type);
+						setVal('set-notice-text', saved.notice?.text);
+						setChk('set-notice-scroll', saved.notice?.scroll);
+					} catch {
+						// ignore storage errors
+					}
+				};
+
+				const saveState = () => {
+					const payload = {
+						ownerName: document.getElementById('set-owner-name')?.value.trim() || '',
+						ownerNid: document.getElementById('set-owner-nid')?.value.trim() || '',
+						ownerAddress: document.getElementById('set-owner-address')?.value.trim() || '',
+						phone: document.getElementById('set-phone')?.value.trim() || '',
+						whatsapp: document.getElementById('set-wa')?.value.trim() || '',
+						messenger: document.getElementById('set-messenger')?.value.trim() || '',
+						facebook: document.getElementById('set-fb')?.value.trim() || '',
+						pin: document.getElementById('set-pin')?.value.trim() || '',
+						telegram: {
+							enabled: Boolean(document.getElementById('set-tg-enabled')?.checked),
+							token: document.getElementById('set-tg-token')?.value.trim() || '',
+							chatId: document.getElementById('set-tg-chat-id')?.value.trim() || ''
+						},
+						notice: {
+							enabled: Boolean(document.getElementById('set-notice-enabled')?.checked),
+							badge: document.getElementById('set-notice-badge')?.value.trim() || '',
+							type: document.getElementById('set-notice-type')?.value || 'INFO',
+							text: document.getElementById('set-notice-text')?.value.trim() || '',
+							scroll: Boolean(document.getElementById('set-notice-scroll')?.checked)
+						}
+					};
+
+					localStorage.setItem(SETTINGS_KEY, JSON.stringify(payload));
+					localStorage.setItem(RATE_KEY, JSON.stringify(rates));
+					renderClientRateDrawer();
+					window.dispatchEvent(new CustomEvent('dd:settings-saved', { detail: { settings: payload, rates } }));
+				};
+
+				tab.querySelectorAll('[data-open-settings-panel]').forEach((btn) => {
+					btn.addEventListener('click', () => {
+						const target = btn.getAttribute('data-open-settings-panel');
+						hub.classList.add('hidden');
+						panels.forEach((p) => p.classList.toggle('hidden', p.getAttribute('data-settings-panel') !== target));
+					});
+				});
+
+				tab.querySelectorAll('[data-back-settings-hub]').forEach((btn) => btn.addEventListener('click', showHub));
+
+				search?.addEventListener('input', (e) => {
+					const q = e.target.value.trim().toLowerCase();
+					tab.querySelectorAll('[data-settings-list] [data-search]').forEach((row) => {
+						const hay = (row.textContent + ' ' + row.getAttribute('data-search')).toLowerCase();
+						row.classList.toggle('hidden', Boolean(q) && !hay.includes(q));
+					});
+				});
+
+				tab.querySelector('[data-save-rate-chart]')?.addEventListener('click', () => {
+					rateRowsEl?.querySelectorAll('[data-rate-group][data-rate-index]').forEach((inp) => {
+						const group = inp.getAttribute('data-rate-group');
+						const idx = Number(inp.getAttribute('data-rate-index'));
+						if (rates[group] && rates[group][idx]) {
+							rates[group][idx].price = inp.value.trim() || rates[group][idx].price;
+						}
+					});
+					saveState();
+					alert('মজুরি তালিকা সংরক্ষণ হয়েছে');
+					showHub();
+				});
+
+				tab.querySelector('[data-reset-rate-chart]')?.addEventListener('click', () => {
+					rates = cloneDefaultRates();
+					localStorage.setItem(RATE_KEY, JSON.stringify(rates));
+					renderRateEditor();
+					renderClientRateDrawer();
+				});
+
+				form?.addEventListener('submit', (e) => {
+					e.preventDefault();
+					saveState();
+					alert('সেটিংস সেভ হয়েছে');
+					showHub();
+				});
+
+				hydrateSettingsForm();
 				renderRateEditor();
 				renderClientRateDrawer();
-			});
+			})();
+	</script>
 
-			form?.addEventListener('submit', (e) => {
-				e.preventDefault();
-				saveState();
-				alert('সেটিংস সেভ হয়েছে');
-				showHub();
-			});
-
-			hydrateSettingsForm();
-			renderRateEditor();
-			renderClientRateDrawer();
-		})();
-		</script>
     </section>
 
     <!-- =====================================================================
