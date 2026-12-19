@@ -526,8 +526,7 @@
 				tick();
 			})();
 			</script>
-
-				
+	
 
                 <!-- অ্যাকশন বাটন (কল ও ফরম অর্ডার) -->
 				<div class="mt-6 grid grid-cols-2 gap-2.5 sm:gap-3 items-stretch">
@@ -546,6 +545,139 @@
 					</a>
 				</div>
 
+				<!-- Collapsible Pick-up Form Drawer -->
+            <div id="pickup-form-drawer" class="hidden border-2 border-[#1e3a5f] rounded-2xl p-4 sm:p-6 bg-white shadow-sm">
+                <div class="flex items-center justify-between border-b border-[#1e3a5f]/20 pb-3 mb-4">
+                    <div>
+                        <h2 class="text-base sm:text-xl font-bold text-[#1e3a5f] flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sky-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/>
+                            </svg>
+                            <span>বাসা থেকে কাপড় সংগ্রহের জন্য নিচের ফরম পূরণ করুন</span>
+                        </h2>
+                        <p class="text-xs text-slate-600"> আপনার তথ্য দিন, নির্ধারিত সময়ে আপনার বাসা থেকে আমাদের প্রতিনিধি গিয়ে কাপড় সংগ্রহ করে নিয়ে আসবে </p>
+                    </div>
+                    <button type="button" id="btn-close-pickup" class="border border-rose-600 text-rose-700 hover:bg-rose-50 px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">✕ বন্ধ</button>
+                </div>
+
+                <!-- Browser Offer Status Banner (Shown ONLY when NOT in standalone mode) -->
+                <div id="pickup-offer-status-banner" class="dd-offer-card mb-4 rounded-xl border border-rose-700 bg-rose-50 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <span id="pickup-offer-badge" class="dd-offer-badge-pop px-2 py-0.5 rounded-md bg-rose-700 text-white text-[11px] shrink-0">অ্যাপ ডিসকাউন্ট</span>
+                    <span id="pickup-offer-text">ইনস্টল করা অ্যাপ থেকে অর্ডার করলে ডেলিভারির সময় ৳২০ মোবাইল রিচার্জ পাবেন (ব্রাউজার থেকে করলে রিচার্জ ৳০)।</span>
+                </div>
+
+                <!-- Clean Installed Confirmation Notice Inside Form Area (Shown ONLY when installed) -->
+                <div id="pickup-installed-confirmation-note" class="hidden mb-4 rounded-xl border-2 border-red-400 bg-rose-50 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-red-600 flex items-center gap-2 animate-pulse shadow-sm">
+					<span>নিচের ফরম পূরণ করে অর্ডার করলেই ৳২০ মোবাইল রিচার্জ পাবেন।</span>
+				</div>
+
+                <!-- Saved Customer Profile Banner (Name & Phone Only — Area/Address NOT Saved for Flexibility) -->
+                <div id="saved-customer-profile-banner" class="hidden mb-4 border border-emerald-700/40 bg-emerald-50/70 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-7 h-7 rounded-full bg-emerald-700 text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                        <div class="min-w-0">
+                            <p class="text-xs sm:text-sm font-bold text-emerald-950 truncate">
+                                স্বাগতম, <span id="saved-prof-name">-</span> (<span id="saved-prof-phone">-</span>)
+                            </p>
+                            <p class="text-[11px] text-emerald-800">নাম ও মোবাইল অটো বসানো হয়েছে • নিচে বর্তমান ঠিকানা ও পোশাক দিন</p>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-reset-customer-profile" class="border border-rose-600 bg-white hover:bg-rose-50 text-rose-700 text-xs font-bold px-2.5 py-1.5 rounded-lg cursor-pointer shrink-0">
+                        নতুন কাস্টমার / বদলান
+                    </button>
+                </div>
+
+                <form id="customer-pickup-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold mb-1" for="cust-name">কাস্টমারের নাম *</label>
+                            <input id="cust-name" type="text" required placeholder="আপনার পূর্ণ নাম" class="w-full border rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold mb-1" for="cust-phone">মোবাইল নম্বর (১১ ডিজিট) *</label>
+                            <input id="cust-phone" type="tel" required pattern="01[0-9]{9}" maxlength="11" placeholder="01XXXXXXXXX" class="w-full border rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold mb-1" for="cust-area">এলাকা নির্বাচন করুন *</label>
+                            <select id="cust-area" required class="w-full border rounded-xl px-3.5 py-2.5 text-sm font-medium">
+                                <option value="কোনাপাড়া">কোনাপাড়া</option>
+                                <option value="পাড়াডাগর">পাড়াডাগর</option>
+                                <option value="রহমতপুর">রহমতপুর</option>
+                                <option value="গ্যাস রোড">গ্যাস রোড</option>
+                                <option value="শাহ জালাল রোড">শাহ জালাল রোড</option>
+                                <option value="আদর্শ বাগ">আদর্শ বাগ</option>
+                                <option value="শান্তিবাগ">শান্তিবাগ</option>
+                                <option value="ডগাইর বাজার">ডগাইর বাজার</option>
+                                <option value="কদমতলী">কদমতলী</option>
+                                <option value="নিমতলী">নিমতলী</option>
+                                <option value="আলামিন রোড">আলামিন রোড</option>
+                                <option value="মোমেনবাগ">মোমেনবাগ</option>
+                                <option value="চিশতিয়া রোড">চিশতিয়া রোড</option>
+                                <option value="ফার্মের মোড়">ফার্মের মোড়</option>
+                                <option value="শামসুল হক খান স্কুল">শামসুল হক খান স্কুল</option>
+                                <option value="অন্যান্য">অন্যান্য</option>
+                            </select>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <label class="block text-xs sm:text-sm font-bold" for="cust-address">বাসার ঠিকানা / রোড / বাড়ি নম্বর *</label>
+                                <button type="button" id="btn-current-location" class="border border-rose-600 bg-rose-50 hover:bg-rose-100 text-rose-700 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer shrink-0 inline-flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                                    </svg>
+                                    <span>বর্তমান লোকেশন বসান</span>
+                                </button>
+                            </div>
+                            <input id="cust-address" type="text" required placeholder="যেমন: বাড়ি ১২, রোড ৩" class="w-full border rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold mb-1" for="cust-pickup-date">পিক-আপ তারিখ *</label>
+                            <input id="cust-pickup-date" type="date" required class="w-full border rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold mb-1">পিক-আপ সময় *</label>
+                            <div id="cust-time-chips" class="grid grid-cols-2 gap-1.5">
+                                <button type="button" data-time="সকাল ১০টা - ১২টা" class="time-chip bg-indigo-700 text-white border border-indigo-700 py-2 px-2 rounded-lg text-xs font-bold cursor-pointer">সকাল ১০টা - ১২টা</button>
+                                <button type="button" data-time="দুপুর ১২টা - ৩টা" class="time-chip bg-white text-indigo-700 border border-indigo-700 py-2 px-2 rounded-lg text-xs font-bold cursor-pointer">দুপুর ১২টা - ৩টা</button>
+                                <button type="button" data-time="বিকাল ৩টা - ৬টা" class="time-chip bg-white text-indigo-700 border border-indigo-700 py-2 px-2 rounded-lg text-xs font-bold cursor-pointer">বিকাল ৩টা - ৬টা</button>
+                                <button type="button" data-time="সন্ধ্যা ৬টা - রাত ৮টা" class="time-chip bg-white text-indigo-700 border border-indigo-700 py-2 px-2 rounded-lg text-xs font-bold cursor-pointer">সন্ধ্যা ৬টা - রাত ৮টা</button>
+                            </div>
+                            <input id="cust-pickup-time" type="hidden" value="সকাল ১০টা - ১২টা">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-bold mb-1.5">কী কী কাপড় সেলাই করাতে চান? *</label>
+                        <div id="cust-garment-chips" class="flex flex-wrap gap-1.5 mb-2"></div>
+                        <input id="cust-items" type="text" required placeholder="ট্যাপ করুন অথবা লিখুন (যেমন: কামিজ, সালোয়ার)" class="w-full border rounded-xl px-3.5 py-2.5 text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-bold mb-1" for="cust-notes">বিশেষ নির্দেশনা (যদি থাকে)</label>
+                        <textarea id="cust-notes" rows="2" placeholder="যেমন: গোল গলা, থ্রি-কোয়ার্টার হাতা, লম্বা ৪২ ইঞ্চি, পুরনো জামা মাপ হিসেবে নেবেন..." class="w-full border rounded-xl px-3.5 py-2 text-sm"></textarea>
+                    </div>
+
+                    <!-- Subtle Confirmation Message Inside/Below Form Area -->
+                    <p id="form-below-confirmation-text" class="hidden text-xs sm:text-sm font-bold text-red-600 bg-red-50/70 border border-red-300 rounded-xl px-3.5 py-2 text-center animate-bounce">
+						পিক-আপ রিকোয়েস্ট পাঠালেই ৳২০ মোবাইল রিচার্জ!
+					</p>
+
+                    <button type="submit" id="btn-submit-pickup" class="w-full bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold text-sm sm:text-base py-3.5 px-5 rounded-xl cursor-pointer inline-flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
+                        </svg>
+                        <span>পিক-আপ রিকোয়েস্ট পাঠান</span>
+                    </button>
+                </form>
+            </div>
+				
 				<!-- কলাপসিবল ড্রয়ার ট্যাব (মোবাইলে ২×২ গ্রিড, শার্প রেক্ট্যাঙ্গেল, চিকন কালো বর্ডার) -->
 				<div id="dd-tab-bar" class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist" aria-label="তথ্যসমূহ">
 					<button type="button" data-drawer-target="drawer-faq" aria-expanded="false" class="dd-drawer-btn w-full min-w-0 h-10 sm:h-11 px-3 rounded-none border border-black bg-white text-[#1e3a5f] hover:bg-[#1e3a5f] hover:text-white active:bg-[#152943] active:text-white active:scale-[0.98] text-xs sm:text-sm font-bold cursor-pointer transition-all duration-150 inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
@@ -1154,138 +1286,6 @@
 						})();
 						</script>
 
-            <!-- Collapsible Pick-up Form Drawer -->
-            <div id="pickup-form-drawer" class="hidden border-2 border-[#1e3a5f] rounded-2xl p-4 sm:p-6 bg-white shadow-sm">
-                <div class="flex items-center justify-between border-b border-[#1e3a5f]/20 pb-3 mb-4">
-                    <div>
-                        <h2 class="text-base sm:text-xl font-bold text-[#1e3a5f] flex items-center gap-2">
-                            <svg class="w-5 h-5 text-sky-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/>
-                            </svg>
-                            <span>বাসা থেকে কাপড় সংগ্রহের জন্য নিচের ফরম পূরণ করুন</span>
-                        </h2>
-                        <p class="text-xs text-slate-600"> আপনার তথ্য দিন, নির্ধারিত সময়ে আপনার বাসা থেকে আমাদের প্রতিনিধি গিয়ে কাপড় সংগ্রহ করে নিয়ে আসবে </p>
-                    </div>
-                    <button type="button" id="btn-close-pickup" class="border border-rose-600 text-rose-700 hover:bg-rose-50 px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">✕ বন্ধ</button>
-                </div>
-
-                <!-- Browser Offer Status Banner (Shown ONLY when NOT in standalone mode) -->
-                <div id="pickup-offer-status-banner" class="dd-offer-card mb-4 rounded-xl border border-rose-700 bg-rose-50 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-2">
-                    <span id="pickup-offer-badge" class="dd-offer-badge-pop px-2 py-0.5 rounded-md bg-rose-700 text-white text-[11px] shrink-0">অ্যাপ ডিসকাউন্ট</span>
-                    <span id="pickup-offer-text">ইনস্টল করা অ্যাপ থেকে অর্ডার করলে ডেলিভারির সময় ৳২০ মোবাইল রিচার্জ পাবেন (ব্রাউজার থেকে করলে রিচার্জ ৳০)।</span>
-                </div>
-
-                <!-- Clean Installed Confirmation Notice Inside Form Area (Shown ONLY when installed) -->
-                <div id="pickup-installed-confirmation-note" class="hidden mb-4 rounded-xl border-2 border-red-400 bg-rose-50 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-red-600 flex items-center gap-2 animate-pulse shadow-sm">
-					<span>নিচের ফরম পূরণ করে অর্ডার করলেই ৳২০ মোবাইল রিচার্জ পাবেন।</span>
-				</div>
-
-                <!-- Saved Customer Profile Banner (Name & Phone Only — Area/Address NOT Saved for Flexibility) -->
-                <div id="saved-customer-profile-banner" class="hidden mb-4 border border-emerald-700/40 bg-emerald-50/70 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span class="w-7 h-7 rounded-full bg-emerald-700 text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
-                        <div class="min-w-0">
-                            <p class="text-xs sm:text-sm font-bold text-emerald-950 truncate">
-                                স্বাগতম, <span id="saved-prof-name">-</span> (<span id="saved-prof-phone">-</span>)
-                            </p>
-                            <p class="text-[11px] text-emerald-800">নাম ও মোবাইল অটো বসানো হয়েছে • নিচে বর্তমান ঠিকানা ও পোশাক দিন</p>
-                        </div>
-                    </div>
-                    <button type="button" id="btn-reset-customer-profile" class="border border-rose-600 bg-white hover:bg-rose-50 text-rose-700 text-xs font-bold px-2.5 py-1.5 rounded-lg cursor-pointer shrink-0">
-                        নতুন কাস্টমার / বদলান
-                    </button>
-                </div>
-
-                <form id="customer-pickup-form" class="space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <div>
-                            <label class="block text-xs sm:text-sm font-bold mb-1" for="cust-name">কাস্টমারের নাম *</label>
-                            <input id="cust-name" type="text" required placeholder="আপনার পূর্ণ নাম" class="w-full border rounded-xl px-3.5 py-2.5 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs sm:text-sm font-bold mb-1" for="cust-phone">মোবাইল নম্বর (১১ ডিজিট) *</label>
-                            <input id="cust-phone" type="tel" required pattern="01[0-9]{9}" maxlength="11" placeholder="01XXXXXXXXX" class="w-full border rounded-xl px-3.5 py-2.5 text-sm">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <div>
-                            <label class="block text-xs sm:text-sm font-bold mb-1" for="cust-area">এলাকা নির্বাচন করুন *</label>
-                            <select id="cust-area" required class="w-full border rounded-xl px-3.5 py-2.5 text-sm font-medium">
-                                <option value="কোনাপাড়া">কোনাপাড়া</option>
-                                <option value="পাড়াডাগর">পাড়াডাগর</option>
-                                <option value="রহমতপুর">রহমতপুর</option>
-                                <option value="গ্যাস রোড">গ্যাস রোড</option>
-                                <option value="শাহ জালাল রোড">শাহ জালাল রোড</option>
-                                <option value="আদর্শ বাগ">আদর্শ বাগ</option>
-                                <option value="শান্তিবাগ">শান্তিবাগ</option>
-                                <option value="ডগাইর বাজার">ডগাইর বাজার</option>
-                                <option value="কদমতলী">কদমতলী</option>
-                                <option value="নিমতলী">নিমতলী</option>
-                                <option value="আলামিন রোড">আলামিন রোড</option>
-                                <option value="মোমেনবাগ">মোমেনবাগ</option>
-                                <option value="চিশতিয়া রোড">চিশতিয়া রোড</option>
-                                <option value="ফার্মের মোড়">ফার্মের মোড়</option>
-                                <option value="শামসুল হক খান স্কুল">শামসুল হক খান স্কুল</option>
-                                <option value="অন্যান্য">অন্যান্য</option>
-                            </select>
-                        </div>
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-1">
-                                <label class="block text-xs sm:text-sm font-bold" for="cust-address">বাসার ঠিকানা / রোড / বাড়ি নম্বর *</label>
-                                <button type="button" id="btn-current-location" class="border border-rose-600 bg-rose-50 hover:bg-rose-100 text-rose-700 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer shrink-0 inline-flex items-center gap-1">
-                                    <svg class="w-3.5 h-3.5 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
-                                    </svg>
-                                    <span>বর্তমান লোকেশন বসান</span>
-                                </button>
-                            </div>
-                            <input id="cust-address" type="text" required placeholder="যেমন: বাড়ি ১২, রোড ৩" class="w-full border rounded-xl px-3.5 py-2.5 text-sm">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <div>
-                            <label class="block text-xs sm:text-sm font-bold mb-1" for="cust-pickup-date">পিক-আপ তারিখ *</label>
-                            <input id="cust-pickup-date" type="date" required class="w-full border rounded-xl px-3.5 py-2.5 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs sm:text-sm font-bold mb-1">পিক-আপ সময় *</label>
-                            <div id="cust-time-chips" class="grid grid-cols-2 gap-1.5">
-                                <button type="button" data-time="সকাল ১০টা - ১২টা" class="time-chip bg-indigo-700 text-white border border-indigo-700 py-2 px-2 rounded-lg text-xs font-bold cursor-pointer">সকাল ১০টা - ১২টা</button>
-                                <button type="button" data-time="দুপুর ১২টা - ৩টা" class="time-chip bg-white text-indigo-700 border border-indigo-700 py-2 px-2 rounded-lg text-xs font-bold cursor-pointer">দুপুর ১২টা - ৩টা</button>
-                                <button type="button" data-time="বিকাল ৩টা - ৬টা" class="time-chip bg-white text-indigo-700 border border-indigo-700 py-2 px-2 rounded-lg text-xs font-bold cursor-pointer">বিকাল ৩টা - ৬টা</button>
-                                <button type="button" data-time="সন্ধ্যা ৬টা - রাত ৮টা" class="time-chip bg-white text-indigo-700 border border-indigo-700 py-2 px-2 rounded-lg text-xs font-bold cursor-pointer">সন্ধ্যা ৬টা - রাত ৮টা</button>
-                            </div>
-                            <input id="cust-pickup-time" type="hidden" value="সকাল ১০টা - ১২টা">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs sm:text-sm font-bold mb-1.5">কী কী কাপড় সেলাই করাতে চান? *</label>
-                        <div id="cust-garment-chips" class="flex flex-wrap gap-1.5 mb-2"></div>
-                        <input id="cust-items" type="text" required placeholder="ট্যাপ করুন অথবা লিখুন (যেমন: কামিজ, সালোয়ার)" class="w-full border rounded-xl px-3.5 py-2.5 text-sm">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs sm:text-sm font-bold mb-1" for="cust-notes">বিশেষ নির্দেশনা (যদি থাকে)</label>
-                        <textarea id="cust-notes" rows="2" placeholder="যেমন: গোল গলা, থ্রি-কোয়ার্টার হাতা, লম্বা ৪২ ইঞ্চি, পুরনো জামা মাপ হিসেবে নেবেন..." class="w-full border rounded-xl px-3.5 py-2 text-sm"></textarea>
-                    </div>
-
-                    <!-- Subtle Confirmation Message Inside/Below Form Area -->
-                    <p id="form-below-confirmation-text" class="hidden text-xs sm:text-sm font-bold text-red-600 bg-red-50/70 border border-red-300 rounded-xl px-3.5 py-2 text-center animate-bounce">
-						পিক-আপ রিকোয়েস্ট পাঠালেই ৳২০ মোবাইল রিচার্জ!
-					</p>
-
-                    <button type="submit" id="btn-submit-pickup" class="w-full bg-[#1e3a5f] hover:bg-[#152943] text-white font-bold text-sm sm:text-base py-3.5 px-5 rounded-xl cursor-pointer inline-flex items-center justify-center gap-2">
-                        <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
-                        </svg>
-                        <span>পিক-আপ রিকোয়েস্ট পাঠান</span>
-                    </button>
-                </form>
-            </div>
 
             <!-- Collapsible Customer Review Drawer -->
             <div id="review-drawer" class="hidden border-2 border-[#1e3a5f] rounded-2xl p-4 sm:p-6 bg-white shadow-sm space-y-5 text-left">
