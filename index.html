@@ -3077,52 +3077,105 @@
             });
 
             // =================================================================
-            // CUSTOMER PROFILE PERSISTENCE
-            // =================================================================
-            function applyCustomerProfileToUI() {
-                savedCustomerProfile = readCache(CACHE.CUSTOMER_PROFILE, null);
-                const bannerEl = document.getElementById('saved-customer-profile-banner');
-                const profNameEl = document.getElementById('saved-prof-name');
-                const profPhoneEl = document.getElementById('saved-prof-phone');
-                const nameInput = document.getElementById('cust-name');
-                const phoneInput = document.getElementById('cust-phone');
-                const trackInput = document.getElementById('track-query-input');
-                const revNameInput = document.getElementById('rev-name');
+			// CUSTOMER PROFILE PERSISTENCE + DB SYNC
+			// =================================================================
+			function applyCustomerProfileToUI() {
+				savedCustomerProfile = readCache(CACHE.CUSTOMER_PROFILE, null);
+				const bannerEl = document.getElementById('saved-customer-profile-banner');
+				const profNameEl = document.getElementById('saved-prof-name');
+				const profPhoneEl = document.getElementById('saved-prof-phone');
+				const nameInput = document.getElementById('cust-name');
+				const phoneInput = document.getElementById('cust-phone');
+				const trackInput = document.getElementById('track-query-input');
+				const revNameInput = document.getElementById('rev-name');
 
-                if (savedCustomerProfile && (savedCustomerProfile.name || savedCustomerProfile.phone)) {
-                    bannerEl?.classList.remove('hidden');
-                    if (profNameEl) profNameEl.textContent = savedCustomerProfile.name || 'কাস্টমার';
-                    if (profPhoneEl) profPhoneEl.textContent = savedCustomerProfile.phone || '-';
+				if (savedCustomerProfile && (savedCustomerProfile.name || savedCustomerProfile.phone)) {
+					bannerEl?.classList.remove('hidden');
+					if (profNameEl) profNameEl.textContent = savedCustomerProfile.name || 'কাস্টমার';
+					if (profPhoneEl) profPhoneEl.textContent = savedCustomerProfile.phone || '-';
 
-                    if (nameInput && !nameInput.value.trim() && savedCustomerProfile.name) nameInput.value = savedCustomerProfile.name;
-                    if (phoneInput && !phoneInput.value.trim() && savedCustomerProfile.phone) phoneInput.value = savedCustomerProfile.phone;
-                    if (trackInput && !trackInput.value.trim() && savedCustomerProfile.phone) trackInput.value = savedCustomerProfile.phone;
-                    if (revNameInput && !revNameInput.value.trim() && savedCustomerProfile.name) revNameInput.value = savedCustomerProfile.name;
-                } else {
-                    bannerEl?.classList.add('hidden');
-                }
-            }
+					if (nameInput && !nameInput.value.trim() && savedCustomerProfile.name) nameInput.value = savedCustomerProfile.name;
+					if (phoneInput && !phoneInput.value.trim() && savedCustomerProfile.phone) phoneInput.value = savedCustomerProfile.phone;
+					if (trackInput && !trackInput.value.trim() && savedCustomerProfile.phone) trackInput.value = savedCustomerProfile.phone;
+					if (revNameInput && !revNameInput.value.trim() && savedCustomerProfile.name) revNameInput.value = savedCustomerProfile.name;
+				} else {
+					bannerEl?.classList.add('hidden');
+				}
+			}
 
-            function saveCustomerProfileOnlyNamePhone(name, phone) {
-                const cleanName = String(name || '').trim();
-                const cleanPhone = String(phone || '').trim();
-                if (!cleanName && !cleanPhone) return;
-                savedCustomerProfile = { name: cleanName, phone: cleanPhone, updatedAt: new Date().toISOString() };
-                writeCache(CACHE.CUSTOMER_PROFILE, savedCustomerProfile);
-                applyCustomerProfileToUI();
-            }
+			async function saveCustomerProfileOnlyNamePhone(name, phone, options = {}) {
+				const cleanName = String(name || '').trim();
+				const cleanPhone = String(phone || '').trim();
+				if (!cleanName && !cleanPhone) return;
 
-            function resetCustomerProfile() {
-                savedCustomerProfile = null;
-                try { localStorage.removeItem(CACHE.CUSTOMER_PROFILE); } catch (e) {}
-                document.getElementById('saved-customer-profile-banner')?.classList.add('hidden');
-                const nameInput = document.getElementById('cust-name');
-                const phoneInput = document.getElementById('cust-phone');
-                if (nameInput) nameInput.value = '';
-                if (phoneInput) phoneInput.value = '';
-                nameInput?.focus();
-                showToast('নতুন কাস্টমারের নাম ও মোবাইল নম্বর দিন');
-            }
+				const prevProfile = savedCustomerProfile || readCache(CACHE.CUSTOMER_PROFILE, null) || {};
+				const prevPhoneDigits = typeof digitsOnly === 'function' ? digitsOnly(prevProfile.phone) : String(prevProfile.phone || '').replace(/\D/g, '');
+				const nextPhoneDigits = typeof digitsOnly === 'function' ? digitsOnly(cleanPhone) : cleanPhone.replace(/\D/g, '');
+				const custKey = options.customerId || prevProfile.id || (nextPhoneDigits ? `CUST_${nextPhoneDigits}` : `CUST_${Date.now()}`);
+				const nowIso = new Date().toISOString();
+
+				savedCustomerProfile = {
+					id: custKey,
+					name: cleanName,
+					phone: cleanPhone,
+					updatedAt: nowIso
+				};
+				writeCache(CACHE.CUSTOMER_PROFILE, savedCustomerProfile);
+				applyCustomerProfileToUI();
+
+				if (typeof firebaseReady !== 'undefined' && firebaseReady && typeof db !== 'undefined' && db && typeof ROOT_PATH !== 'undefined') {
+					const updates = {};
+					updates[`${ROOT_PATH}/customers/${custKey}`] = savedCustomerProfile;
+
+					const matchDigits = (val) => {
+						const d = typeof digitsOnly === 'function' ? digitsOnly(val) : String(val || '').replace(/\D/g, '');
+						if (!d) return false;
+						return (prevPhoneDigits && d.endsWith(prevPhoneDigits.slice(-10))) ||
+							   (nextPhoneDigits && d.endsWith(nextPhoneDigits.slice(-10)));
+					};
+
+					Object.entries(requestsMap || {}).forEach(([key, r]) => {
+						if (!r) return;
+						if (matchDigits(r.phone)) {
+							updates[`${ROOT_PATH}/requests/${key}/name`] = cleanName;
+							updates[`${ROOT_PATH}/requests/${key}/phone`] = cleanPhone;
+							updates[`${ROOT_PATH}/requests/${key}/updatedAt`] = nowIso;
+						}
+					});
+
+					Object.entries(vouchersMap || {}).forEach(([key, v]) => {
+						if (!v) return;
+						if (matchDigits(v.custPhone)) {
+							updates[`${ROOT_PATH}/vouchers/${key}/custName`] = cleanName;
+							updates[`${ROOT_PATH}/vouchers/${key}/custPhone`] = cleanPhone;
+							updates[`${ROOT_PATH}/vouchers/${key}/updatedAt`] = nowIso;
+						}
+					});
+
+					try {
+						await db.ref().update(updates);
+					} catch (err) {
+						console.error('Customer profile DB sync error:', err);
+						if (typeof showToast === 'function') showToast('প্রোফাইল লোকালি সেভ হয়েছে, DB Rules চেক করুন');
+					}
+				}
+
+				if (typeof renderCustomerOrderHistorySection === 'function') {
+					renderCustomerOrderHistorySection(cleanPhone, cleanName);
+				}
+			}
+
+			function resetCustomerProfile() {
+				savedCustomerProfile = null;
+				try { localStorage.removeItem(CACHE.CUSTOMER_PROFILE); } catch (e) {}
+				document.getElementById('saved-customer-profile-banner')?.classList.add('hidden');
+				const nameInput = document.getElementById('cust-name');
+				const phoneInput = document.getElementById('cust-phone');
+				if (nameInput) nameInput.value = '';
+				if (phoneInput) phoneInput.value = '';
+				nameInput?.focus();
+				showToast('নতুন কাস্টমারের নাম ও মোবাইল নম্বর দিন');
+			}
 
             // =================================================================
             // CHRONOLOGICAL ORDER NUMBERING
@@ -5932,6 +5985,17 @@
                     appInstallsMap = snap.exists() && snap.val() ? snap.val() : {};
                     writeCache(CACHE.APP_INSTALLS, appInstallsMap);
                 });
+				
+				db.ref(`${ROOT_PATH}/customers`).on('value', snap => {
+                    const remoteCustomers = snap.exists() && snap.val() ? snap.val() : {};
+                    if (typeof customersMap !== 'undefined') customersMap = remoteCustomers;
+                    if (typeof CACHE !== 'undefined' && CACHE.CUSTOMERS && typeof writeCache === 'function') {
+                        writeCache(CACHE.CUSTOMERS, remoteCustomers);
+                    }
+                    if (typeof renderCustomerOrderHistorySection === 'function') {
+                        renderCustomerOrderHistorySection();
+                    }
+                });
 
                 db.ref(`${ROOT_PATH}/notifications`).on('value', snap => {
                     const remoteNotifs = snap.exists() && snap.val() ? snap.val() : {};
@@ -6195,236 +6259,5 @@
             };
         })();
     </script>
-	<script>
-(function () {
-    'use strict';
-
-    const ROOT = 'tailoring_konapara';
-    const LS_REQ = 'tk_requests_v6';
-    const LS_VOU = 'tk_vouchers_v6';
-    const LS_EXP = 'tk_expenses_v6';
-    const LS_CUST = 'tk_customers_v6';
-
-    const digits = (v) => String(v || '').replace(/[^\d]/g, '');
-    const nowIso = () => new Date().toISOString();
-
-    function getDb() {
-        try {
-            if (typeof firebase === 'undefined' || typeof firebase.database !== 'function') return null;
-            if (!firebase.apps.length && typeof firebaseConfig !== 'undefined') {
-                firebase.initializeApp(firebaseConfig);
-            }
-            return firebase.database();
-        } catch (err) {
-            console.error('[DB Init Error]', err);
-            return null;
-        }
-    }
-
-    function readMap(key) {
-        try {
-            const raw = JSON.parse(localStorage.getItem(key) || '{}');
-            return raw && typeof raw === 'object' ? raw : {};
-        } catch (_) {
-            return {};
-        }
-    }
-
-    function writeMap(key, map) {
-        try {
-            localStorage.setItem(key, JSON.stringify(map || {}));
-        } catch (err) {
-            console.error('[LS Write Error]', key, err);
-        }
-    }
-
-    function cleanPatch(obj) {
-        const out = {};
-        Object.keys(obj || {}).forEach((k) => {
-            if (obj[k] !== undefined) out[k] = obj[k];
-        });
-        return out;
-    }
-
-    function findMatchingKeys(map, id, phone) {
-        const p = digits(phone);
-        const keys = new Set();
-        if (id && map[id]) keys.add(id);
-        Object.keys(map || {}).forEach((k) => {
-            const row = map[k] || {};
-            if (id && (row.id === id || row.requestId === id || row.voucherId === id)) keys.add(k);
-            if (p && digits(row.phone) === p) keys.add(k);
-        });
-        return Array.from(keys);
-    }
-
-    function rerenderAll() {
-        if (typeof renderRequests === 'function') renderRequests();
-        if (typeof renderVouchers === 'function') renderVouchers();
-        if (typeof renderAccounts === 'function') renderAccounts();
-        if (typeof refreshHomeLiveStatus === 'function') refreshHomeLiveStatus();
-    }
-
-    // কাস্টমার আপডেট (Local + Firebase customers + requests + vouchers)
-    window.updateCustomerRecord = async function (payload) {
-        const patch = cleanPatch(payload);
-        const phoneKey = digits(patch.phone);
-        const targetId =
-            patch.id ||
-            patch.customerId ||
-            patch.requestId ||
-            patch.voucherId ||
-            (phoneKey ? 'CUST_' + phoneKey : 'CUST_' + Date.now());
-
-        const stamp = nowIso();
-        const db = getDb();
-
-        // 1. Local maps update
-        const custMap = readMap(LS_CUST);
-        const custKeys = findMatchingKeys(custMap, targetId, phoneKey);
-        const primaryCustKey = custKeys[0] || targetId;
-        custMap[primaryCustKey] = Object.assign({}, custMap[primaryCustKey] || {}, patch, {
-            id: primaryCustKey,
-            updatedAt: stamp
-        });
-        writeMap(LS_CUST, custMap);
-
-        const reqMap = readMap(LS_REQ);
-        findMatchingKeys(reqMap, targetId, phoneKey).forEach((k) => {
-            reqMap[k] = Object.assign({}, reqMap[k] || {}, {
-                name: patch.name !== undefined ? patch.name : reqMap[k].name,
-                phone: patch.phone !== undefined ? patch.phone : reqMap[k].phone,
-                address: patch.address !== undefined ? patch.address : reqMap[k].address,
-                notes: patch.notes !== undefined ? patch.notes : reqMap[k].notes,
-                updatedAt: stamp
-            });
-        });
-        writeMap(LS_REQ, reqMap);
-
-        const vouMap = readMap(LS_VOU);
-        findMatchingKeys(vouMap, targetId, phoneKey).forEach((k) => {
-            vouMap[k] = Object.assign({}, vouMap[k] || {}, {
-                customerName: patch.name !== undefined ? patch.name : vouMap[k].customerName,
-                name: patch.name !== undefined ? patch.name : vouMap[k].name,
-                phone: patch.phone !== undefined ? patch.phone : vouMap[k].phone,
-                address: patch.address !== undefined ? patch.address : vouMap[k].address,
-                updatedAt: stamp
-            });
-        });
-        writeMap(LS_VOU, vouMap);
-
-        rerenderAll();
-
-        // 2. Firebase Realtime DB multi-path update
-        if (!db) {
-            if (typeof showToast === 'function') showToast('অফলাইনে কাস্টমার আপডেট হয়েছে');
-            return { ok: true, offline: true, id: primaryCustKey };
-        }
-
-        const updates = {};
-        updates[`${ROOT}/customers/${primaryCustKey}`] = Object.assign({}, custMap[primaryCustKey]);
-
-        const [reqSnap, vouSnap] = await Promise.all([
-            db.ref(`${ROOT}/requests`).once('value').catch(() => null),
-            db.ref(`${ROOT}/vouchers`).once('value').catch(() => null)
-        ]);
-
-        if (reqSnap && reqSnap.exists()) {
-            reqSnap.forEach((child) => {
-                const v = child.val() || {};
-                const match =
-                    child.key === targetId ||
-                    v.customerId === primaryCustKey ||
-                    (phoneKey && digits(v.phone) === phoneKey);
-                if (match) {
-                    if (patch.name !== undefined) updates[`${ROOT}/requests/${child.key}/name`] = patch.name;
-                    if (patch.phone !== undefined) updates[`${ROOT}/requests/${child.key}/phone`] = patch.phone;
-                    if (patch.address !== undefined) updates[`${ROOT}/requests/${child.key}/address`] = patch.address;
-                    if (patch.notes !== undefined) updates[`${ROOT}/requests/${child.key}/notes`] = patch.notes;
-                    updates[`${ROOT}/requests/${child.key}/customerId`] = primaryCustKey;
-                    updates[`${ROOT}/requests/${child.key}/updatedAt`] = stamp;
-                }
-            });
-        }
-
-        if (vouSnap && vouSnap.exists()) {
-            vouSnap.forEach((child) => {
-                const v = child.val() || {};
-                const match =
-                    child.key === targetId ||
-                    v.customerId === primaryCustKey ||
-                    (phoneKey && digits(v.phone) === phoneKey);
-                if (match) {
-                    if (patch.name !== undefined) {
-                        updates[`${ROOT}/vouchers/${child.key}/customerName`] = patch.name;
-                        updates[`${ROOT}/vouchers/${child.key}/name`] = patch.name;
-                    }
-                    if (patch.phone !== undefined) updates[`${ROOT}/vouchers/${child.key}/phone`] = patch.phone;
-                    if (patch.address !== undefined) updates[`${ROOT}/vouchers/${child.key}/address`] = patch.address;
-                    updates[`${ROOT}/vouchers/${child.key}/customerId`] = primaryCustKey;
-                    updates[`${ROOT}/vouchers/${child.key}/updatedAt`] = stamp;
-                }
-            });
-        }
-
-        try {
-            await db.ref().update(updates);
-            if (typeof showToast === 'function') showToast('কাস্টমার DB-তে আপডেট হয়েছে');
-            return { ok: true, id: primaryCustKey };
-        } catch (err) {
-            console.error('[Customer DB Update Failed]', err);
-            if (typeof showToast === 'function') showToast('DB Rules বা নেটওয়ার্ক চেক করুন');
-            return { ok: false, error: err };
-        }
-    };
-
-    // ফর্ম সাবমিট হলে (যদি data-customer-edit-form থাকে) স্বয়ংক্রিয়ভাবে হ্যান্ডেল করবে
-    document.addEventListener('submit', async (e) => {
-        const form = e.target && e.target.closest('form[data-customer-edit-form]');
-        if (!form) return;
-        e.preventDefault();
-
-        const fd = new FormData(form);
-        const data = Object.fromEntries(fd.entries());
-        await window.updateCustomerRecord({
-            id: data.id || form.dataset.customerId || '',
-            name: (data.name || '').trim(),
-            phone: (data.phone || '').trim(),
-            address: (data.address || '').trim(),
-            notes: (data.notes || '').trim()
-        });
-    });
-
-    // Realtime listeners
-    function attachListeners() {
-        const db = getDb();
-        if (!db) return;
-
-        db.ref(`${ROOT}/customers`).on('value', (snap) => {
-            writeMap(LS_CUST, snap.val() || {});
-            rerenderAll();
-        });
-        db.ref(`${ROOT}/requests`).on('value', (snap) => {
-            writeMap(LS_REQ, snap.val() || {});
-            rerenderAll();
-        });
-        db.ref(`${ROOT}/vouchers`).on('value', (snap) => {
-            writeMap(LS_VOU, snap.val() || {});
-            rerenderAll();
-        });
-        db.ref(`${ROOT}/expenses`).on('value', (snap) => {
-            writeMap(LS_EXP, snap.val() || {});
-            if (typeof renderAccounts === 'function') renderAccounts();
-        });
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', attachListeners, { once: true });
-    } else {
-        attachListeners();
-    }
-})();
-</script>
-
 </body>
 </html>
