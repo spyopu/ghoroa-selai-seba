@@ -5510,83 +5510,88 @@
 
             // Admin Vouchers List
             function renderVouchers() {
-                const listEl = document.getElementById('admin-vouchers-list');
-                const q = (document.getElementById('admin-voucher-search').value || '').trim().toLowerCase();
-                const allList = Object.values(vouchersMap).filter(Boolean).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-                document.getElementById('voucher-count-badge').textContent = allList.length;
-                updateVoucherFilterCounts(allList);
-
-                const filtered = allList.filter(v => {
-                    if (!matchesVoucherFilterCategory(v, currentVoucherFilter)) return false;
-                    if (!q) return true;
-                    return (v.voucherId || '').toLowerCase().includes(q)
-                        || (v.custName || '').toLowerCase().includes(q)
-                        || (v.custPhone || '').toLowerCase().includes(q);
-                });
-
-                if (!filtered.length) {
-                    listEl.innerHTML = `<div class="border border-[#1e3a5f]/30 rounded-xl p-6 text-center text-sm text-slate-600">এই ফিল্টারে কোনো ভাউচার পাওয়া যায়নি।</div>`;
-                    return;
-                }
-
-                const orderNumberLookup = buildCustomerOrderNumberLookup();
-
-                listEl.innerHTML = filtered.map(v => {
-                    const st = getStageInfo(v.stage);
-                    const isPaid = isRecordPaid(v);
-                    const itemsText = (v.items || []).map(i => `${i.name} (${i.qty}×৳${i.rate})`).join(', ');
-                    const ordMeta = orderNumberLookup['V:' + v.voucherId];
-                    const ordBadge = ordMeta ? `<span class="px-2 py-0.5 rounded bg-[#1e3a5f] text-white text-xs font-bold">${ordMeta.orderLabel}</span>` : '';
-                    const srcInfo = getOrderSourceBadgeInfo(v.orderSource);
-                    const discAmt = Number(v.appDiscount || 0);
-                    const stageOpts = ORDER_STAGES.map(s =>
-                        `<option value="${s.key}" ${s.key === st.key ? 'selected' : ''}>${s.step}. ${s.label}</option>`
-                    ).join('');
-
-                    return `
-                        <div class="border-2 border-[#1e3a5f] rounded-2xl p-4 bg-white space-y-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e3a5f]/15 pb-2.5">
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    ${ordBadge}
-                                    <span class="font-bold text-indigo-900 text-sm sm:text-base">${v.voucherId}</span>
-                                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${srcInfo.badgeClass}">${srcInfo.label}</span>
-                                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${discAmt > 0 ? 'bg-rose-50 text-rose-700 border border-rose-300' : 'bg-slate-100 text-slate-700'}">ছাড় ৳${discAmt}</span>
-                                    <span class="text-xs font-bold px-2.5 py-0.5 rounded ${isPaid ? 'bg-emerald-700 text-white' : 'bg-rose-50 text-rose-700 border border-rose-300'}">${isPaid ? 'পরিশোধিত' : 'বকেয়া'}</span>
-                                </div>
-                               <div class="flex flex-wrap items-center gap-1.5">
-								    <button type="button" onclick="window.__openVoucherModal('${v.voucherId}')" class="bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">ভাউচার </button>
-								    <button type="button" onclick="window.__openEditVoucherModal('${v.voucherId}')" class="border border-sky-700 bg-sky-50 hover:bg-sky-100 text-sky-900 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">এডিট</button>
-								    <button type="button" onclick="window.__openMeasurementModal('${v.voucherId}')" class="border border-amber-700 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">মাপ${v.measurements ? ' ✓' : ''}</button>
-								    <button type="button" onclick="window.__deleteVoucher('${v.voucherId}')" class="border border-rose-600 text-rose-700 hover:bg-rose-50 text-xs font-bold px-2.5 py-1.5 rounded-lg cursor-pointer">ডিলিট</button>
-								</div>
-
-                            </div>
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs sm:text-sm">
-                                <div>
-                                    <p class="font-bold text-[#1e3a5f]">${v.custName}</p>
-                                    <p><a href="tel:${digitsOnly(v.custPhone)}" class="underline font-semibold text-emerald-700">${v.custPhone}</a></p>
-                                    <p class="text-slate-600">${v.custAddress}</p>
-                                </div>
-                                <div>
-                                    <p><strong>পোশাক:</strong> ${itemsText || '-'}</p>
-                                    <p><strong>সম্ভাব্য ডেলিভারি:</strong> <span class="font-bold text-sky-800">${v.deliveryDate || '-'}</span></p>
-                                    <p><strong>${renderAmountStatusHTML(v.totalDue, isPaid)}</strong></p>
-                                    ${v.notes ? `<p class="text-xs text-indigo-900 font-semibold mt-0.5"><strong>Required Notes:</strong> ${v.notes}</p>` : ''}
-                                </div>
-                                <div class="bg-[#f4f7fa] border border-[#1e3a5f]/25 rounded-xl p-2.5 space-y-2">
-                                    <label class="block text-xs font-bold text-indigo-900">কাজের ধাপ (${st.step}/8):</label>
-                                    <select onchange="window.__updateVoucherStage('${v.voucherId}', this.value)" class="w-full border rounded-lg px-2 py-1.5 text-xs font-bold">${stageOpts}</select>
-                                    <input id="stage-note-${v.voucherId}" type="text" value="" placeholder="আপডেট নোট (ঐচ্ছিক)" class="w-full border rounded-lg px-2 py-1 text-xs">
-                                    <div class="flex gap-1.5">
-                                        ${!isPaid ? `<button type="button" onclick="window.__saveStageNote('${v.voucherId}')" class="flex-1 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold py-1.5 rounded-lg cursor-pointer">স্ট্যাটাস আপডেট</button>
-										<button type="button" onclick="window.__markDeliveredPaid('${v.voucherId}')" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-1.5 rounded-lg cursor-pointer">ডেলিভারি ও পেমেন্ট</button>` : `<div class="flex-1 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold py-1.5 rounded-lg text-center">✓ পরিশোধিত ও সম্পন্ন</div>`}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
+			    const listEl = document.getElementById('admin-vouchers-list');
+			    const q = (document.getElementById('admin-voucher-search').value || '').trim().toLowerCase();
+			    const allList = Object.values(vouchersMap).filter(Boolean).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+			    document.getElementById('voucher-count-badge').textContent = allList.length;
+			    updateVoucherFilterCounts(allList);
+			
+			    const filtered = allList.filter(v => {
+			        if (!matchesVoucherFilterCategory(v, currentVoucherFilter)) return false;
+			        if (!q) return true;
+			        return (v.voucherId || '').toLowerCase().includes(q)
+			            || (v.custName || '').toLowerCase().includes(q)
+			            || (v.custPhone || '').toLowerCase().includes(q);
+			    });
+			
+			    if (!filtered.length) {
+			        listEl.innerHTML = `<div class="border border-[#1e3a5f]/30 rounded-xl p-6 text-center text-sm text-slate-600">এই ফিল্টারে কোনো ভাউচার পাওয়া যায়নি।</div>`;
+			        return;
+			    }
+			
+			    const orderNumberLookup = buildCustomerOrderNumberLookup();
+			
+			    listEl.innerHTML = filtered.map(v => {
+			        const st = getStageInfo(v.stage);
+			        const isPaid = isRecordPaid(v);
+			        const itemsText = (v.items || []).map(i => `${i.name} (${i.qty}×৳${i.rate})`).join(', ');
+			        const ordMeta = orderNumberLookup['V:' + v.voucherId];
+			        const ordBadge = ordMeta ? `<span class="px-2 py-0.5 rounded bg-[#1e3a5f] text-white text-xs font-bold">${ordMeta.orderLabel}</span>` : '';
+			        const srcInfo = getOrderSourceBadgeInfo(v.orderSource);
+			        const discAmt = Number(v.appDiscount || 0);
+			        const stageOpts = ORDER_STAGES.map(s =>
+			            `<option value="${s.key}" ${s.key === st.key ? 'selected' : ''}>${s.step}. ${s.label}</option>`
+			        ).join('');
+			
+			        return `
+			            <div class="border-2 border-[#1e3a5f] rounded-2xl p-4 bg-white space-y-3">
+			                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e3a5f]/15 pb-2.5">
+			                    <div class="flex flex-wrap items-center gap-1.5">
+			                        ${ordBadge}
+			                        <span class="font-bold text-indigo-900 text-sm sm:text-base">${v.voucherId}</span>
+			                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${srcInfo.badgeClass}">${srcInfo.label}</span>
+			                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${discAmt > 0 ? 'bg-rose-50 text-rose-700 border border-rose-300' : 'bg-slate-100 text-slate-700'}">ছাড় ৳${discAmt}</span>
+			                        <span class="text-xs font-bold px-2.5 py-0.5 rounded ${isPaid ? 'bg-emerald-700 text-white' : 'bg-rose-50 text-rose-700 border border-rose-300'}">${isPaid ? 'পরিশোধিত' : 'বকেয়া'}</span>
+			                    </div>
+			                    <div class="flex flex-wrap items-center gap-1.5">
+			                        <button type="button" onclick="window.__openVoucherModal('${v.voucherId}')" class="bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">ভাউচার </button>
+			                        <button type="button" onclick="window.__openEditVoucherModal('${v.voucherId}')" class="border border-sky-700 bg-sky-50 hover:bg-sky-100 text-sky-900 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">এডিট</button>
+			                        <button type="button" onclick="window.__openMeasurementModal('${v.voucherId}')" class="border border-amber-700 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">মাপ${v.measurements ? ' ✓' : ''}</button>
+			                        <button type="button" onclick="window.__deleteVoucher('${v.voucherId}')" class="border border-rose-600 text-rose-700 hover:bg-rose-50 text-xs font-bold px-2.5 py-1.5 rounded-lg cursor-pointer">ডিলিট</button>
+			                    </div>
+			                </div>
+			                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+			                    <div>
+			                        <p class="font-bold text-[#1e3a5f]">${v.custName}</p>
+			                        <p><a href="tel:${digitsOnly(v.custPhone)}" class="underline font-semibold text-emerald-700">${v.custPhone}</a></p>
+			                        <p class="text-slate-600">${v.custAddress}</p>
+			                    </div>
+			                    <div>
+			                        <p><strong>পোশাক:</strong> ${itemsText || '-'}</p>
+			                        <p><strong>সম্ভাব্য ডেলিভারি:</strong> <span class="font-bold text-sky-800">${v.deliveryDate || '-'}</span></p>
+			                        <p><strong>${renderAmountStatusHTML(v.totalDue, isPaid)}</strong></p>
+			                        ${v.notes ? `<p class="text-xs text-indigo-900 font-semibold mt-0.5"><strong>Required Notes:</strong> ${v.notes}</p>` : ''}
+			                    </div>
+			                    ${!isPaid ? `
+			                        <div class="bg-[#f4f7fa] border border-[#1e3a5f]/25 rounded-xl p-2.5 space-y-2">
+			                            <label class="block text-xs font-bold text-indigo-900">কাজের ধাপ (${st.step}/8):</label>
+			                            <select onchange="window.__updateVoucherStage('${v.voucherId}', this.value)" class="w-full border rounded-lg px-2 py-1.5 text-xs font-bold">${stageOpts}</select>
+			                            <input id="stage-note-${v.voucherId}" type="text" value="" placeholder="আপডেট নোট (ঐচ্ছিক)" class="w-full border rounded-lg px-2 py-1 text-xs">
+			                            <div class="flex gap-1.5">
+			                                <button type="button" onclick="window.__saveStageNote('${v.voucherId}')" class="flex-1 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold py-1.5 rounded-lg cursor-pointer">স্ট্যাটাস আপডেট</button>
+			                                <button type="button" onclick="window.__markDeliveredPaid('${v.voucherId}')" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-1.5 rounded-lg cursor-pointer">ডেলিভারি ও পেমেন্ট</button>
+			                            </div>
+			                        </div>
+			                    ` : `
+			                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-center text-center">
+			                            <span class="text-xs font-bold text-emerald-700">✓ পরিশোধিত ও সম্পন্ন</span>
+			                        </div>
+			                    `}
+			                </div>
+			            </div>
+			        `;
+			    }).join('');
+			}
 
             document.getElementById('admin-voucher-search').addEventListener('input', renderVouchers);
 
