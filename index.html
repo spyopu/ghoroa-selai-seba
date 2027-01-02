@@ -2107,11 +2107,22 @@
                         <option value="12">ডিসেম্বর</option>
                     </select>
                     <select id="acc-filter-year" class="border rounded-lg px-3 py-1.5 text-xs sm:text-sm font-bold">
-                        <option value="ALL">সব বছর</option>
-                        <option value="2026" selected>২০২৬</option>
-                        <option value="2025">২০২৫</option>
-                        <option value="2027">২০২৭</option>
-                    </select>
+					    <option value="ALL">সব বছর</option>
+					    <option value="2026">২০২৬</option>
+					    <option value="2025">২০২৫</option>
+					    <option value="2027">২০২৭</option>
+					</select>
+					
+					<script>
+					  document.addEventListener('DOMContentLoaded', () => {
+					    const yearSelect = document.getElementById('acc-filter-year');
+					    const currentYear = String(new Date().getFullYear()); 
+					    if (yearSelect && [...yearSelect.options].some(opt => opt.value === currentYear)) {
+					      yearSelect.value = currentYear;
+					      yearSelect.dispatchEvent(new Event('change'));
+					    }
+					  });
+					</script>
                     <button type="button" id="btn-toggle-expense-drawer" class="bg-rose-700 hover:bg-rose-800 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs sm:text-sm cursor-pointer">+ খরচ / লস এন্ট্রি</button>
                 </div>
             </div>
