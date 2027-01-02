@@ -5578,8 +5578,8 @@
                                     <select onchange="window.__updateVoucherStage('${v.voucherId}', this.value)" class="w-full border rounded-lg px-2 py-1.5 text-xs font-bold">${stageOpts}</select>
                                     <input id="stage-note-${v.voucherId}" type="text" value="" placeholder="আপডেট নোট (ঐচ্ছিক)" class="w-full border rounded-lg px-2 py-1 text-xs">
                                     <div class="flex gap-1.5">
-                                        <button type="button" onclick="window.__saveStageNote('${v.voucherId}')" class="flex-1 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold py-1.5 rounded-lg cursor-pointer">স্ট্যাটাস আপডেট</button>
-                                        ${!isPaid ? `<button type="button" onclick="window.__markDeliveredPaid('${v.voucherId}')" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-1.5 rounded-lg cursor-pointer">ডেলিভারি ও পেমেন্ট</button>` : ''}
+                                        ${!isPaid ? `<button type="button" onclick="window.__saveStageNote('${v.voucherId}')" class="flex-1 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold py-1.5 rounded-lg cursor-pointer">স্ট্যাটাস আপডেট</button>
+										<button type="button" onclick="window.__markDeliveredPaid('${v.voucherId}')" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-1.5 rounded-lg cursor-pointer">ডেলিভারি ও পেমেন্ট</button>` : `<div class="flex-1 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold py-1.5 rounded-lg text-center">✓ পরিশোধিত ও সম্পন্ন</div>`}
                                     </div>
                                 </div>
                             </div>
