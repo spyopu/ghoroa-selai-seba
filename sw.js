@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gss-pwa-v2';
+const CACHE_NAME = 'gss-pwa-v3';
 const ASSETS = [
   '/ghoroa-selai-seba/',
   '/ghoroa-selai-seba/index.html',
