@@ -5567,11 +5567,13 @@
 			                        <p class="text-slate-600">${v.custAddress}</p>
 			                    </div>
 			                    <div>
-			                        <p><strong>পোশাক:</strong> ${itemsText || '-'}</p>
-			                        <p><strong>সম্ভাব্য ডেলিভারি:</strong> <span class="font-bold text-sky-800">${v.deliveryDate || '-'}</span></p>
-			                        <p><strong>${renderAmountStatusHTML(v.totalDue, isPaid)}</strong></p>
-			                        ${v.notes ? `<p class="text-xs text-indigo-900 font-semibold mt-0.5"><strong>Required Notes:</strong> ${v.notes}</p>` : ''}
-			                    </div>
+								    <p><strong>পোশাক:</strong> ${itemsText || '-'}</p>
+								    <p><strong>সম্ভাব্য ডেলিভারি:</strong> <span class="font-bold text-sky-800">${v.deliveryDate || '-'}</span></p>
+								    ${v.deliveredAt ? `<p class="text-emerald-700"><strong>ডেলিভারি হয়েছে:</strong> ${formatBanglaDateTime(v.deliveredAt)}</p>` : ''}
+								    <p><strong>${renderAmountStatusHTML(v.totalDue, isPaid)}</strong></p>
+								    ${v.notes ? `<p class="text-xs text-indigo-900 font-semibold mt-0.5"><strong>Required Notes:</strong> ${v.notes}</p>` : ''}
+								</div>
+
 			                    ${!isPaid ? `
 			                        <div class="bg-[#f4f7fa] border border-[#1e3a5f]/25 rounded-xl p-2.5 space-y-2">
 			                            <label class="block text-xs font-bold text-indigo-900">কাজের ধাপ (${st.step}/8):</label>
@@ -5717,82 +5719,113 @@
                 }
             });
 
-            document.getElementById('btn-submit-deliv-confirm').addEventListener('click', async () => {
-                if (!pendingDeliveryConfirm) return;
-                const voucherId = pendingDeliveryConfirm.voucherId;
-                const v = vouchersMap[voucherId];
-                if (!v) {
-                    closeDeliveryConfirmModal();
-                    return;
-                }
-                const expectedDue = Number(v.totalDue || 0);
-                const finalPaid = Math.max(0, parseFloat(document.getElementById('deliv-confirm-amount').value) || 0);
-                const extraNote = document.getElementById('deliv-confirm-note').value.trim();
-                const nowISO = new Date().toISOString();
-                const summaryNote = extraNote
-                    ? `ডেলিভারি সম্পন্ন ও ৳${finalPaid} (মূল বকেয়া ৳${expectedDue}) পরিশোধিত। নোট: ${extraNote}`
-                    : `ডেলিভারি সম্পন্ন ও ৳${finalPaid} (মূল বকেয়া ৳${expectedDue}) পরিশোধিত।`;
-
-                const prevLogs = Array.isArray(v.timelineLogs) ? v.timelineLogs.slice() : [];
-                prevLogs.push({
-                    stageKey: 'DELIVERED',
-                    step: 8,
-                    label: 'ডেলিভারি সম্পন্ন',
-                    note: summaryNote,
-                    at: formatBanglaDateTime(nowISO)
-                });
-
-                const patch = {
-                    stage: 'DELIVERED',
-                    paymentStatus: 'PAID',
-                    paidAmount: finalPaid,
-                    originalDueAmount: expectedDue,
-                    deliveryNote: extraNote,
-                    deliveredAt: nowISO,
-                    lastNote: summaryNote,
-                    timelineLogs: prevLogs,
-                    updatedAt: nowISO
-                };
-
-                vouchersMap[voucherId] = Object.assign({}, v, patch);
-                writeCache(CACHE.VOUCHERS, vouchersMap);
-                renderVouchers();
-                renderAccounts();
-                refreshHomeLiveStatus();
-
-                if (firebaseReady && db) {
-                    try { await db.ref(`${ROOT_PATH}/vouchers/${voucherId}`).update(patch); } catch (err) {}
-                }
-
-                await pushNotificationAlert({
-                    audience: 'customer',
-                    category: 'DELIVERED',
-                    refId: voucherId,
-                    phone: v.custPhone || '',
-                    title: `ডেলিভারি সম্পন্ন (${voucherId})`,
-                    message: `${v.custName}, আপনার অর্ডারটি সফলভাবে ডেলিভারি হয়েছে এবং ৳${finalPaid} পরিশোধ রেকর্ড করা হয়েছে।`
-                });
-
-                closeDeliveryConfirmModal();
-                showToast(`ডেলিভারি সম্পন্ন! ৳${finalPaid} আয় খাতায় যোগ হয়েছে।`);
-            });
-
-            window.__markDeliveredPaid = function (voucherId) {
-                const v = vouchersMap[voucherId];
-                if (!v) return;
-                const due = Number(v.totalDue || 0);
-                pendingDeliveryConfirm = { voucherId, expectedDue: due };
-                document.getElementById('deliv-confirm-info').innerHTML = `
-                    <p><strong>ভাউচার নং:</strong> ${v.voucherId} — <strong>${v.custName}</strong></p>
-                    <p><strong>ভাউচারে নির্ধারিত বকেয়া:</strong> <span class="font-bold text-rose-700">৳${due}</span></p>
-                `;
-                document.getElementById('deliv-confirm-amount').value = due;
-                document.getElementById('deliv-confirm-note').value = '';
-                document.getElementById('deliv-confirm-diff-note').textContent = `মূল বকেয়া (৳${due}) অনুযায়ী সম্পূর্ণ টাকা জমা হবে।`;
-                document.getElementById('deliv-confirm-diff-note').className = 'text-[11px] font-semibold text-emerald-700';
-                delivConfirmModal.classList.remove('hidden');
-                delivConfirmModal.classList.add('flex');
-            };
+            let isSubmittingDeliveryConfirm = false;
+			document.getElementById('btn-submit-deliv-confirm').addEventListener('click', async () => {
+			    if (isSubmittingDeliveryConfirm || !pendingDeliveryConfirm) return;
+			    const voucherId = pendingDeliveryConfirm.voucherId;
+			    const v = vouchersMap[voucherId];
+			    if (!v) {
+			        pendingDeliveryConfirm = null;
+			        closeDeliveryConfirmModal();
+			        return;
+			    }
+			
+			    if (typeof isRecordPaid === 'function' && isRecordPaid(v)) {
+			        pendingDeliveryConfirm = null;
+			        closeDeliveryConfirmModal();
+			        showToast('এই ভাউচারটি ইতিমধ্যেই পরিশোধিত।');
+			        return;
+			    }
+			
+			    const submitBtn = document.getElementById('btn-submit-deliv-confirm');
+			    isSubmittingDeliveryConfirm = true;
+			    if (submitBtn) submitBtn.disabled = true;
+			
+			    try {
+			        const expectedDue = Number(v.totalDue || 0);
+			        const rawAmount = parseFloat(document.getElementById('deliv-confirm-amount').value);
+			        const finalPaid = Number.isFinite(rawAmount) ? Math.max(0, rawAmount) : 0;
+			        const extraNote = document.getElementById('deliv-confirm-note').value.trim();
+			
+			        const nowISO = new Date().toISOString();
+			        const deliveredAtISO = v.deliveredAt || nowISO;
+			        const summaryNote = extraNote
+			            ? `ডেলিভারি সম্পন্ন ও ৳${finalPaid} (মূল বকেয়া ৳${expectedDue}) পরিশোধিত। নোট: ${extraNote}`
+			            : `ডেলিভারি সম্পন্ন ও ৳${finalPaid} (মূল বকেয়া ৳${expectedDue}) পরিশোধিত।`;
+			
+			        const prevLogs = Array.isArray(v.timelineLogs) ? v.timelineLogs.slice() : [];
+			        prevLogs.push({
+			            stageKey: 'DELIVERED',
+			            step: 8,
+			            label: 'ডেলিভারি সম্পন্ন',
+			            note: summaryNote,
+			            at: formatBanglaDateTime(deliveredAtISO)
+			        });
+			
+			        const patch = {
+			            stage: 'DELIVERED',
+			            paymentStatus: 'PAID',
+			            paidAmount: finalPaid,
+			            originalDueAmount: expectedDue,
+			            deliveryNote: extraNote,
+			            deliveredAt: deliveredAtISO,
+			            lastNote: summaryNote,
+			            timelineLogs: prevLogs,
+			            updatedAt: nowISO
+			        };
+			
+			        vouchersMap[voucherId] = Object.assign({}, v, patch);
+			        writeCache(CACHE.VOUCHERS, vouchersMap);
+			        renderVouchers();
+			        renderAccounts();
+			        refreshHomeLiveStatus();
+			
+			        if (firebaseReady && db) {
+			            try {
+			                await db.ref(`${ROOT_PATH}/vouchers/${voucherId}`).update(patch);
+			            } catch (err) {}
+			        }
+			
+			        await pushNotificationAlert({
+			            audience: 'customer',
+			            category: 'DELIVERED',
+			            refId: voucherId,
+			            phone: v.custPhone || '',
+			            title: `ডেলিভারি সম্পন্ন (${voucherId})`,
+			            message: `${v.custName}, আপনার অর্ডারটি সফলভাবে ডেলিভারি হয়েছে এবং ৳${finalPaid} পরিশোধ রেকর্ড করা হয়েছে।`
+			        });
+			
+			        pendingDeliveryConfirm = null;
+			        closeDeliveryConfirmModal();
+			        showToast(`ডেলিভারি সম্পন্ন! ৳${finalPaid} আয় খাতায় যোগ হয়েছে।`);
+			    } finally {
+			        isSubmittingDeliveryConfirm = false;
+			        if (submitBtn) submitBtn.disabled = false;
+			    }
+			});
+			
+			window.__markDeliveredPaid = function (voucherId) {
+			    const v = vouchersMap[voucherId];
+			    if (!v) return;
+			
+			    if (typeof isRecordPaid === 'function' && isRecordPaid(v)) {
+			        showToast('এই ভাউচারটি ইতিমধ্যেই পরিশোধিত।');
+			        return;
+			    }
+			
+			    const due = Number(v.totalDue || 0);
+			    pendingDeliveryConfirm = { voucherId, expectedDue: due };
+			    document.getElementById('deliv-confirm-info').innerHTML = `
+			        <p><strong>ভাউচার নং:</strong> ${v.voucherId} — <strong>${v.custName}</strong></p>
+			        <p><strong>ভাউচারে নির্ধারিত বকেয়া:</strong> <span class="font-bold text-rose-700">৳${due}</span></p>
+			    `;
+			    document.getElementById('deliv-confirm-amount').value = due;
+			    document.getElementById('deliv-confirm-note').value = '';
+			    document.getElementById('deliv-confirm-diff-note').textContent = `মূল বকেয়া (৳${due}) অনুযায়ী সম্পূর্ণ টাকা জমা হবে।`;
+			    document.getElementById('deliv-confirm-diff-note').className = 'text-[11px] font-semibold text-emerald-700';
+			    delivConfirmModal.classList.remove('hidden');
+			    delivConfirmModal.classList.add('flex');
+			};
 
             // Edit Voucher Modal Logic
             const editVoucherModal = document.getElementById('edit-voucher-modal');
