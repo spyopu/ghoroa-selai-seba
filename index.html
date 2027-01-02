@@ -5592,32 +5592,37 @@
             document.getElementById('admin-voucher-search').addEventListener('input', renderVouchers);
 
             window.__updateVoucherStage = async function (voucherId, newStage) {
-                const v = vouchersMap[voucherId];
-                if (!v) return;
-                const st = getStageInfo(newStage);
-                const noteInput = document.getElementById(`stage-note-${voucherId}`);
-                const customNote = noteInput ? noteInput.value.trim() : '';
-                const entryNote = customNote || getDefaultStageNote(st.key);
-                const nowISO = new Date().toISOString();
-
-                const prevLogs = Array.isArray(v.timelineLogs) ? v.timelineLogs.slice() : [];
-                prevLogs.push({
-                    stageKey: st.key,
-                    step: st.step,
-                    label: st.label,
-                    note: entryNote,
-                    at: formatBanglaDateTime(nowISO)
-                });
-
-                const isDelivered = st.key === 'DELIVERED';
-                const patch = {
-                    stage: st.key,
-                    lastNote: entryNote,
-                    timelineLogs: prevLogs,
-                    paymentStatus: isDelivered ? 'PAID' : (v.paymentStatus || 'DUE'),
-                    paidAmount: isDelivered ? (v.paidAmount || v.totalDue || 0) : (v.paidAmount || 0),
-                    updatedAt: nowISO
-                };
+			    const v = vouchersMap[voucherId];
+			    if (!v) return;
+			    const st = getStageInfo(newStage);
+			
+			    // DELIVERED সিলেক্ট করলে অটো-পেমেন্ট না করে কনফার্মেশন মডাল ওপেন হবে
+			    if (st.key === 'DELIVERED') {
+			        window.__markDeliveredPaid(voucherId);
+			        renderVouchers(); // মডাল ক্যান্সেল করলে ড্রপডাউন আগের স্টেজে ফিরে থাকবে
+			        return;
+			    }
+			
+			    const noteInput = document.getElementById(`stage-note-${voucherId}`);
+			    const customNote = noteInput ? noteInput.value.trim() : '';
+			    const entryNote = customNote || getDefaultStageNote(st.key);
+			    const nowISO = new Date().toISOString();
+			
+			    const prevLogs = Array.isArray(v.timelineLogs) ? v.timelineLogs.slice() : [];
+			    prevLogs.push({
+			        stageKey: st.key,
+			        step: st.step,
+			        label: st.label,
+			        note: entryNote,
+			        at: formatBanglaDateTime(nowISO)
+			    });
+			
+			    const patch = {
+			        stage: st.key,
+			        lastNote: entryNote,
+			        timelineLogs: prevLogs,
+			        updatedAt: nowISO
+			    };
 
                 vouchersMap[voucherId] = Object.assign({}, v, patch);
                 writeCache(CACHE.VOUCHERS, vouchersMap);
